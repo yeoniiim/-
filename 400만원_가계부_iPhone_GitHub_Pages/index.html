@@ -1,0 +1,123 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#243B53">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="400만원 가계부">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>400만원 프로젝트 가계부</title><style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#102a43;--muted:#627d98;--line:#d9e2ec;--accent:#3b5bfd;--good:#16825d;--bad:#cf3f45;--warn:#b7791f}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}.wrap{max-width:1180px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}h1{margin:0 0 6px;font-size:26px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(16,42,67,.06)}.label{font-size:12px;color:var(--muted)}.value{font-size:23px;font-weight:800;margin-top:7px}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.progress{height:10px;background:#e9eef5;border-radius:99px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--accent);width:0}.section{margin-top:14px}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.months{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.month{border:1px solid var(--line);border-radius:13px;padding:11px}.month .end{font-size:16px;font-weight:800;margin:7px 0}button,select,input{font:inherit}button{border:0;border-radius:10px;padding:9px 11px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.primary{background:var(--accent);color:#fff}.ghost{background:#edf2f7;color:var(--ink)}.danger{background:#fff0f0;color:var(--bad)}select,input{border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff}.scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse}th,td{padding:9px 7px;border-bottom:1px solid var(--line);font-size:12px;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:#f8fafc;color:var(--muted)}.plus{color:var(--good);font-weight:700}.minus{color:var(--bad);font-weight:700}tr.done{opacity:.6}.actual{width:105px}.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}.pill{padding:4px 7px;border-radius:99px;background:#eef2ff;color:#3345c4;font-size:11px}.notice{background:#fff9e8;border:1px solid #f3dfae;border-radius:12px;padding:12px;font-size:13px;line-height:1.65}.install{display:none}.iosInstall{display:none;margin-top:14px;background:#eef2ff;border:1px solid #cdd5ff;border-radius:14px;padding:13px;line-height:1.55;font-size:13px}.iosInstall b{display:block;margin-bottom:4px}.iosInstall .steps{color:var(--muted);margin-top:5px}.footerActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.grid{grid-template-columns:1fr}.months{grid-template-columns:1fr}header{flex-direction:column}}
+</style></head><body><div class="wrap"><header><div><h1>현금흐름 가계부 · 400만원 프로젝트</h1><div class="muted">오프라인 저장 · 예정금액/실제금액 비교 · 예상외 수입·지출·추가저축 반영</div></div><button id="installBtn" class="primary install">홈화면에 설치</button></header>
+<div id="iosInstallGuide" class="iosInstall"><b>📱 iPhone에 앱처럼 설치하기</b><div class="steps">Safari 아래쪽의 <b style="display:inline">공유</b> 버튼 → <b style="display:inline">홈 화면에 추가</b> → 우측 상단 <b style="display:inline">추가</b>. 설치 후에는 홈 화면의 가계부 아이콘으로 실행하세요.</div></div>
+<section class="grid"><div class="card"><div class="label">체크 기준 현재잔액</div><div id="cur" class="value"></div></div><div class="card"><div class="label">3월 말 예상잔액</div><div id="proj" class="value"></div><div id="scenarioHint" class="muted"></div></div><div class="card"><div class="label">400만원 목표 진행률</div><div id="pct" class="value"></div><div class="progress"><div id="bar"></div></div></div><div class="card"><div class="label">마통 한도 여유</div><div id="room" class="value"></div><div class="muted">한도 -3,000,000원</div></div></section>
+<section class="section card"><div class="toolbar" style="justify-content:space-between"><div><b>월별 예상 잔액</b><div class="muted">실제금액과 직접 입력 내역까지 날짜별로 반영</div></div><select id="scenario"><option value="goal">목표 우선 · 3월 40만원</option><option value="relaxed">여유 우선 · 3월 80만원</option></select></div><div id="months" class="months"></div></section>
+<section class="section two"><div class="card"><div class="toolbar"><b>날짜별 체크리스트</b><select id="monthFilter"></select><button id="allOn" class="ghost">전체 체크</button><button id="allOff" class="ghost">체크 해제</button></div><div class="muted" style="margin-bottom:8px">실제금액에는 부호 없이 금액만 입력하세요. 수입/지출 방향은 계획 항목을 따라 자동 적용됩니다.</div><div class="scroll"><table><thead><tr><th>완료</th><th>날짜</th><th>항목</th><th>구분</th><th>계획</th><th>실제금액</th><th>차이</th></tr></thead><tbody id="plan"></tbody></table></div></div>
+<div class="card"><b>예상외 수입·지출·추가저축</b><div class="form" style="margin-top:10px"><input id="d" type="date" class="full"><input id="t" placeholder="예: 환급금, 추가저축, 병원비"><select id="type"><option value="expense">지출/저축</option><option value="income">수입</option></select><input id="amt" type="number" min="0" placeholder="금액"><select id="cat"><option>생활비</option><option>식비</option><option>교통/주유</option><option>데이트/약속</option><option>쇼핑</option><option>고정지출</option><option>저축</option><option>대출상환</option><option>기타</option></select><button id="add" class="primary full">반영하기</button></div><div id="custom" style="margin-top:12px"></div></div></section>
+<section class="section two"><div class="card"><b>생활비 실제 사용</b><div id="budgets" style="margin-top:12px"></div></div><div class="card"><b>사용 예시</b><div class="notice" style="margin-top:10px"><b>덜 쓴 경우</b> 계획 150,000원 항목의 실제금액에 118,000 입력 → +32,000원만큼 예상잔액 상승.<br><b>더 쓴 경우</b> 실제금액 180,000 입력 → -30,000원 반영.<br><b>예상외 수입</b> 유형을 수입으로 선택해 입력.<br><b>추가저축</b> 유형 지출/저축 + 카테고리 저축으로 입력. 통장 현금목표에서는 현금이 빠진 것으로 계산.</div><div class="footerActions"><button id="exportBtn" class="ghost">백업 내보내기</button><label class="ghost" style="padding:9px 11px;border-radius:10px;cursor:pointer">백업 불러오기<input id="importFile" type="file" accept="application/json" hidden></label><button id="reset" class="danger">초기화</button></div></div></section></div>
+<script>
+const base=-1097330,goal=4000000,limit=-3000000,endDate='2027-03-31';const today=()=>{let d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+const monthlyBudgets={'2026-09':220000,'2026-10':600000,'2026-11':600000,'2026-12':600000,'2027-01':700000,'2027-02':700000,'2027-03':400000};
+const raw=`2026-09-20|주택청약 담보대출|수입|1600000|1600000
+2026-09-21|생활비 1차|생활비|-110000|-110000
+2026-09-25|대학체험 조교비|수입|250000|250000
+2026-09-25|학자금 대출 납부|고정지출|-180000|-180000
+2026-09-25|엄마 추석|특별지출|-200000|-200000
+2026-09-28|생활비 2차|생활비|-110000|-110000
+2026-09-30|대출 이자 예비비|이자|-35000|-35000
+2026-10-01|카드 결제|카드|-1982926|-1982926
+2026-10-03|생활비|생활비|-150000|-150000
+2026-10-10|TA 비용|수입|500000|500000
+2026-10-10|생활비|생활비|-150000|-150000
+2026-10-17|프로젝트 인력비|수입|1400000|1400000
+2026-10-17|연구재단 장려금|수입|1350000|1350000
+2026-10-17|청년도약계좌|저축|-100000|-100000
+2026-10-17|핸드폰|고정지출|-170000|-170000
+2026-10-17|생활비|생활비|-150000|-150000
+2026-10-24|생활비|생활비|-150000|-150000
+2026-10-25|대학체험 조교비|수입|250000|250000
+2026-10-25|학자금 대출 납부|고정지출|-180000|-180000
+2026-10-31|대출 이자 예비비|이자|-35000|-35000
+2026-11-01|카드/할부|카드|-1110791|-1110791
+2026-11-03|생활비|생활비|-150000|-150000
+2026-11-10|TA 비용|수입|500000|500000
+2026-11-10|생활비|생활비|-150000|-150000
+2026-11-17|프로젝트 인력비|수입|1400000|1400000
+2026-11-17|연구재단 장려금|수입|1350000|1350000
+2026-11-17|청년도약계좌|저축|-100000|-100000
+2026-11-17|핸드폰|고정지출|-170000|-170000
+2026-11-17|데이트 기념일|특별지출|-250000|-250000
+2026-11-17|생활비|생활비|-150000|-150000
+2026-11-24|생활비|생활비|-150000|-150000
+2026-11-25|대학체험 조교비|수입|250000|250000
+2026-11-25|학자금 대출 납부|고정지출|-180000|-180000
+2026-11-30|대출 이자 예비비|이자|-35000|-35000
+2026-12-01|카드/할부|카드|-746980|-746980
+2026-12-03|생활비|생활비|-150000|-150000
+2026-12-10|TA 비용|수입|500000|500000
+2026-12-10|생활비|생활비|-150000|-150000
+2026-12-17|프로젝트 인력비|수입|1400000|1400000
+2026-12-17|연구재단 장려금|수입|1350000|1350000
+2026-12-17|청년도약계좌|저축|-100000|-100000
+2026-12-17|핸드폰|고정지출|-170000|-170000
+2026-12-17|생활비|생활비|-150000|-150000
+2026-12-24|생활비|생활비|-150000|-150000
+2026-12-24|크리스마스|특별지출|-250000|-250000
+2026-12-25|대학체험 조교비|수입|250000|250000
+2026-12-25|학자금 대출 납부|고정지출|-180000|-180000
+2026-12-31|청약담보대출 이자|이자|-20000|-20000
+2027-01-01|카드/할부|카드|-676513|-676513
+2027-01-03|생활비|생활비|-175000|-175000
+2027-01-10|TA 비용|수입|500000|500000
+2027-01-10|생활비|생활비|-175000|-175000
+2027-01-17|연구재단 장려금|수입|1350000|1350000
+2027-01-17|청년도약계좌|저축|-100000|-100000
+2027-01-17|핸드폰|고정지출|-170000|-170000
+2027-01-17|생활비|생활비|-175000|-175000
+2027-01-24|생활비|생활비|-175000|-175000
+2027-01-25|대학체험 조교비|수입|250000|250000
+2027-01-25|학자금 대출 납부|고정지출|-180000|-180000
+2027-01-31|청약담보대출 이자|이자|-20000|-20000
+2027-02-01|카드/할부|카드|-676092|-676092
+2027-02-03|생활비|생활비|-175000|-175000
+2027-02-10|TA 비용|수입|500000|500000
+2027-02-10|생활비|생활비|-175000|-175000
+2027-02-17|연구재단 장려금|수입|1350000|1350000
+2027-02-17|청년도약계좌|저축|-100000|-100000
+2027-02-17|핸드폰|고정지출|-170000|-170000
+2027-02-17|생활비|생활비|-175000|-175000
+2027-02-24|생활비|생활비|-175000|-175000
+2027-02-25|대학체험 조교비|수입|250000|250000
+2027-02-25|학자금 대출 납부|고정지출|-180000|-180000
+2027-02-28|청약담보대출 이자|이자|-20000|-20000
+2027-03-03|생활비|생활비|-100000|-200000
+2027-03-10|생활비|생활비|-100000|-200000
+2027-03-17|연구재단 장려금|수입|1350000|1350000
+2027-03-17|청년도약계좌|저축|-100000|-100000
+2027-03-17|핸드폰|고정지출|-170000|-170000
+2027-03-17|생활비|생활비|-100000|-200000
+2027-03-24|생활비|생활비|-100000|-200000
+2027-03-25|학자금 대출 납부|고정지출|-180000|-180000
+2027-03-31|청약담보대출 이자|이자|-20000|-20000`;
+const schedule=raw.trim().split(/\n+/).map((r,i)=>{const [date,title,category,g,r2]=r.split('|');return{id:'T'+String(i+1).padStart(3,'0'),date,title,category,goal:+g,relaxed:+r2}});
+let s=JSON.parse(localStorage.getItem('cashflow-pwa-v3')||'null')||{checked:{},actual:{},custom:[],scenario:'goal'};if(!s.actual)s.actual={};if(!s.custom)s.custom=[];const save=()=>localStorage.setItem('cashflow-pwa-v3',JSON.stringify(s));const fmt=n=>new Intl.NumberFormat('ko-KR').format(Math.round(n))+'원';const planned=p=>s.scenario==='goal'?p.goal:p.relaxed;const signedActual=p=>s.actual[p.id]===undefined||s.actual[p.id]===''?null:(planned(p)>=0?1:-1)*Math.abs(+s.actual[p.id]);const forecast=p=>signedActual(p)??planned(p);const realized=p=>s.checked[p.id]?(signedActual(p)??planned(p)):0;const customSigned=x=>(x.type==='income'?1:-1)*x.amount;
+function current(){return base+schedule.reduce((a,p)=>a+realized(p),0)+s.custom.filter(x=>x.date<=today()).reduce((a,x)=>a+customSigned(x),0)}
+function projected(){return base+schedule.filter(p=>p.date<=endDate).reduce((a,p)=>a+forecast(p),0)+s.custom.filter(x=>x.date<=endDate).reduce((a,x)=>a+customSigned(x),0)}
+function ends(){let b=base,o={},events=[];schedule.filter(p=>p.date<=endDate).forEach(p=>events.push({date:p.date,amt:forecast(p)}));s.custom.filter(x=>x.date<=endDate).forEach(x=>events.push({date:x.date,amt:customSigned(x)}));events.sort((a,b)=>a.date.localeCompare(b.date));events.forEach(e=>{b+=e.amt;o[e.date.slice(0,7)]=b});return o}
+function top(){let b=current(),p=projected(),r=b-limit,pc=Math.max(0,Math.min(100,b/goal*100));cur.textContent=fmt(b);cur.className='value '+(b>=0?'good':'bad');proj.textContent=fmt(p);proj.className='value '+(p>=goal?'good':'warn');scenarioHint.textContent=s.scenario==='goal'?'3월 생활비 40만원 · 목표 우선':'3월 생활비 80만원 · 여유 우선';pct.textContent=pc.toFixed(1)+'%';bar.style.width=pc+'%';room.textContent=fmt(r);room.className='value '+(r<500000?'bad':r<1000000?'warn':'good')}
+function monthCards(){let e=ends(),ms=['2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],last=base;months.innerHTML=ms.map(m=>{if(e[m]!==undefined)last=e[m];let bu=m==='2027-03'&&s.scenario==='relaxed'?800000:monthlyBudgets[m];return`<div class="month"><b>${m}</b><div class="end ${last>=0?'good':'bad'}">${fmt(last)}</div><small>생활비 한도 ${fmt(bu)}</small></div>`}).join('')}
+function rows(){let f=monthFilter.value||'all';plan.innerHTML=schedule.filter(p=>f==='all'||p.date.startsWith(f)).map(p=>{let pa=planned(p),ac=signedActual(p),diff=ac===null?0:ac-pa;return`<tr class="${s.checked[p.id]?'done':''}"><td><input type="checkbox" class="ck" data-id="${p.id}" ${s.checked[p.id]?'checked':''}></td><td>${p.date.slice(5)}</td><td>${p.title}</td><td><span class="pill">${p.category}</span></td><td class="${pa>=0?'plus':'minus'}">${pa>=0?'+':''}${fmt(pa)}</td><td><input class="actual actualInput" data-id="${p.id}" type="number" min="0" value="${s.actual[p.id]??''}" placeholder="${Math.abs(pa)}"></td><td class="${diff>=0?'plus':'minus'}">${ac===null?'—':(diff>=0?'+':'')+fmt(diff)}</td></tr>`}).join('');document.querySelectorAll('.ck').forEach(x=>x.onchange=e=>{s.checked[e.target.dataset.id]=e.target.checked;save();render()});document.querySelectorAll('.actualInput').forEach(x=>x.onchange=e=>{let v=e.target.value.trim();if(v==='')delete s.actual[e.target.dataset.id];else s.actual[e.target.dataset.id]=Math.abs(+v);save();render()})}
+function customList(){custom.innerHTML=s.custom.length?s.custom.slice().reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${x.title}</b><div class="muted">${x.date} · ${x.category}</div></div><div><span class="${x.type==='income'?'plus':'minus'}">${x.type==='income'?'+':'-'}${fmt(x.amount)}</span> <button class="ghost del" data-id="${x.id}">삭제</button></div></div>`).join(''):'<div class="muted">직접 입력 내역 없음</div>';document.querySelectorAll('.del').forEach(b=>b.onclick=e=>{s.custom=s.custom.filter(x=>x.id!==e.target.dataset.id);save();render()})}
+const livingCats=new Set(['생활비','식비','교통/주유','데이트/약속','쇼핑']);function budgetRender(){let ms=['2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],sp={};schedule.filter(p=>s.checked[p.id]&&p.category==='생활비').forEach(p=>sp[p.date.slice(0,7)]=(sp[p.date.slice(0,7)]||0)+Math.abs(signedActual(p)??planned(p)));s.custom.filter(x=>x.type==='expense'&&livingCats.has(x.category)).forEach(x=>sp[x.date.slice(0,7)]=(sp[x.date.slice(0,7)]||0)+x.amount);document.getElementById('budgets').innerHTML=ms.map(m=>{let bu=m==='2027-03'&&s.scenario==='relaxed'?800000:budgetsObj(m),v=sp[m]||0,pc=Math.min(100,v/bu*100);return`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${m}</b><span>${fmt(v)} / ${fmt(bu)}</span></div><div class="progress"><div style="width:${pc}%"></div></div></div>`}).join('')}function budgetsObj(m){return monthlyBudgets[m]}
+function render(){top();monthCards();rows();customList();budgetRender()}
+monthFilter.innerHTML='<option value="all">전체</option>'+[...new Set(schedule.map(p=>p.date.slice(0,7)))].map(m=>`<option>${m}</option>`).join('');scenario.value=s.scenario;scenario.onchange=e=>{s.scenario=e.target.value;save();render()};monthFilter.onchange=rows;allOn.onclick=()=>{let f=monthFilter.value;schedule.filter(p=>f==='all'||p.date.startsWith(f)).forEach(p=>s.checked[p.id]=true);save();render()};allOff.onclick=()=>{let f=monthFilter.value;schedule.filter(p=>f==='all'||p.date.startsWith(f)).forEach(p=>s.checked[p.id]=false);save();render()};add.onclick=()=>{let date=d.value,title=t.value.trim(),a=+amt.value;if(!date||!title||!a)return alert('날짜·항목·금액을 입력해주세요.');s.custom.push({id:'C'+Date.now(),date,title,amount:Math.abs(a),type:type.value,category:cat.value});t.value='';amt.value='';save();render()};reset.onclick=()=>{if(confirm('모든 체크·실제금액·직접입력 내역을 초기화할까요?')){localStorage.removeItem('cashflow-pwa-v3');location.reload()}};exportBtn.onclick=()=>{let blob=new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='가계부_백업_v3.json';a.click();URL.revokeObjectURL(a.href)};importFile.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader;r.onload=()=>{try{s=JSON.parse(r.result);if(!s.actual)s.actual={};save();render()}catch{alert('올바른 백업 파일이 아닙니다.')}};r.readAsText(f)};d.value=today();let promptEvent;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(isIOS&&!isStandalone){document.getElementById('iosInstallGuide').style.display='block';}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;if(!isIOS)installBtn.style.display='inline-block'});
+installBtn.onclick=async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;installBtn.style.display='none'}};
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none';document.getElementById('iosInstallGuide').style.display='none'});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script></body></html>
