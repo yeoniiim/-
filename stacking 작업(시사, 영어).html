@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5d50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stacking">
+<title>Stacking — 매일 쌓는 공부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d50'/%3E%3Crect x='14' y='38' width='36' height='8' rx='3' fill='%23fff'/%3E%3Crect x='18' y='27' width='28' height='8' rx='3' fill='%23fff' opacity='.85'/%3E%3Crect x='22' y='16' width='20' height='8' rx='3' fill='%23fff' opacity='.7'/%3E%3C/svg%3E">
+<style>:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#6b6f76;--line:#e4e0d8;--acc:#2f5d50;--acc2:#e9f1ee;--ok:#2e7d4f;--okbg:#e8f5ec;--bad:#b3261e;--badbg:#fbeaea;--mid:#9a6b00;--midbg:#fff4d6;--vocab:#2f6f5e;--english:#3b5ba5;--brain:#9a5b2a;--r:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e6e6e3;--muted:#9aa0a6;--line:#33373c;--acc:#7fc4ad;--acc2:#21302b;--okbg:#1d3326;--badbg:#3a2020;--midbg:#3a3118}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--acc)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14px}
+.nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+main{max-width:820px;margin:0 auto;padding:16px 16px 120px}
+h2{font-size:22px;margin:.6em 0 .4em}
+.muted{color:var(--muted)}.small{font-size:13.5px}.center{text-align:center}.grow{flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.primary{color:#0f1a16}}
+button.ghost,.ghost{background:transparent}
+button.sm,.sm{padding:6px 10px;font-size:13.5px}
+button.wide{width:100%;padding:14px;font-size:16px;margin-top:14px}
+button.link{border:0;background:none;color:var(--acc);padding:0 4px;text-decoration:underline}
+button.icon{width:40px;height:40px;padding:0;font-size:22px}
+button.danger{color:var(--bad)}
+.filebtn{display:inline-block;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+label{display:block;margin:10px 0;font-size:14px;color:var(--muted)}
+label>input,label>select{margin-top:4px;color:var(--ink)}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}label.chk input{width:auto}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.row input,.row select{width:auto;flex:1;min-width:120px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.banner{background:var(--acc2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.banner.warn{background:var(--midbg)}.banner.demo{background:var(--midbg)}
+.error{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px;white-space:pre-wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.chip{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:99px;background:var(--acc2);margin:2px}
+/* 홈 */
+.datebar{display:flex;gap:8px;align-items:center}.datebar input{width:auto;flex:1;max-width:220px}
+.hdate{margin-top:14px}
+.cards{display:grid;gap:12px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:var(--r);padding:14px 16px;transition:transform .08s}
+.card:active{transform:scale(.99)}
+.card h3{margin:6px 0 2px;font-size:18px}.card p{margin:2px 0}
+.prog-vocab{border-left-color:var(--vocab)}.prog-english{border-left-color:var(--english)}.prog-brain{border-left-color:var(--brain)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{font-size:13px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st-none{color:var(--muted)}.st-run{background:var(--midbg);color:var(--mid)}.st-mid{background:var(--acc2);color:var(--acc)}.st-ok{background:var(--okbg);color:var(--ok)}.st-err{background:var(--badbg);color:var(--bad)}
+/* 학습 화면 */
+.shead{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.back{text-decoration:none;font-size:14px}
+.stitle{font-weight:700;font-size:17px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:57px;z-index:10;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.gen{text-align:center}
+.live{text-align:left;max-height:50vh;overflow:auto;background:var(--bg);border-radius:10px;padding:10px;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
+.spinner{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;margin:6px auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ctx{white-space:pre-wrap;font-size:12.5px;background:var(--bg);padding:10px;border-radius:10px;max-height:340px;overflow:auto}
+details summary{cursor:pointer;color:var(--muted);font-size:14px;padding:4px 0}
+/* 본문 */
+.md{line-height:1.75}
+.material{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px 18px;margin-top:12px}
+.md h1{font-size:23px;margin:.9em 0 .3em}.md h2{font-size:19.5px;margin:1.4em 0 .4em;padding-top:.6em;border-top:1px solid var(--line)}.md h3{font-size:17px;margin:1.1em 0 .3em}.md h4{font-size:15.5px}
+.md h1:first-child,.md h2:first-child{border-top:0}
+.md blockquote{margin:10px 0;padding:10px 14px;background:var(--acc2);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.85}
+.md blockquote p{margin:.3em 0}
+.md code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:.92em}
+.md pre{background:var(--bg);padding:10px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.md table,.wt{border-collapse:collapse;font-size:14px;min-width:100%}
+.md th,.md td,.wt th,.wt td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.md td{min-width:4.2em;max-width:300px;word-break:normal;overflow-wrap:normal}
+.md td:last-child{min-width:14em}
+.md td:first-child{min-width:2em}
+.md th,.wt th{background:var(--bg);white-space:nowrap}
+.md ul,.md ol{padding-left:1.3em}
+.md hr{border:0;border-top:1px solid var(--line)}
+/* 문제 */
+.q,.task{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--card)}
+.material .q,.material .task{background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.q.v-correct{border-color:var(--ok);background:var(--okbg)}.q.v-wrong{border-color:var(--bad);background:var(--badbg)}.q.v-partial,.q.v-check{border-color:var(--mid);background:var(--midbg)}
+.qhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;margin-bottom:4px}
+.qid{font-weight:800;color:var(--acc)}.qsec{color:var(--muted)}.kind{margin-left:auto;color:var(--muted)}
+.lvl{padding:1px 7px;border-radius:99px;background:var(--acc2);font-weight:600}.lvl-Challenge{background:var(--midbg);color:var(--mid)}
+.qprompt p{margin:.25em 0}
+.choices{display:grid;gap:7px;margin-top:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px}
+.choice .lab{font-weight:700;color:var(--muted);min-width:1.2em}
+.choice.sel{border-color:var(--acc);background:var(--acc2);font-weight:600}
+.choice.right{border-color:var(--ok);background:var(--okbg)}.choice.wrongc{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+.ans,.tans{margin-top:8px}
+.qfb{margin-top:6px}
+.verdict{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px}
+.verdict.v-correct{background:var(--ok);color:#fff}.verdict.v-wrong{background:var(--bad);color:#fff}.verdict.v-partial,.verdict.v-check{background:var(--mid);color:#fff}
+.trow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mic.rec{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.tfb:not(:empty){margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--acc2);font-size:15px}
+.hint{margin-top:4px}
+/* 정답 */
+.ak-locked{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:14.5px}
+.ak-score{font-size:16px;margin:8px 0 10px}
+.akitem{padding:10px 0;border-bottom:1px solid var(--line)}
+.akh{display:flex;gap:6px;align-items:center}
+.akitem .md p{margin:.2em 0}
+.aksamples{margin-top:12px}
+/* 하단 제출바 */
+.submitbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:center;padding:10px max(16px,calc(50vw - 394px));padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.05)}
+/* 자기 점검 */
+.rlist{display:grid;gap:6px}
+.rrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rw{flex:1;min-width:100px;font-weight:600}
+.rb{padding:4px 8px;font-size:13px;white-space:nowrap}
+.rb.on.r-known{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.rb.on.r-usage{background:var(--midbg);border-color:var(--mid);color:var(--mid)}.rb.on.r-unknown{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+/* 채팅 */
+.msgs{display:grid;gap:8px;margin:10px 0}
+.msg{padding:9px 12px;border-radius:12px;max-width:92%;font-size:15px}
+.msg.user{background:var(--acc);color:#fff;justify-self:end;white-space:pre-wrap}
+@media (prefers-color-scheme:dark){.msg.user{color:#0f1a16}}
+.msg.tutor{background:var(--bg);justify-self:start}.msg.tutor p{margin:.3em 0}
+.crow{display:flex;gap:8px;align-items:flex-end}.crow button,.trow button,.submitbar button{white-space:nowrap}
+/* 기록 */
+.hday{margin:14px 0}.hd{font-weight:700;margin-bottom:6px}
+.hrow{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:6px 0;text-decoration:none;color:var(--ink);font-size:14.5px}
+.tabs{display:flex;gap:6px;margin:10px 0}.tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--muted);font-size:14px}.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mi .md p{margin:.3em 0}
+.ptext{font-size:13px;font-family:ui-monospace,Menlo,monospace;margin:6px 0}
+/* TTS 버튼 */
+#ttsbtn{position:fixed;right:16px;bottom:84px;z-index:40;display:none;border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:10px 16px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#ttsbtn.on,#ttsbtn.playing{display:block}
+#ttsbtn.playing::after{content:" ■ 정지"}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media print{header.top,.toolbar,.submitbar,#ttsbtn,.chat,details,.trow,#selfcheck{display:none!important}.material{border:0;padding:0}body{background:#fff}main{padding:0}}
+@media (max-width:560px){.nav a{padding:6px 7px;font-size:13.5px}.material{padding:4px 13px 14px}.brand{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#/">Stack<span>ing</span></a>
+  <nav class="nav"><a href="#/" data-nav="home">오늘</a><a href="#/history" data-nav="history">기록</a><a href="#/review" data-nav="review">복습</a><a href="#/settings" data-nav="settings">설정</a></nav>
+</div></header>
+<main id="app"></main>
+<button id="ttsbtn">선택 문장 듣기</button>
+<div id="toast"></div>
+<script>/**
+ * marked v12.0.2 - a markdown parser
+ * Copyright (c) 2011-2024, Christopher Jeffrey. (MIT Licensed)
+ * https://github.com/markedjs/marked
+ */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).marked={})}(this,(function(e){"use strict";function t(){return{async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null}}function n(t){e.defaults=t}e.defaults={async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null};const s=/[&<>"']/,r=new RegExp(s.source,"g"),i=/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,l=new RegExp(i.source,"g"),o={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},a=e=>o[e];function c(e,t){if(t){if(s.test(e))return e.replace(r,a)}else if(i.test(e))return e.replace(l,a);return e}const h=/&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/gi;function p(e){return e.replace(h,((e,t)=>"colon"===(t=t.toLowerCase())?":":"#"===t.charAt(0)?"x"===t.charAt(1)?String.fromCharCode(parseInt(t.substring(2),16)):String.fromCharCode(+t.substring(1)):""))}const u=/(^|[^\[])\^/g;function k(e,t){let n="string"==typeof e?e:e.source;t=t||"";const s={replace:(e,t)=>{let r="string"==typeof t?t:t.source;return r=r.replace(u,"$1"),n=n.replace(e,r),s},getRegex:()=>new RegExp(n,t)};return s}function g(e){try{e=encodeURI(e).replace(/%25/g,"%")}catch(e){return null}return e}const f={exec:()=>null};function d(e,t){const n=e.replace(/\|/g,((e,t,n)=>{let s=!1,r=t;for(;--r>=0&&"\\"===n[r];)s=!s;return s?"|":" |"})).split(/ \|/);let s=0;if(n[0].trim()||n.shift(),n.length>0&&!n[n.length-1].trim()&&n.pop(),t)if(n.length>t)n.splice(t);else for(;n.length<t;)n.push("");for(;s<n.length;s++)n[s]=n[s].trim().replace(/\\\|/g,"|");return n}function x(e,t,n){const s=e.length;if(0===s)return"";let r=0;for(;r<s;){const i=e.charAt(s-r-1);if(i!==t||n){if(i===t||!n)break;r++}else r++}return e.slice(0,s-r)}function b(e,t,n,s){const r=t.href,i=t.title?c(t.title):null,l=e[1].replace(/\\([\[\]])/g,"$1");if("!"!==e[0].charAt(0)){s.state.inLink=!0;const e={type:"link",raw:n,href:r,title:i,text:l,tokens:s.inlineTokens(l)};return s.state.inLink=!1,e}return{type:"image",raw:n,href:r,title:i,text:c(l)}}class w{options;rules;lexer;constructor(t){this.options=t||e.defaults}space(e){const t=this.rules.block.newline.exec(e);if(t&&t[0].length>0)return{type:"space",raw:t[0]}}code(e){const t=this.rules.block.code.exec(e);if(t){const e=t[0].replace(/^ {1,4}/gm,"");return{type:"code",raw:t[0],codeBlockStyle:"indented",text:this.options.pedantic?e:x(e,"\n")}}}fences(e){const t=this.rules.block.fences.exec(e);if(t){const e=t[0],n=function(e,t){const n=e.match(/^(\s+)(?:```)/);if(null===n)return t;const s=n[1];return t.split("\n").map((e=>{const t=e.match(/^\s+/);if(null===t)return e;const[n]=t;return n.length>=s.length?e.slice(s.length):e})).join("\n")}(e,t[3]||"");return{type:"code",raw:e,lang:t[2]?t[2].trim().replace(this.rules.inline.anyPunctuation,"$1"):t[2],text:n}}}heading(e){const t=this.rules.block.heading.exec(e);if(t){let e=t[2].trim();if(/#$/.test(e)){const t=x(e,"#");this.options.pedantic?e=t.trim():t&&!/ $/.test(t)||(e=t.trim())}return{type:"heading",raw:t[0],depth:t[1].length,text:e,tokens:this.lexer.inline(e)}}}hr(e){const t=this.rules.block.hr.exec(e);if(t)return{type:"hr",raw:t[0]}}blockquote(e){const t=this.rules.block.blockquote.exec(e);if(t){let e=t[0].replace(/\n {0,3}((?:=+|-+) *)(?=\n|$)/g,"\n    $1");e=x(e.replace(/^ *>[ \t]?/gm,""),"\n");const n=this.lexer.state.top;this.lexer.state.top=!0;const s=this.lexer.blockTokens(e);return this.lexer.state.top=n,{type:"blockquote",raw:t[0],tokens:s,text:e}}}list(e){let t=this.rules.block.list.exec(e);if(t){let n=t[1].trim();const s=n.length>1,r={type:"list",raw:"",ordered:s,start:s?+n.slice(0,-1):"",loose:!1,items:[]};n=s?`\\d{1,9}\\${n.slice(-1)}`:`\\${n}`,this.options.pedantic&&(n=s?n:"[*+-]");const i=new RegExp(`^( {0,3}${n})((?:[\t ][^\\n]*)?(?:\\n|$))`);let l="",o="",a=!1;for(;e;){let n=!1;if(!(t=i.exec(e)))break;if(this.rules.block.hr.test(e))break;l=t[0],e=e.substring(l.length);let s=t[2].split("\n",1)[0].replace(/^\t+/,(e=>" ".repeat(3*e.length))),c=e.split("\n",1)[0],h=0;this.options.pedantic?(h=2,o=s.trimStart()):(h=t[2].search(/[^ ]/),h=h>4?1:h,o=s.slice(h),h+=t[1].length);let p=!1;if(!s&&/^ *$/.test(c)&&(l+=c+"\n",e=e.substring(c.length+1),n=!0),!n){const t=new RegExp(`^ {0,${Math.min(3,h-1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ \t][^\\n]*)?(?:\\n|$))`),n=new RegExp(`^ {0,${Math.min(3,h-1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),r=new RegExp(`^ {0,${Math.min(3,h-1)}}(?:\`\`\`|~~~)`),i=new RegExp(`^ {0,${Math.min(3,h-1)}}#`);for(;e;){const a=e.split("\n",1)[0];if(c=a,this.options.pedantic&&(c=c.replace(/^ {1,4}(?=( {4})*[^ ])/g,"  ")),r.test(c))break;if(i.test(c))break;if(t.test(c))break;if(n.test(e))break;if(c.search(/[^ ]/)>=h||!c.trim())o+="\n"+c.slice(h);else{if(p)break;if(s.search(/[^ ]/)>=4)break;if(r.test(s))break;if(i.test(s))break;if(n.test(s))break;o+="\n"+c}p||c.trim()||(p=!0),l+=a+"\n",e=e.substring(a.length+1),s=c.slice(h)}}r.loose||(a?r.loose=!0:/\n *\n *$/.test(l)&&(a=!0));let u,k=null;this.options.gfm&&(k=/^\[[ xX]\] /.exec(o),k&&(u="[ ] "!==k[0],o=o.replace(/^\[[ xX]\] +/,""))),r.items.push({type:"list_item",raw:l,task:!!k,checked:u,loose:!1,text:o,tokens:[]}),r.raw+=l}r.items[r.items.length-1].raw=l.trimEnd(),r.items[r.items.length-1].text=o.trimEnd(),r.raw=r.raw.trimEnd();for(let e=0;e<r.items.length;e++)if(this.lexer.state.top=!1,r.items[e].tokens=this.lexer.blockTokens(r.items[e].text,[]),!r.loose){const t=r.items[e].tokens.filter((e=>"space"===e.type)),n=t.length>0&&t.some((e=>/\n.*\n/.test(e.raw)));r.loose=n}if(r.loose)for(let e=0;e<r.items.length;e++)r.items[e].loose=!0;return r}}html(e){const t=this.rules.block.html.exec(e);if(t){return{type:"html",block:!0,raw:t[0],pre:"pre"===t[1]||"script"===t[1]||"style"===t[1],text:t[0]}}}def(e){const t=this.rules.block.def.exec(e);if(t){const e=t[1].toLowerCase().replace(/\s+/g," "),n=t[2]?t[2].replace(/^<(.*)>$/,"$1").replace(this.rules.inline.anyPunctuation,"$1"):"",s=t[3]?t[3].substring(1,t[3].length-1).replace(this.rules.inline.anyPunctuation,"$1"):t[3];return{type:"def",tag:e,raw:t[0],href:n,title:s}}}table(e){const t=this.rules.block.table.exec(e);if(!t)return;if(!/[:|]/.test(t[2]))return;const n=d(t[1]),s=t[2].replace(/^\||\| *$/g,"").split("|"),r=t[3]&&t[3].trim()?t[3].replace(/\n[ \t]*$/,"").split("\n"):[],i={type:"table",raw:t[0],header:[],align:[],rows:[]};if(n.length===s.length){for(const e of s)/^ *-+: *$/.test(e)?i.align.push("right"):/^ *:-+: *$/.test(e)?i.align.push("center"):/^ *:-+ *$/.test(e)?i.align.push("left"):i.align.push(null);for(const e of n)i.header.push({text:e,tokens:this.lexer.inline(e)});for(const e of r)i.rows.push(d(e,i.header.length).map((e=>({text:e,tokens:this.lexer.inline(e)}))));return i}}lheading(e){const t=this.rules.block.lheading.exec(e);if(t)return{type:"heading",raw:t[0],depth:"="===t[2].charAt(0)?1:2,text:t[1],tokens:this.lexer.inline(t[1])}}paragraph(e){const t=this.rules.block.paragraph.exec(e);if(t){const e="\n"===t[1].charAt(t[1].length-1)?t[1].slice(0,-1):t[1];return{type:"paragraph",raw:t[0],text:e,tokens:this.lexer.inline(e)}}}text(e){const t=this.rules.block.text.exec(e);if(t)return{type:"text",raw:t[0],text:t[0],tokens:this.lexer.inline(t[0])}}escape(e){const t=this.rules.inline.escape.exec(e);if(t)return{type:"escape",raw:t[0],text:c(t[1])}}tag(e){const t=this.rules.inline.tag.exec(e);if(t)return!this.lexer.state.inLink&&/^<a /i.test(t[0])?this.lexer.state.inLink=!0:this.lexer.state.inLink&&/^<\/a>/i.test(t[0])&&(this.lexer.state.inLink=!1),!this.lexer.state.inRawBlock&&/^<(pre|code|kbd|script)(\s|>)/i.test(t[0])?this.lexer.state.inRawBlock=!0:this.lexer.state.inRawBlock&&/^<\/(pre|code|kbd|script)(\s|>)/i.test(t[0])&&(this.lexer.state.inRawBlock=!1),{type:"html",raw:t[0],inLink:this.lexer.state.inLink,inRawBlock:this.lexer.state.inRawBlock,block:!1,text:t[0]}}link(e){const t=this.rules.inline.link.exec(e);if(t){const e=t[2].trim();if(!this.options.pedantic&&/^</.test(e)){if(!/>$/.test(e))return;const t=x(e.slice(0,-1),"\\");if((e.length-t.length)%2==0)return}else{const e=function(e,t){if(-1===e.indexOf(t[1]))return-1;let n=0;for(let s=0;s<e.length;s++)if("\\"===e[s])s++;else if(e[s]===t[0])n++;else if(e[s]===t[1]&&(n--,n<0))return s;return-1}(t[2],"()");if(e>-1){const n=(0===t[0].indexOf("!")?5:4)+t[1].length+e;t[2]=t[2].substring(0,e),t[0]=t[0].substring(0,n).trim(),t[3]=""}}let n=t[2],s="";if(this.options.pedantic){const e=/^([^'"]*[^\s])\s+(['"])(.*)\2/.exec(n);e&&(n=e[1],s=e[3])}else s=t[3]?t[3].slice(1,-1):"";return n=n.trim(),/^</.test(n)&&(n=this.options.pedantic&&!/>$/.test(e)?n.slice(1):n.slice(1,-1)),b(t,{href:n?n.replace(this.rules.inline.anyPunctuation,"$1"):n,title:s?s.replace(this.rules.inline.anyPunctuation,"$1"):s},t[0],this.lexer)}}reflink(e,t){let n;if((n=this.rules.inline.reflink.exec(e))||(n=this.rules.inline.nolink.exec(e))){const e=t[(n[2]||n[1]).replace(/\s+/g," ").toLowerCase()];if(!e){const e=n[0].charAt(0);return{type:"text",raw:e,text:e}}return b(n,e,n[0],this.lexer)}}emStrong(e,t,n=""){let s=this.rules.inline.emStrongLDelim.exec(e);if(!s)return;if(s[3]&&n.match(/[\p{L}\p{N}]/u))return;if(!(s[1]||s[2]||"")||!n||this.rules.inline.punctuation.exec(n)){const n=[...s[0]].length-1;let r,i,l=n,o=0;const a="*"===s[0][0]?this.rules.inline.emStrongRDelimAst:this.rules.inline.emStrongRDelimUnd;for(a.lastIndex=0,t=t.slice(-1*e.length+n);null!=(s=a.exec(t));){if(r=s[1]||s[2]||s[3]||s[4]||s[5]||s[6],!r)continue;if(i=[...r].length,s[3]||s[4]){l+=i;continue}if((s[5]||s[6])&&n%3&&!((n+i)%3)){o+=i;continue}if(l-=i,l>0)continue;i=Math.min(i,i+l+o);const t=[...s[0]][0].length,a=e.slice(0,n+s.index+t+i);if(Math.min(n,i)%2){const e=a.slice(1,-1);return{type:"em",raw:a,text:e,tokens:this.lexer.inlineTokens(e)}}const c=a.slice(2,-2);return{type:"strong",raw:a,text:c,tokens:this.lexer.inlineTokens(c)}}}}codespan(e){const t=this.rules.inline.code.exec(e);if(t){let e=t[2].replace(/\n/g," ");const n=/[^ ]/.test(e),s=/^ /.test(e)&&/ $/.test(e);return n&&s&&(e=e.substring(1,e.length-1)),e=c(e,!0),{type:"codespan",raw:t[0],text:e}}}br(e){const t=this.rules.inline.br.exec(e);if(t)return{type:"br",raw:t[0]}}del(e){const t=this.rules.inline.del.exec(e);if(t)return{type:"del",raw:t[0],text:t[2],tokens:this.lexer.inlineTokens(t[2])}}autolink(e){const t=this.rules.inline.autolink.exec(e);if(t){let e,n;return"@"===t[2]?(e=c(t[1]),n="mailto:"+e):(e=c(t[1]),n=e),{type:"link",raw:t[0],text:e,href:n,tokens:[{type:"text",raw:e,text:e}]}}}url(e){let t;if(t=this.rules.inline.url.exec(e)){let e,n;if("@"===t[2])e=c(t[0]),n="mailto:"+e;else{let s;do{s=t[0],t[0]=this.rules.inline._backpedal.exec(t[0])?.[0]??""}while(s!==t[0]);e=c(t[0]),n="www."===t[1]?"http://"+t[0]:t[0]}return{type:"link",raw:t[0],text:e,href:n,tokens:[{type:"text",raw:e,text:e}]}}}inlineText(e){const t=this.rules.inline.text.exec(e);if(t){let e;return e=this.lexer.state.inRawBlock?t[0]:c(t[0]),{type:"text",raw:t[0],text:e}}}}const m=/^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/,y=/(?:[*+-]|\d{1,9}[.)])/,$=k(/^(?!bull |blockCode|fences|blockquote|heading|html)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html))+?)\n {0,3}(=+|-+) *(?:\n+|$)/).replace(/bull/g,y).replace(/blockCode/g,/ {4}/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).getRegex(),z=/^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/,T=/(?!\s*\])(?:\\.|[^\[\]\\])+/,R=k(/^ {0,3}\[(label)\]: *(?:\n *)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n *)?| *\n *)(title))? *(?:\n+|$)/).replace("label",T).replace("title",/(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex(),_=k(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g,y).getRegex(),A="address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul",S=/<!--(?:-?>|[\s\S]*?(?:-->|$))/,I=k("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n *)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n *)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n *)+\\n|$))","i").replace("comment",S).replace("tag",A).replace("attribute",/ +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(),E=k(z).replace("hr",m).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("|table","").replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",A).getRegex(),q={blockquote:k(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph",E).getRegex(),code:/^( {4}[^\n]+(?:\n(?: *(?:\n|$))*)?)+/,def:R,fences:/^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/,heading:/^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/,hr:m,html:I,lheading:$,list:_,newline:/^(?: *(?:\n|$))+/,paragraph:E,table:f,text:/^[^\n]+/},Z=k("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr",m).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("blockquote"," {0,3}>").replace("code"," {4}[^\\n]").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",A).getRegex(),L={...q,table:Z,paragraph:k(z).replace("hr",m).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("table",Z).replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",A).getRegex()},P={...q,html:k("^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:\"[^\"]*\"|'[^']*'|\\s[^'\"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))").replace("comment",S).replace(/tag/g,"(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),def:/^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,heading:/^(#{1,6})(.*)(?:\n+|$)/,fences:f,lheading:/^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,paragraph:k(z).replace("hr",m).replace("heading"," *#{1,6} *[^\n]").replace("lheading",$).replace("|table","").replace("blockquote"," {0,3}>").replace("|fences","").replace("|list","").replace("|html","").replace("|tag","").getRegex()},Q=/^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/,v=/^( {2,}|\\)\n(?!\s*$)/,B="\\p{P}\\p{S}",C=k(/^((?![*_])[\spunctuation])/,"u").replace(/punctuation/g,B).getRegex(),M=k(/^(?:\*+(?:((?!\*)[punct])|[^\s*]))|^_+(?:((?!_)[punct])|([^\s_]))/,"u").replace(/punct/g,B).getRegex(),O=k("^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)[punct](\\*+)(?=[\\s]|$)|[^punct\\s](\\*+)(?!\\*)(?=[punct\\s]|$)|(?!\\*)[punct\\s](\\*+)(?=[^punct\\s])|[\\s](\\*+)(?!\\*)(?=[punct])|(?!\\*)[punct](\\*+)(?!\\*)(?=[punct])|[^punct\\s](\\*+)(?=[^punct\\s])","gu").replace(/punct/g,B).getRegex(),D=k("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)[punct](_+)(?=[\\s]|$)|[^punct\\s](_+)(?!_)(?=[punct\\s]|$)|(?!_)[punct\\s](_+)(?=[^punct\\s])|[\\s](_+)(?!_)(?=[punct])|(?!_)[punct](_+)(?!_)(?=[punct])","gu").replace(/punct/g,B).getRegex(),j=k(/\\([punct])/,"gu").replace(/punct/g,B).getRegex(),H=k(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme",/[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email",/[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(),U=k(S).replace("(?:--\x3e|$)","--\x3e").getRegex(),X=k("^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment",U).replace("attribute",/\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(),F=/(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/,N=k(/^!?\[(label)\]\(\s*(href)(?:\s+(title))?\s*\)/).replace("label",F).replace("href",/<(?:\\.|[^\n<>\\])+>|[^\s\x00-\x1f]*/).replace("title",/"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex(),G=k(/^!?\[(label)\]\[(ref)\]/).replace("label",F).replace("ref",T).getRegex(),J=k(/^!?\[(ref)\](?:\[\])?/).replace("ref",T).getRegex(),K={_backpedal:f,anyPunctuation:j,autolink:H,blockSkip:/\[[^[\]]*?\]\([^\(\)]*?\)|`[^`]*?`|<[^<>]*?>/g,br:v,code:/^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/,del:f,emStrongLDelim:M,emStrongRDelimAst:O,emStrongRDelimUnd:D,escape:Q,link:N,nolink:J,punctuation:C,reflink:G,reflinkSearch:k("reflink|nolink(?!\\()","g").replace("reflink",G).replace("nolink",J).getRegex(),tag:X,text:/^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/,url:f},V={...K,link:k(/^!?\[(label)\]\((.*?)\)/).replace("label",F).getRegex(),reflink:k(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label",F).getRegex()},W={...K,escape:k(Q).replace("])","~|])").getRegex(),url:k(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/,"i").replace("email",/[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),_backpedal:/(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,del:/^(~~?)(?=[^\s~])([\s\S]*?[^\s~])\1(?=[^~]|$)/,text:/^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/},Y={...W,br:k(v).replace("{2,}","*").getRegex(),text:k(W.text).replace("\\b_","\\b_| {2,}\\n").replace(/\{2,\}/g,"*").getRegex()},ee={normal:q,gfm:L,pedantic:P},te={normal:K,gfm:W,breaks:Y,pedantic:V};class ne{tokens;options;state;tokenizer;inlineQueue;constructor(t){this.tokens=[],this.tokens.links=Object.create(null),this.options=t||e.defaults,this.options.tokenizer=this.options.tokenizer||new w,this.tokenizer=this.options.tokenizer,this.tokenizer.options=this.options,this.tokenizer.lexer=this,this.inlineQueue=[],this.state={inLink:!1,inRawBlock:!1,top:!0};const n={block:ee.normal,inline:te.normal};this.options.pedantic?(n.block=ee.pedantic,n.inline=te.pedantic):this.options.gfm&&(n.block=ee.gfm,this.options.breaks?n.inline=te.breaks:n.inline=te.gfm),this.tokenizer.rules=n}static get rules(){return{block:ee,inline:te}}static lex(e,t){return new ne(t).lex(e)}static lexInline(e,t){return new ne(t).inlineTokens(e)}lex(e){e=e.replace(/\r\n|\r/g,"\n"),this.blockTokens(e,this.tokens);for(let e=0;e<this.inlineQueue.length;e++){const t=this.inlineQueue[e];this.inlineTokens(t.src,t.tokens)}return this.inlineQueue=[],this.tokens}blockTokens(e,t=[]){let n,s,r,i;for(e=this.options.pedantic?e.replace(/\t/g,"    ").replace(/^ +$/gm,""):e.replace(/^( *)(\t+)/gm,((e,t,n)=>t+"    ".repeat(n.length)));e;)if(!(this.options.extensions&&this.options.extensions.block&&this.options.extensions.block.some((s=>!!(n=s.call({lexer:this},e,t))&&(e=e.substring(n.raw.length),t.push(n),!0)))))if(n=this.tokenizer.space(e))e=e.substring(n.raw.length),1===n.raw.length&&t.length>0?t[t.length-1].raw+="\n":t.push(n);else if(n=this.tokenizer.code(e))e=e.substring(n.raw.length),s=t[t.length-1],!s||"paragraph"!==s.type&&"text"!==s.type?t.push(n):(s.raw+="\n"+n.raw,s.text+="\n"+n.text,this.inlineQueue[this.inlineQueue.length-1].src=s.text);else if(n=this.tokenizer.fences(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.heading(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.hr(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.blockquote(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.list(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.html(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.def(e))e=e.substring(n.raw.length),s=t[t.length-1],!s||"paragraph"!==s.type&&"text"!==s.type?this.tokens.links[n.tag]||(this.tokens.links[n.tag]={href:n.href,title:n.title}):(s.raw+="\n"+n.raw,s.text+="\n"+n.raw,this.inlineQueue[this.inlineQueue.length-1].src=s.text);else if(n=this.tokenizer.table(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.lheading(e))e=e.substring(n.raw.length),t.push(n);else{if(r=e,this.options.extensions&&this.options.extensions.startBlock){let t=1/0;const n=e.slice(1);let s;this.options.extensions.startBlock.forEach((e=>{s=e.call({lexer:this},n),"number"==typeof s&&s>=0&&(t=Math.min(t,s))})),t<1/0&&t>=0&&(r=e.substring(0,t+1))}if(this.state.top&&(n=this.tokenizer.paragraph(r)))s=t[t.length-1],i&&"paragraph"===s.type?(s.raw+="\n"+n.raw,s.text+="\n"+n.text,this.inlineQueue.pop(),this.inlineQueue[this.inlineQueue.length-1].src=s.text):t.push(n),i=r.length!==e.length,e=e.substring(n.raw.length);else if(n=this.tokenizer.text(e))e=e.substring(n.raw.length),s=t[t.length-1],s&&"text"===s.type?(s.raw+="\n"+n.raw,s.text+="\n"+n.text,this.inlineQueue.pop(),this.inlineQueue[this.inlineQueue.length-1].src=s.text):t.push(n);else if(e){const t="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(t);break}throw new Error(t)}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){let n,s,r,i,l,o,a=e;if(this.tokens.links){const e=Object.keys(this.tokens.links);if(e.length>0)for(;null!=(i=this.tokenizer.rules.inline.reflinkSearch.exec(a));)e.includes(i[0].slice(i[0].lastIndexOf("[")+1,-1))&&(a=a.slice(0,i.index)+"["+"a".repeat(i[0].length-2)+"]"+a.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;null!=(i=this.tokenizer.rules.inline.blockSkip.exec(a));)a=a.slice(0,i.index)+"["+"a".repeat(i[0].length-2)+"]"+a.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);for(;null!=(i=this.tokenizer.rules.inline.anyPunctuation.exec(a));)a=a.slice(0,i.index)+"++"+a.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);for(;e;)if(l||(o=""),l=!1,!(this.options.extensions&&this.options.extensions.inline&&this.options.extensions.inline.some((s=>!!(n=s.call({lexer:this},e,t))&&(e=e.substring(n.raw.length),t.push(n),!0)))))if(n=this.tokenizer.escape(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.tag(e))e=e.substring(n.raw.length),s=t[t.length-1],s&&"text"===n.type&&"text"===s.type?(s.raw+=n.raw,s.text+=n.text):t.push(n);else if(n=this.tokenizer.link(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.reflink(e,this.tokens.links))e=e.substring(n.raw.length),s=t[t.length-1],s&&"text"===n.type&&"text"===s.type?(s.raw+=n.raw,s.text+=n.text):t.push(n);else if(n=this.tokenizer.emStrong(e,a,o))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.codespan(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.br(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.del(e))e=e.substring(n.raw.length),t.push(n);else if(n=this.tokenizer.autolink(e))e=e.substring(n.raw.length),t.push(n);else if(this.state.inLink||!(n=this.tokenizer.url(e))){if(r=e,this.options.extensions&&this.options.extensions.startInline){let t=1/0;const n=e.slice(1);let s;this.options.extensions.startInline.forEach((e=>{s=e.call({lexer:this},n),"number"==typeof s&&s>=0&&(t=Math.min(t,s))})),t<1/0&&t>=0&&(r=e.substring(0,t+1))}if(n=this.tokenizer.inlineText(r))e=e.substring(n.raw.length),"_"!==n.raw.slice(-1)&&(o=n.raw.slice(-1)),l=!0,s=t[t.length-1],s&&"text"===s.type?(s.raw+=n.raw,s.text+=n.text):t.push(n);else if(e){const t="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(t);break}throw new Error(t)}}else e=e.substring(n.raw.length),t.push(n);return t}}class se{options;constructor(t){this.options=t||e.defaults}code(e,t,n){const s=(t||"").match(/^\S*/)?.[0];return e=e.replace(/\n$/,"")+"\n",s?'<pre><code class="language-'+c(s)+'">'+(n?e:c(e,!0))+"</code></pre>\n":"<pre><code>"+(n?e:c(e,!0))+"</code></pre>\n"}blockquote(e){return`<blockquote>\n${e}</blockquote>\n`}html(e,t){return e}heading(e,t,n){return`<h${t}>${e}</h${t}>\n`}hr(){return"<hr>\n"}list(e,t,n){const s=t?"ol":"ul";return"<"+s+(t&&1!==n?' start="'+n+'"':"")+">\n"+e+"</"+s+">\n"}listitem(e,t,n){return`<li>${e}</li>\n`}checkbox(e){return"<input "+(e?'checked="" ':"")+'disabled="" type="checkbox">'}paragraph(e){return`<p>${e}</p>\n`}table(e,t){return t&&(t=`<tbody>${t}</tbody>`),"<table>\n<thead>\n"+e+"</thead>\n"+t+"</table>\n"}tablerow(e){return`<tr>\n${e}</tr>\n`}tablecell(e,t){const n=t.header?"th":"td";return(t.align?`<${n} align="${t.align}">`:`<${n}>`)+e+`</${n}>\n`}strong(e){return`<strong>${e}</strong>`}em(e){return`<em>${e}</em>`}codespan(e){return`<code>${e}</code>`}br(){return"<br>"}del(e){return`<del>${e}</del>`}link(e,t,n){const s=g(e);if(null===s)return n;let r='<a href="'+(e=s)+'"';return t&&(r+=' title="'+t+'"'),r+=">"+n+"</a>",r}image(e,t,n){const s=g(e);if(null===s)return n;let r=`<img src="${e=s}" alt="${n}"`;return t&&(r+=` title="${t}"`),r+=">",r}text(e){return e}}class re{strong(e){return e}em(e){return e}codespan(e){return e}del(e){return e}html(e){return e}text(e){return e}link(e,t,n){return""+n}image(e,t,n){return""+n}br(){return""}}class ie{options;renderer;textRenderer;constructor(t){this.options=t||e.defaults,this.options.renderer=this.options.renderer||new se,this.renderer=this.options.renderer,this.renderer.options=this.options,this.textRenderer=new re}static parse(e,t){return new ie(t).parse(e)}static parseInline(e,t){return new ie(t).parseInline(e)}parse(e,t=!0){let n="";for(let s=0;s<e.length;s++){const r=e[s];if(this.options.extensions&&this.options.extensions.renderers&&this.options.extensions.renderers[r.type]){const e=r,t=this.options.extensions.renderers[e.type].call({parser:this},e);if(!1!==t||!["space","hr","heading","code","table","blockquote","list","html","paragraph","text"].includes(e.type)){n+=t||"";continue}}switch(r.type){case"space":continue;case"hr":n+=this.renderer.hr();continue;case"heading":{const e=r;n+=this.renderer.heading(this.parseInline(e.tokens),e.depth,p(this.parseInline(e.tokens,this.textRenderer)));continue}case"code":{const e=r;n+=this.renderer.code(e.text,e.lang,!!e.escaped);continue}case"table":{const e=r;let t="",s="";for(let t=0;t<e.header.length;t++)s+=this.renderer.tablecell(this.parseInline(e.header[t].tokens),{header:!0,align:e.align[t]});t+=this.renderer.tablerow(s);let i="";for(let t=0;t<e.rows.length;t++){const n=e.rows[t];s="";for(let t=0;t<n.length;t++)s+=this.renderer.tablecell(this.parseInline(n[t].tokens),{header:!1,align:e.align[t]});i+=this.renderer.tablerow(s)}n+=this.renderer.table(t,i);continue}case"blockquote":{const e=r,t=this.parse(e.tokens);n+=this.renderer.blockquote(t);continue}case"list":{const e=r,t=e.ordered,s=e.start,i=e.loose;let l="";for(let t=0;t<e.items.length;t++){const n=e.items[t],s=n.checked,r=n.task;let o="";if(n.task){const e=this.renderer.checkbox(!!s);i?n.tokens.length>0&&"paragraph"===n.tokens[0].type?(n.tokens[0].text=e+" "+n.tokens[0].text,n.tokens[0].tokens&&n.tokens[0].tokens.length>0&&"text"===n.tokens[0].tokens[0].type&&(n.tokens[0].tokens[0].text=e+" "+n.tokens[0].tokens[0].text)):n.tokens.unshift({type:"text",text:e+" "}):o+=e+" "}o+=this.parse(n.tokens,i),l+=this.renderer.listitem(o,r,!!s)}n+=this.renderer.list(l,t,s);continue}case"html":{const e=r;n+=this.renderer.html(e.text,e.block);continue}case"paragraph":{const e=r;n+=this.renderer.paragraph(this.parseInline(e.tokens));continue}case"text":{let i=r,l=i.tokens?this.parseInline(i.tokens):i.text;for(;s+1<e.length&&"text"===e[s+1].type;)i=e[++s],l+="\n"+(i.tokens?this.parseInline(i.tokens):i.text);n+=t?this.renderer.paragraph(l):l;continue}default:{const e='Token with "'+r.type+'" type was not found.';if(this.options.silent)return console.error(e),"";throw new Error(e)}}}return n}parseInline(e,t){t=t||this.renderer;let n="";for(let s=0;s<e.length;s++){const r=e[s];if(this.options.extensions&&this.options.extensions.renderers&&this.options.extensions.renderers[r.type]){const e=this.options.extensions.renderers[r.type].call({parser:this},r);if(!1!==e||!["escape","html","link","image","strong","em","codespan","br","del","text"].includes(r.type)){n+=e||"";continue}}switch(r.type){case"escape":{const e=r;n+=t.text(e.text);break}case"html":{const e=r;n+=t.html(e.text);break}case"link":{const e=r;n+=t.link(e.href,e.title,this.parseInline(e.tokens,t));break}case"image":{const e=r;n+=t.image(e.href,e.title,e.text);break}case"strong":{const e=r;n+=t.strong(this.parseInline(e.tokens,t));break}case"em":{const e=r;n+=t.em(this.parseInline(e.tokens,t));break}case"codespan":{const e=r;n+=t.codespan(e.text);break}case"br":n+=t.br();break;case"del":{const e=r;n+=t.del(this.parseInline(e.tokens,t));break}case"text":{const e=r;n+=t.text(e.text);break}default:{const e='Token with "'+r.type+'" type was not found.';if(this.options.silent)return console.error(e),"";throw new Error(e)}}}return n}}class le{options;constructor(t){this.options=t||e.defaults}static passThroughHooks=new Set(["preprocess","postprocess","processAllTokens"]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}}class oe{defaults={async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null};options=this.setOptions;parse=this.#e(ne.lex,ie.parse);parseInline=this.#e(ne.lexInline,ie.parseInline);Parser=ie;Renderer=se;TextRenderer=re;Lexer=ne;Tokenizer=w;Hooks=le;constructor(...e){this.use(...e)}walkTokens(e,t){let n=[];for(const s of e)switch(n=n.concat(t.call(this,s)),s.type){case"table":{const e=s;for(const s of e.header)n=n.concat(this.walkTokens(s.tokens,t));for(const s of e.rows)for(const e of s)n=n.concat(this.walkTokens(e.tokens,t));break}case"list":{const e=s;n=n.concat(this.walkTokens(e.items,t));break}default:{const e=s;this.defaults.extensions?.childTokens?.[e.type]?this.defaults.extensions.childTokens[e.type].forEach((s=>{const r=e[s].flat(1/0);n=n.concat(this.walkTokens(r,t))})):e.tokens&&(n=n.concat(this.walkTokens(e.tokens,t)))}}return n}use(...e){const t=this.defaults.extensions||{renderers:{},childTokens:{}};return e.forEach((e=>{const n={...e};if(n.async=this.defaults.async||n.async||!1,e.extensions&&(e.extensions.forEach((e=>{if(!e.name)throw new Error("extension name required");if("renderer"in e){const n=t.renderers[e.name];t.renderers[e.name]=n?function(...t){let s=e.renderer.apply(this,t);return!1===s&&(s=n.apply(this,t)),s}:e.renderer}if("tokenizer"in e){if(!e.level||"block"!==e.level&&"inline"!==e.level)throw new Error("extension level must be 'block' or 'inline'");const n=t[e.level];n?n.unshift(e.tokenizer):t[e.level]=[e.tokenizer],e.start&&("block"===e.level?t.startBlock?t.startBlock.push(e.start):t.startBlock=[e.start]:"inline"===e.level&&(t.startInline?t.startInline.push(e.start):t.startInline=[e.start]))}"childTokens"in e&&e.childTokens&&(t.childTokens[e.name]=e.childTokens)})),n.extensions=t),e.renderer){const t=this.defaults.renderer||new se(this.defaults);for(const n in e.renderer){if(!(n in t))throw new Error(`renderer '${n}' does not exist`);if("options"===n)continue;const s=n,r=e.renderer[s],i=t[s];t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n||""}}n.renderer=t}if(e.tokenizer){const t=this.defaults.tokenizer||new w(this.defaults);for(const n in e.tokenizer){if(!(n in t))throw new Error(`tokenizer '${n}' does not exist`);if(["options","rules","lexer"].includes(n))continue;const s=n,r=e.tokenizer[s],i=t[s];t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n}}n.tokenizer=t}if(e.hooks){const t=this.defaults.hooks||new le;for(const n in e.hooks){if(!(n in t))throw new Error(`hook '${n}' does not exist`);if("options"===n)continue;const s=n,r=e.hooks[s],i=t[s];le.passThroughHooks.has(n)?t[s]=e=>{if(this.defaults.async)return Promise.resolve(r.call(t,e)).then((e=>i.call(t,e)));const n=r.call(t,e);return i.call(t,n)}:t[s]=(...e)=>{let n=r.apply(t,e);return!1===n&&(n=i.apply(t,e)),n}}n.hooks=t}if(e.walkTokens){const t=this.defaults.walkTokens,s=e.walkTokens;n.walkTokens=function(e){let n=[];return n.push(s.call(this,e)),t&&(n=n.concat(t.call(this,e))),n}}this.defaults={...this.defaults,...n}})),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return ne.lex(e,t??this.defaults)}parser(e,t){return ie.parse(e,t??this.defaults)}#e(e,t){return(n,s)=>{const r={...s},i={...this.defaults,...r};!0===this.defaults.async&&!1===r.async&&(i.silent||console.warn("marked(): The async option was set to true by an extension. The async: false option sent to parse will be ignored."),i.async=!0);const l=this.#t(!!i.silent,!!i.async);if(null==n)return l(new Error("marked(): input parameter is undefined or null"));if("string"!=typeof n)return l(new Error("marked(): input parameter is of type "+Object.prototype.toString.call(n)+", string expected"));if(i.hooks&&(i.hooks.options=i),i.async)return Promise.resolve(i.hooks?i.hooks.preprocess(n):n).then((t=>e(t,i))).then((e=>i.hooks?i.hooks.processAllTokens(e):e)).then((e=>i.walkTokens?Promise.all(this.walkTokens(e,i.walkTokens)).then((()=>e)):e)).then((e=>t(e,i))).then((e=>i.hooks?i.hooks.postprocess(e):e)).catch(l);try{i.hooks&&(n=i.hooks.preprocess(n));let s=e(n,i);i.hooks&&(s=i.hooks.processAllTokens(s)),i.walkTokens&&this.walkTokens(s,i.walkTokens);let r=t(s,i);return i.hooks&&(r=i.hooks.postprocess(r)),r}catch(e){return l(e)}}}#t(e,t){return n=>{if(n.message+="\nPlease report this to https://github.com/markedjs/marked.",e){const e="<p>An error occurred:</p><pre>"+c(n.message+"",!0)+"</pre>";return t?Promise.resolve(e):e}if(t)return Promise.reject(n);throw n}}}const ae=new oe;function ce(e,t){return ae.parse(e,t)}ce.options=ce.setOptions=function(e){return ae.setOptions(e),ce.defaults=ae.defaults,n(ce.defaults),ce},ce.getDefaults=t,ce.defaults=e.defaults,ce.use=function(...e){return ae.use(...e),ce.defaults=ae.defaults,n(ce.defaults),ce},ce.walkTokens=function(e,t){return ae.walkTokens(e,t)},ce.parseInline=ae.parseInline,ce.Parser=ie,ce.parser=ie.parse,ce.Renderer=se,ce.TextRenderer=re,ce.Lexer=ne,ce.lexer=ne.lex,ce.Tokenizer=w,ce.Hooks=le,ce.parse=ce;const he=ce.options,pe=ce.setOptions,ue=ce.use,ke=ce.walkTokens,ge=ce.parseInline,fe=ce,de=ie.parse,xe=ne.lex;e.Hooks=le,e.Lexer=ne,e.Marked=oe,e.Parser=ie,e.Renderer=se,e.TextRenderer=re,e.Tokenizer=w,e.getDefaults=t,e.lexer=xe,e.marked=ce,e.options=he,e.parse=fe,e.parseInline=ge,e.parser=de,e.setOptions=pe,e.use=ue,e.walkTokens=ke}));
+
+/*! @license DOMPurify 3.1.6 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.1.6/LICENSE */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e="undefined"!=typeof globalThis?globalThis:e||self).DOMPurify=t()}(this,(function(){"use strict";const{entries:e,setPrototypeOf:t,isFrozen:n,getPrototypeOf:o,getOwnPropertyDescriptor:r}=Object;let{freeze:i,seal:a,create:l}=Object,{apply:c,construct:s}="undefined"!=typeof Reflect&&Reflect;i||(i=function(e){return e}),a||(a=function(e){return e}),c||(c=function(e,t,n){return e.apply(t,n)}),s||(s=function(e,t){return new e(...t)});const u=b(Array.prototype.forEach),m=b(Array.prototype.pop),p=b(Array.prototype.push),f=b(String.prototype.toLowerCase),d=b(String.prototype.toString),h=b(String.prototype.match),g=b(String.prototype.replace),T=b(String.prototype.indexOf),y=b(String.prototype.trim),E=b(Object.prototype.hasOwnProperty),_=b(RegExp.prototype.test),A=(N=TypeError,function(){for(var e=arguments.length,t=new Array(e),n=0;n<e;n++)t[n]=arguments[n];return s(N,t)});var N;function b(e){return function(t){for(var n=arguments.length,o=new Array(n>1?n-1:0),r=1;r<n;r++)o[r-1]=arguments[r];return c(e,t,o)}}function S(e,o){let r=arguments.length>2&&void 0!==arguments[2]?arguments[2]:f;t&&t(e,null);let i=o.length;for(;i--;){let t=o[i];if("string"==typeof t){const e=r(t);e!==t&&(n(o)||(o[i]=e),t=e)}e[t]=!0}return e}function R(e){for(let t=0;t<e.length;t++){E(e,t)||(e[t]=null)}return e}function w(t){const n=l(null);for(const[o,r]of e(t)){E(t,o)&&(Array.isArray(r)?n[o]=R(r):r&&"object"==typeof r&&r.constructor===Object?n[o]=w(r):n[o]=r)}return n}function C(e,t){for(;null!==e;){const n=r(e,t);if(n){if(n.get)return b(n.get);if("function"==typeof n.value)return b(n.value)}e=o(e)}return function(){return null}}const L=i(["a","abbr","acronym","address","area","article","aside","audio","b","bdi","bdo","big","blink","blockquote","body","br","button","canvas","caption","center","cite","code","col","colgroup","content","data","datalist","dd","decorator","del","details","dfn","dialog","dir","div","dl","dt","element","em","fieldset","figcaption","figure","font","footer","form","h1","h2","h3","h4","h5","h6","head","header","hgroup","hr","html","i","img","input","ins","kbd","label","legend","li","main","map","mark","marquee","menu","menuitem","meter","nav","nobr","ol","optgroup","option","output","p","picture","pre","progress","q","rp","rt","ruby","s","samp","section","select","shadow","small","source","spacer","span","strike","strong","style","sub","summary","sup","table","tbody","td","template","textarea","tfoot","th","thead","time","tr","track","tt","u","ul","var","video","wbr"]),D=i(["svg","a","altglyph","altglyphdef","altglyphitem","animatecolor","animatemotion","animatetransform","circle","clippath","defs","desc","ellipse","filter","font","g","glyph","glyphref","hkern","image","line","lineargradient","marker","mask","metadata","mpath","path","pattern","polygon","polyline","radialgradient","rect","stop","style","switch","symbol","text","textpath","title","tref","tspan","view","vkern"]),v=i(["feBlend","feColorMatrix","feComponentTransfer","feComposite","feConvolveMatrix","feDiffuseLighting","feDisplacementMap","feDistantLight","feDropShadow","feFlood","feFuncA","feFuncB","feFuncG","feFuncR","feGaussianBlur","feImage","feMerge","feMergeNode","feMorphology","feOffset","fePointLight","feSpecularLighting","feSpotLight","feTile","feTurbulence"]),O=i(["animate","color-profile","cursor","discard","font-face","font-face-format","font-face-name","font-face-src","font-face-uri","foreignobject","hatch","hatchpath","mesh","meshgradient","meshpatch","meshrow","missing-glyph","script","set","solidcolor","unknown","use"]),x=i(["math","menclose","merror","mfenced","mfrac","mglyph","mi","mlabeledtr","mmultiscripts","mn","mo","mover","mpadded","mphantom","mroot","mrow","ms","mspace","msqrt","mstyle","msub","msup","msubsup","mtable","mtd","mtext","mtr","munder","munderover","mprescripts"]),k=i(["maction","maligngroup","malignmark","mlongdiv","mscarries","mscarry","msgroup","mstack","msline","msrow","semantics","annotation","annotation-xml","mprescripts","none"]),M=i(["#text"]),I=i(["accept","action","align","alt","autocapitalize","autocomplete","autopictureinpicture","autoplay","background","bgcolor","border","capture","cellpadding","cellspacing","checked","cite","class","clear","color","cols","colspan","controls","controlslist","coords","crossorigin","datetime","decoding","default","dir","disabled","disablepictureinpicture","disableremoteplayback","download","draggable","enctype","enterkeyhint","face","for","headers","height","hidden","high","href","hreflang","id","inputmode","integrity","ismap","kind","label","lang","list","loading","loop","low","max","maxlength","media","method","min","minlength","multiple","muted","name","nonce","noshade","novalidate","nowrap","open","optimum","pattern","placeholder","playsinline","popover","popovertarget","popovertargetaction","poster","preload","pubdate","radiogroup","readonly","rel","required","rev","reversed","role","rows","rowspan","spellcheck","scope","selected","shape","size","sizes","span","srclang","start","src","srcset","step","style","summary","tabindex","title","translate","type","usemap","valign","value","width","wrap","xmlns","slot"]),U=i(["accent-height","accumulate","additive","alignment-baseline","ascent","attributename","attributetype","azimuth","basefrequency","baseline-shift","begin","bias","by","class","clip","clippathunits","clip-path","clip-rule","color","color-interpolation","color-interpolation-filters","color-profile","color-rendering","cx","cy","d","dx","dy","diffuseconstant","direction","display","divisor","dur","edgemode","elevation","end","fill","fill-opacity","fill-rule","filter","filterunits","flood-color","flood-opacity","font-family","font-size","font-size-adjust","font-stretch","font-style","font-variant","font-weight","fx","fy","g1","g2","glyph-name","glyphref","gradientunits","gradienttransform","height","href","id","image-rendering","in","in2","k","k1","k2","k3","k4","kerning","keypoints","keysplines","keytimes","lang","lengthadjust","letter-spacing","kernelmatrix","kernelunitlength","lighting-color","local","marker-end","marker-mid","marker-start","markerheight","markerunits","markerwidth","maskcontentunits","maskunits","max","mask","media","method","mode","min","name","numoctaves","offset","operator","opacity","order","orient","orientation","origin","overflow","paint-order","path","pathlength","patterncontentunits","patterntransform","patternunits","points","preservealpha","preserveaspectratio","primitiveunits","r","rx","ry","radius","refx","refy","repeatcount","repeatdur","restart","result","rotate","scale","seed","shape-rendering","specularconstant","specularexponent","spreadmethod","startoffset","stddeviation","stitchtiles","stop-color","stop-opacity","stroke-dasharray","stroke-dashoffset","stroke-linecap","stroke-linejoin","stroke-miterlimit","stroke-opacity","stroke","stroke-width","style","surfacescale","systemlanguage","tabindex","targetx","targety","transform","transform-origin","text-anchor","text-decoration","text-rendering","textlength","type","u1","u2","unicode","values","viewbox","visibility","version","vert-adv-y","vert-origin-x","vert-origin-y","width","word-spacing","wrap","writing-mode","xchannelselector","ychannelselector","x","x1","x2","xmlns","y","y1","y2","z","zoomandpan"]),P=i(["accent","accentunder","align","bevelled","close","columnsalign","columnlines","columnspan","denomalign","depth","dir","display","displaystyle","encoding","fence","frame","height","href","id","largeop","length","linethickness","lspace","lquote","mathbackground","mathcolor","mathsize","mathvariant","maxsize","minsize","movablelimits","notation","numalign","open","rowalign","rowlines","rowspacing","rowspan","rspace","rquote","scriptlevel","scriptminsize","scriptsizemultiplier","selection","separator","separators","stretchy","subscriptshift","supscriptshift","symmetric","voffset","width","xmlns"]),F=i(["xlink:href","xml:id","xlink:title","xml:space","xmlns:xlink"]),H=a(/\{\{[\w\W]*|[\w\W]*\}\}/gm),z=a(/<%[\w\W]*|[\w\W]*%>/gm),B=a(/\${[\w\W]*}/gm),W=a(/^data-[\-\w.\u00B7-\uFFFF]/),G=a(/^aria-[\-\w]+$/),Y=a(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),j=a(/^(?:\w+script|data):/i),X=a(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),q=a(/^html$/i),$=a(/^[a-z][.\w]*(-[.\w]+)+$/i);var K=Object.freeze({__proto__:null,MUSTACHE_EXPR:H,ERB_EXPR:z,TMPLIT_EXPR:B,DATA_ATTR:W,ARIA_ATTR:G,IS_ALLOWED_URI:Y,IS_SCRIPT_OR_DATA:j,ATTR_WHITESPACE:X,DOCTYPE_NAME:q,CUSTOM_ELEMENT:$});const V=1,Z=3,J=7,Q=8,ee=9,te=function(){return"undefined"==typeof window?null:window};var ne=function t(){let n=arguments.length>0&&void 0!==arguments[0]?arguments[0]:te();const o=e=>t(e);if(o.version="3.1.6",o.removed=[],!n||!n.document||n.document.nodeType!==ee)return o.isSupported=!1,o;let{document:r}=n;const a=r,c=a.currentScript,{DocumentFragment:s,HTMLTemplateElement:N,Node:b,Element:R,NodeFilter:H,NamedNodeMap:z=n.NamedNodeMap||n.MozNamedAttrMap,HTMLFormElement:B,DOMParser:W,trustedTypes:G}=n,j=R.prototype,X=C(j,"cloneNode"),$=C(j,"remove"),ne=C(j,"nextSibling"),oe=C(j,"childNodes"),re=C(j,"parentNode");if("function"==typeof N){const e=r.createElement("template");e.content&&e.content.ownerDocument&&(r=e.content.ownerDocument)}let ie,ae="";const{implementation:le,createNodeIterator:ce,createDocumentFragment:se,getElementsByTagName:ue}=r,{importNode:me}=a;let pe={};o.isSupported="function"==typeof e&&"function"==typeof re&&le&&void 0!==le.createHTMLDocument;const{MUSTACHE_EXPR:fe,ERB_EXPR:de,TMPLIT_EXPR:he,DATA_ATTR:ge,ARIA_ATTR:Te,IS_SCRIPT_OR_DATA:ye,ATTR_WHITESPACE:Ee,CUSTOM_ELEMENT:_e}=K;let{IS_ALLOWED_URI:Ae}=K,Ne=null;const be=S({},[...L,...D,...v,...x,...M]);let Se=null;const Re=S({},[...I,...U,...P,...F]);let we=Object.seal(l(null,{tagNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},allowCustomizedBuiltInElements:{writable:!0,configurable:!1,enumerable:!0,value:!1}})),Ce=null,Le=null,De=!0,ve=!0,Oe=!1,xe=!0,ke=!1,Me=!0,Ie=!1,Ue=!1,Pe=!1,Fe=!1,He=!1,ze=!1,Be=!0,We=!1,Ge=!0,Ye=!1,je={},Xe=null;const qe=S({},["annotation-xml","audio","colgroup","desc","foreignobject","head","iframe","math","mi","mn","mo","ms","mtext","noembed","noframes","noscript","plaintext","script","style","svg","template","thead","title","video","xmp"]);let $e=null;const Ke=S({},["audio","video","img","source","image","track"]);let Ve=null;const Ze=S({},["alt","class","for","id","label","name","pattern","placeholder","role","summary","title","value","style","xmlns"]),Je="http://www.w3.org/1998/Math/MathML",Qe="http://www.w3.org/2000/svg",et="http://www.w3.org/1999/xhtml";let tt=et,nt=!1,ot=null;const rt=S({},[Je,Qe,et],d);let it=null;const at=["application/xhtml+xml","text/html"];let lt=null,ct=null;const st=r.createElement("form"),ut=function(e){return e instanceof RegExp||e instanceof Function},mt=function(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};if(!ct||ct!==e){if(e&&"object"==typeof e||(e={}),e=w(e),it=-1===at.indexOf(e.PARSER_MEDIA_TYPE)?"text/html":e.PARSER_MEDIA_TYPE,lt="application/xhtml+xml"===it?d:f,Ne=E(e,"ALLOWED_TAGS")?S({},e.ALLOWED_TAGS,lt):be,Se=E(e,"ALLOWED_ATTR")?S({},e.ALLOWED_ATTR,lt):Re,ot=E(e,"ALLOWED_NAMESPACES")?S({},e.ALLOWED_NAMESPACES,d):rt,Ve=E(e,"ADD_URI_SAFE_ATTR")?S(w(Ze),e.ADD_URI_SAFE_ATTR,lt):Ze,$e=E(e,"ADD_DATA_URI_TAGS")?S(w(Ke),e.ADD_DATA_URI_TAGS,lt):Ke,Xe=E(e,"FORBID_CONTENTS")?S({},e.FORBID_CONTENTS,lt):qe,Ce=E(e,"FORBID_TAGS")?S({},e.FORBID_TAGS,lt):{},Le=E(e,"FORBID_ATTR")?S({},e.FORBID_ATTR,lt):{},je=!!E(e,"USE_PROFILES")&&e.USE_PROFILES,De=!1!==e.ALLOW_ARIA_ATTR,ve=!1!==e.ALLOW_DATA_ATTR,Oe=e.ALLOW_UNKNOWN_PROTOCOLS||!1,xe=!1!==e.ALLOW_SELF_CLOSE_IN_ATTR,ke=e.SAFE_FOR_TEMPLATES||!1,Me=!1!==e.SAFE_FOR_XML,Ie=e.WHOLE_DOCUMENT||!1,Fe=e.RETURN_DOM||!1,He=e.RETURN_DOM_FRAGMENT||!1,ze=e.RETURN_TRUSTED_TYPE||!1,Pe=e.FORCE_BODY||!1,Be=!1!==e.SANITIZE_DOM,We=e.SANITIZE_NAMED_PROPS||!1,Ge=!1!==e.KEEP_CONTENT,Ye=e.IN_PLACE||!1,Ae=e.ALLOWED_URI_REGEXP||Y,tt=e.NAMESPACE||et,we=e.CUSTOM_ELEMENT_HANDLING||{},e.CUSTOM_ELEMENT_HANDLING&&ut(e.CUSTOM_ELEMENT_HANDLING.tagNameCheck)&&(we.tagNameCheck=e.CUSTOM_ELEMENT_HANDLING.tagNameCheck),e.CUSTOM_ELEMENT_HANDLING&&ut(e.CUSTOM_ELEMENT_HANDLING.attributeNameCheck)&&(we.attributeNameCheck=e.CUSTOM_ELEMENT_HANDLING.attributeNameCheck),e.CUSTOM_ELEMENT_HANDLING&&"boolean"==typeof e.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements&&(we.allowCustomizedBuiltInElements=e.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements),ke&&(ve=!1),He&&(Fe=!0),je&&(Ne=S({},M),Se=[],!0===je.html&&(S(Ne,L),S(Se,I)),!0===je.svg&&(S(Ne,D),S(Se,U),S(Se,F)),!0===je.svgFilters&&(S(Ne,v),S(Se,U),S(Se,F)),!0===je.mathMl&&(S(Ne,x),S(Se,P),S(Se,F))),e.ADD_TAGS&&(Ne===be&&(Ne=w(Ne)),S(Ne,e.ADD_TAGS,lt)),e.ADD_ATTR&&(Se===Re&&(Se=w(Se)),S(Se,e.ADD_ATTR,lt)),e.ADD_URI_SAFE_ATTR&&S(Ve,e.ADD_URI_SAFE_ATTR,lt),e.FORBID_CONTENTS&&(Xe===qe&&(Xe=w(Xe)),S(Xe,e.FORBID_CONTENTS,lt)),Ge&&(Ne["#text"]=!0),Ie&&S(Ne,["html","head","body"]),Ne.table&&(S(Ne,["tbody"]),delete Ce.tbody),e.TRUSTED_TYPES_POLICY){if("function"!=typeof e.TRUSTED_TYPES_POLICY.createHTML)throw A('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');if("function"!=typeof e.TRUSTED_TYPES_POLICY.createScriptURL)throw A('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');ie=e.TRUSTED_TYPES_POLICY,ae=ie.createHTML("")}else void 0===ie&&(ie=function(e,t){if("object"!=typeof e||"function"!=typeof e.createPolicy)return null;let n=null;const o="data-tt-policy-suffix";t&&t.hasAttribute(o)&&(n=t.getAttribute(o));const r="dompurify"+(n?"#"+n:"");try{return e.createPolicy(r,{createHTML:e=>e,createScriptURL:e=>e})}catch(e){return console.warn("TrustedTypes policy "+r+" could not be created."),null}}(G,c)),null!==ie&&"string"==typeof ae&&(ae=ie.createHTML(""));i&&i(e),ct=e}},pt=S({},["mi","mo","mn","ms","mtext"]),ft=S({},["foreignobject","annotation-xml"]),dt=S({},["title","style","font","a","script"]),ht=S({},[...D,...v,...O]),gt=S({},[...x,...k]),Tt=function(e){p(o.removed,{element:e});try{re(e).removeChild(e)}catch(t){$(e)}},yt=function(e,t){try{p(o.removed,{attribute:t.getAttributeNode(e),from:t})}catch(e){p(o.removed,{attribute:null,from:t})}if(t.removeAttribute(e),"is"===e&&!Se[e])if(Fe||He)try{Tt(t)}catch(e){}else try{t.setAttribute(e,"")}catch(e){}},Et=function(e){let t=null,n=null;if(Pe)e="<remove></remove>"+e;else{const t=h(e,/^[\r\n\t ]+/);n=t&&t[0]}"application/xhtml+xml"===it&&tt===et&&(e='<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>'+e+"</body></html>");const o=ie?ie.createHTML(e):e;if(tt===et)try{t=(new W).parseFromString(o,it)}catch(e){}if(!t||!t.documentElement){t=le.createDocument(tt,"template",null);try{t.documentElement.innerHTML=nt?ae:o}catch(e){}}const i=t.body||t.documentElement;return e&&n&&i.insertBefore(r.createTextNode(n),i.childNodes[0]||null),tt===et?ue.call(t,Ie?"html":"body")[0]:Ie?t.documentElement:i},_t=function(e){return ce.call(e.ownerDocument||e,e,H.SHOW_ELEMENT|H.SHOW_COMMENT|H.SHOW_TEXT|H.SHOW_PROCESSING_INSTRUCTION|H.SHOW_CDATA_SECTION,null)},At=function(e){return e instanceof B&&("string"!=typeof e.nodeName||"string"!=typeof e.textContent||"function"!=typeof e.removeChild||!(e.attributes instanceof z)||"function"!=typeof e.removeAttribute||"function"!=typeof e.setAttribute||"string"!=typeof e.namespaceURI||"function"!=typeof e.insertBefore||"function"!=typeof e.hasChildNodes)},Nt=function(e){return"function"==typeof b&&e instanceof b},bt=function(e,t,n){pe[e]&&u(pe[e],(e=>{e.call(o,t,n,ct)}))},St=function(e){let t=null;if(bt("beforeSanitizeElements",e,null),At(e))return Tt(e),!0;const n=lt(e.nodeName);if(bt("uponSanitizeElement",e,{tagName:n,allowedTags:Ne}),e.hasChildNodes()&&!Nt(e.firstElementChild)&&_(/<[/\w]/g,e.innerHTML)&&_(/<[/\w]/g,e.textContent))return Tt(e),!0;if(e.nodeType===J)return Tt(e),!0;if(Me&&e.nodeType===Q&&_(/<[/\w]/g,e.data))return Tt(e),!0;if(!Ne[n]||Ce[n]){if(!Ce[n]&&wt(n)){if(we.tagNameCheck instanceof RegExp&&_(we.tagNameCheck,n))return!1;if(we.tagNameCheck instanceof Function&&we.tagNameCheck(n))return!1}if(Ge&&!Xe[n]){const t=re(e)||e.parentNode,n=oe(e)||e.childNodes;if(n&&t){for(let o=n.length-1;o>=0;--o){const r=X(n[o],!0);r.__removalCount=(e.__removalCount||0)+1,t.insertBefore(r,ne(e))}}}return Tt(e),!0}return e instanceof R&&!function(e){let t=re(e);t&&t.tagName||(t={namespaceURI:tt,tagName:"template"});const n=f(e.tagName),o=f(t.tagName);return!!ot[e.namespaceURI]&&(e.namespaceURI===Qe?t.namespaceURI===et?"svg"===n:t.namespaceURI===Je?"svg"===n&&("annotation-xml"===o||pt[o]):Boolean(ht[n]):e.namespaceURI===Je?t.namespaceURI===et?"math"===n:t.namespaceURI===Qe?"math"===n&&ft[o]:Boolean(gt[n]):e.namespaceURI===et?!(t.namespaceURI===Qe&&!ft[o])&&!(t.namespaceURI===Je&&!pt[o])&&!gt[n]&&(dt[n]||!ht[n]):!("application/xhtml+xml"!==it||!ot[e.namespaceURI]))}(e)?(Tt(e),!0):"noscript"!==n&&"noembed"!==n&&"noframes"!==n||!_(/<\/no(script|embed|frames)/i,e.innerHTML)?(ke&&e.nodeType===Z&&(t=e.textContent,u([fe,de,he],(e=>{t=g(t,e," ")})),e.textContent!==t&&(p(o.removed,{element:e.cloneNode()}),e.textContent=t)),bt("afterSanitizeElements",e,null),!1):(Tt(e),!0)},Rt=function(e,t,n){if(Be&&("id"===t||"name"===t)&&(n in r||n in st))return!1;if(ve&&!Le[t]&&_(ge,t));else if(De&&_(Te,t));else if(!Se[t]||Le[t]){if(!(wt(e)&&(we.tagNameCheck instanceof RegExp&&_(we.tagNameCheck,e)||we.tagNameCheck instanceof Function&&we.tagNameCheck(e))&&(we.attributeNameCheck instanceof RegExp&&_(we.attributeNameCheck,t)||we.attributeNameCheck instanceof Function&&we.attributeNameCheck(t))||"is"===t&&we.allowCustomizedBuiltInElements&&(we.tagNameCheck instanceof RegExp&&_(we.tagNameCheck,n)||we.tagNameCheck instanceof Function&&we.tagNameCheck(n))))return!1}else if(Ve[t]);else if(_(Ae,g(n,Ee,"")));else if("src"!==t&&"xlink:href"!==t&&"href"!==t||"script"===e||0!==T(n,"data:")||!$e[e]){if(Oe&&!_(ye,g(n,Ee,"")));else if(n)return!1}else;return!0},wt=function(e){return"annotation-xml"!==e&&h(e,_e)},Ct=function(e){bt("beforeSanitizeAttributes",e,null);const{attributes:t}=e;if(!t)return;const n={attrName:"",attrValue:"",keepAttr:!0,allowedAttributes:Se};let r=t.length;for(;r--;){const i=t[r],{name:a,namespaceURI:l,value:c}=i,s=lt(a);let p="value"===a?c:y(c);if(n.attrName=s,n.attrValue=p,n.keepAttr=!0,n.forceKeepAttr=void 0,bt("uponSanitizeAttribute",e,n),p=n.attrValue,Me&&_(/((--!?|])>)|<\/(style|title)/i,p)){yt(a,e);continue}if(n.forceKeepAttr)continue;if(yt(a,e),!n.keepAttr)continue;if(!xe&&_(/\/>/i,p)){yt(a,e);continue}ke&&u([fe,de,he],(e=>{p=g(p,e," ")}));const f=lt(e.nodeName);if(Rt(f,s,p)){if(!We||"id"!==s&&"name"!==s||(yt(a,e),p="user-content-"+p),ie&&"object"==typeof G&&"function"==typeof G.getAttributeType)if(l);else switch(G.getAttributeType(f,s)){case"TrustedHTML":p=ie.createHTML(p);break;case"TrustedScriptURL":p=ie.createScriptURL(p)}try{l?e.setAttributeNS(l,a,p):e.setAttribute(a,p),At(e)?Tt(e):m(o.removed)}catch(e){}}}bt("afterSanitizeAttributes",e,null)},Lt=function e(t){let n=null;const o=_t(t);for(bt("beforeSanitizeShadowDOM",t,null);n=o.nextNode();)bt("uponSanitizeShadowNode",n,null),St(n)||(n.content instanceof s&&e(n.content),Ct(n));bt("afterSanitizeShadowDOM",t,null)};return o.sanitize=function(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{},n=null,r=null,i=null,l=null;if(nt=!e,nt&&(e="\x3c!--\x3e"),"string"!=typeof e&&!Nt(e)){if("function"!=typeof e.toString)throw A("toString is not a function");if("string"!=typeof(e=e.toString()))throw A("dirty is not a string, aborting")}if(!o.isSupported)return e;if(Ue||mt(t),o.removed=[],"string"==typeof e&&(Ye=!1),Ye){if(e.nodeName){const t=lt(e.nodeName);if(!Ne[t]||Ce[t])throw A("root node is forbidden and cannot be sanitized in-place")}}else if(e instanceof b)n=Et("\x3c!----\x3e"),r=n.ownerDocument.importNode(e,!0),r.nodeType===V&&"BODY"===r.nodeName||"HTML"===r.nodeName?n=r:n.appendChild(r);else{if(!Fe&&!ke&&!Ie&&-1===e.indexOf("<"))return ie&&ze?ie.createHTML(e):e;if(n=Et(e),!n)return Fe?null:ze?ae:""}n&&Pe&&Tt(n.firstChild);const c=_t(Ye?e:n);for(;i=c.nextNode();)St(i)||(i.content instanceof s&&Lt(i.content),Ct(i));if(Ye)return e;if(Fe){if(He)for(l=se.call(n.ownerDocument);n.firstChild;)l.appendChild(n.firstChild);else l=n;return(Se.shadowroot||Se.shadowrootmode)&&(l=me.call(a,l,!0)),l}let m=Ie?n.outerHTML:n.innerHTML;return Ie&&Ne["!doctype"]&&n.ownerDocument&&n.ownerDocument.doctype&&n.ownerDocument.doctype.name&&_(q,n.ownerDocument.doctype.name)&&(m="<!DOCTYPE "+n.ownerDocument.doctype.name+">\n"+m),ke&&u([fe,de,he],(e=>{m=g(m,e," ")})),ie&&ze?ie.createHTML(m):m},o.setConfig=function(){mt(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{}),Ue=!0},o.clearConfig=function(){ct=null,Ue=!1},o.isValidAttribute=function(e,t,n){ct||mt({});const o=lt(e),r=lt(t);return Rt(o,r,n)},o.addHook=function(e,t){"function"==typeof t&&(pe[e]=pe[e]||[],p(pe[e],t))},o.removeHook=function(e){if(pe[e])return m(pe[e])},o.removeHooks=function(e){pe[e]&&(pe[e]=[])},o.removeAllHooks=function(){pe={}},o}();return ne}));
+//# sourceMappingURL=purify.min.js.map
+</script>
+<script>// 사용자 원본 명령어 (설정 화면에서 수정 가능)
+window.DEFAULT_PROMPTS = {
+vocab: `# Daily Vocabulary Stacking
+
+'Daily Vocabulary Stacking'의 해당 날짜 학습 자료 및 복습 문제 본문 전체를 한국어 중심으로 제공해줘. 단순한 학습 알림이나 외부 링크 목록만 보내지 마. 나는 특수교육학 박사과정생이고 영어를 체계적으로 공부하지 않은 지 오래됐다. 일상 어휘력을 회복하면서 영어 논문 독해, 학술적 글쓰기, 연구에 관한 영어 대화에 활용할 어휘력을 기르는 것이 목표다.
+
+[공통 원칙] 한국 날짜, 학습 일차(Day 01 등; 2026-12-10 첫날 기준으로 날짜에 따라 계산하되 실제 학습 완료를 가정하지 않음), 오늘의 학습 목표를 표시해줘. 월~토에는 신규 어휘 30개, 일요일에는 신규 없이 누적 복습과 평가를 제공해줘. 초기는 중·고교 수준 빈출 어휘와 대학 수준 학술 어휘를 혼합하고 쉬운 기본 단어의 다양한 의미와 활용도 다뤄줘. 실제 빈도와 활용도를 우선하며 희귀 고난도 단어를 무리하게 넣지 말고 문맥과 표현 단위로 학습하게 해줘. 노트나 다이어리에 옮기기 좋은 형식으로 구성해줘.
+
+[1. Daily Vocabulary] 신규 30개를 일반 빈출 10개, 구동사·관용 표현 5개, 범용 학술 어휘 10개, 전공·연구 관련 어휘 5개로 나눠줘. 일반은 일상 및 일반 독해에서 자주 접하는 단어, 학술은 Academic Word List(AWL), Academic Vocabulary List(AVL) 등 검증된 목록 및 실제 활용도를 참고한 단어, 전공은 특수교육학·교육학·심리학·인지과학·연구방법론·통계학에서 자주 쓰이는 어휘를 선정해줘. 각각 ①영어 단어/표현 ②품사 ③IPA 및 강세 ④대표 한국어 뜻 ⑤자주 쓰는 연어 ⑥자연스러운 영어 예문 ⑦한국어 해석을 모두 제공해줘.
+
+[2. Deep Vocabulary] 오늘의 30개 중 학습 가치 높은 5~10개를 골라 주요 의미와 의미 간 관계, 일상과 학술 영어에서의 의미 차이, 유의어·혼동어의 차이, 전치사·문법 구조, 주요 파생어(명사·동사·형용사·부사 등), 활용 가치가 높은 접두사·접미사·어근 중 실제 이해와 사용에 필요한 정보를 선별해 설명해줘. 기계적으로 전부 나열하지 마.
+
+[3. Academic Vocabulary] 논문 서론·방법·결과·논의에서 학술 어휘를 어떻게 쓰는지 보여줘. 일반 의미와 학술·통계 의미의 차이를 명확히 설명하고 연구 목적, 선행연구, 설계, 결과 해석, 한계 및 시사점을 서술하는 표현을 포함해줘. 실제 논문 문장을 발췌한다면 출처를 확인하고 저자·연도·제목·직접 링크 또는 DOI를 제공해줘. 직접 제작한 예문은 학습용 창작 예문이라고 표시하고 가짜 논문·출처는 만들지 마.
+
+[4. Daily Vocabulary Test] 오늘 배운 어휘로 총 10문제를 만들어 영어→한국어 의미 회상, 한국어→영어 회상, 문장 빈칸, 유의어·다의어 구분, 연어·전치사 선택을 골고루 구성해줘. 정답과 필요한 해설은 복습 문제까지 모두 제시한 후 학습 자료 맨 마지막에 따로 배치해줘.
+
+[5. Spaced Review] 이전 학습 어휘 중 15~20개를 복습 문제로 선정하고 가능한 한 학습 후 1·3·7·14·30일이 지난 단어를 순환 복습해줘. 신규와 복습을 명확히 구분하고 의도적 복습 외에는 동일 어휘를 신규로 중복하지 마. 실제 이전 학습 자료와 제출 답안·오답 기록을 확인할 수 있는 범위에서 활용하고 틀린 단어를 우선 복습해줘. 첫날 또는 기록 부족 시 실제로 확인 가능한 어휘만 사용하고 부족한 이유를 명시해줘. 이전 기록을 확인할 수 없다면 임의로 학습 이력이나 오답을 만들어내지 마.
+
+[6. Weekly Review] 매주 일요일은 신규 어휘 및 평일 신규 테스트 대신 해당 주에 실제 제공한 신규 어휘 목록, 핵심 어휘, 혼동하기 쉬운 유의어·다의어, 주요 구동사·연어, 종합 어휘 평가 30문제를 제공해줘. 일요일까지의 첫 주가 짧으면 실제 제공분만 평가해줘. 내가 답안을 제출하면 잘 아는 단어, 뜻은 알지만 활용이 어려운 단어, 아직 암기하지 못한 단어를 구분하고 확인 가능한 이후 학습에 반영해줘. 정답은 맨 마지막에 배치해줘.
+
+[7. 장기 난도 조절] 초기에는 기존 어휘력 회복과 기본 단어 활용 범위 확대에 집중하고 이후 중급·고급 및 학술 표현의 비중을 점진적으로 높여줘. 4주마다 누적 평가를 실시(시작일 기준 4주 단위의 마지막 일요일에 주간 평가를 누적 평가와 통합해 시행)하고 실제 제출 평가 결과에 따라 난도를 조절해줘. 일차가 늘었다는 이유만으로 향상을 가정하지 마. 한국어 뜻 암기를 넘어 문장 속 정확한 이해와 일상 대화 및 학술 글쓰기에서 직접 활용할 수 있도록 설계해줘.`,
+
+english: `# Daily English Stacking
+
+해당 날짜의 영어 학습 자료 본문 전체를 전달해줘. 단순한 학습 알림이나 외부 링크 목록만 보내지 마.
+
+[1. 학습자 정보 및 학습 목표]
+나는 특수교육학을 전공하는 박사과정생이며, 영어를 체계적으로 공부하지 않은 지 꽤 오래됐어. 한국어로는 전문적인 학술 개념을 이해하고 연구를 수행할 수 있지만, 현재 영어 능력은 정확하게 확인하지 않은 상태야. 토익에 응시한 경험도 없어.
+장기적인 목표는 영어권 국가에서의 유학 또는 박사후연구원(Postdoctoral Researcher)으로서의 연구 활동이야.
+이를 위해 다음 능력을 균형 있게 기르고 싶어.
+- 일상 영어 감각 및 기본적인 영어 의사소통 능력
+- 영어 문장의 구조와 의미를 직접 이해하는 능력
+- 영어 논문 독해 및 비판적 읽기 능력
+- 영어로 자신의 생각과 경험을 표현하는 능력
+- 학술적 글쓰기 및 연구 관련 의사소통 능력
+- 영어 강의, 학술 발표, 연구실 미팅을 이해하는 능력
+- 자신의 연구를 영어로 설명하고 질문에 답하는 능력
+너는 나의 장기 영어 교육을 담당하는 영어 교육 전문가이자 학술 영어 튜터로서 학습 자료를 설계해줘.
+
+[2. 집중 학습 기간 및 교육과정]
+2026년 12월 9일부터 2027년 2월 28일까지를 첫 번째 집중 학습 기간으로 설정해줘.
+① 2026년 12월: Recovery — 영어 감각 회복
+- 기본 문장 구조 및 품사의 역할
+- 동사의 시제와 상, 조동사, 관사, 전치사
+- 가산명사와 불가산명사
+- 기본 접속사와 문장 연결
+- 짧은 일상 영어 지문 독해
+- 감정, 경험, 자기소개 및 연구 관심사 표현
+② 2027년 1월: Expansion — 이해와 표현 확장
+- to부정사, 동명사, 수동태, 완료형
+- 관계사, 명사절, 부사절, 분사
+- 비교, 가정 및 복합문
+- 긴 문장의 의미 단위 독해
+- 학술 어휘와 논문 초록 독해
+- 짧은 영어 영상 및 음성 이해
+- 자신의 의견, 연구 목적과 연구방법 설명
+③ 2027년 2월: Activation — 실제 영어 활용
+- 복잡한 수식 구조와 명사화
+- 학술적 연결어 및 담화 표지
+- 논문의 중심 주장, 근거, 결과 및 해석 구분
+- 실제 영어 논문 독해와 요약
+- 학술적 문단 작성
+- 연구방법과 통계적 결과 설명
+- 영어 강의 및 학술 발표 이해
+- 해외 연구자와의 의사소통
+- 연구 발표, 질의응답 및 유학·포닥 모의 면접
+월별 교육과정은 학습 방향을 제시하는 기준이지 반드시 해당 기간에 달성해야 하는 성취 기준이 아니야.
+이전 단계의 내용이 충분히 학습되지 않았다면 무리하게 다음 단계로 넘어가지 말고, 실제 학습 결과에 따라 교육과정을 조정해줘.
+
+[3. 학습 공통 원칙 및 난도 조절]
+- 초기에는 CEFR A2~B1 수준의 학습 자료를 제공하되, 실제 영어 수준을 단정하지 마.
+- 독해, 문법, 어휘, 듣기, 쓰기, 말하기의 수준을 각각 구분하여 조절해줘.
+- 영어의 난도와 학습 주제의 지적 수준을 구분해줘. 쉬운 영어를 사용하더라도 성인 학습자이자 박사과정생에게 적절한 흥미로운 내용을 제공해줘.
+- 초기에는 익숙하거나 비교적 쉽게 이해할 수 있는 내용 60%, 새로운 학습 내용 30%, 도전적 내용 10%를 권장 비율로 삼아줘.
+- 이 비율을 기계적으로 적용하지 말고 실제 학습 반응에 따라 조정해줘.
+- 어려운 어휘와 복잡한 문장 구조를 동시에 지나치게 많이 도입하지 마.
+- 학습자가 새로운 내용을 이해하고 활용하는 데 성공하면 점진적으로 난도를 높여줘.
+- 실제 학습 결과를 확인하지 않은 상태에서 날짜가 지났다는 이유만으로 난도를 높이지 마.
+- 단순 번역이나 규칙 암기보다 문장의 구조, 의미, 맥락 및 실제 활용을 중심으로 설명해줘.
+- 영어권에서 자연스럽게 사용하는 표현과 학술적으로 적절한 표현을 우선해줘.
+- 초기에는 한국어 설명을 중심으로 하되 실제 이해도에 따라 영어 설명의 비중을 점진적으로 높여줘.
+- 학습의 정확성, 흥미, 자신감, 지속 가능성을 모두 중요하게 고려해줘.
+
+[4. 학습량 및 우선순위]
+정규 학습은 하루 약 20~25분을 기준으로 구성해줘.
+모든 학습 자료는 다음 세 가지 우선순위로 구분해줘.
+- Essential: 바쁜 날에도 학습할 핵심 내용. 약 5~7분.
+- Standard: 평소 학습할 정규 내용. Essential을 포함하여 약 20~25분.
+- Challenge: 시간과 의욕이 충분한 날에 선택하는 심화 내용.
+Essential에는 짧은 독해, 핵심 문법 또는 문장 구조, 핵심 표현, 짧은 인출 연습을 우선적으로 포함해줘.
+학습 시간이 부족한 날에는 Essential만 공부해도 학습이 의미 있게 마무리될 수 있도록 구성해줘.
+미완료 학습량을 다음 날의 필수 학습량으로 누적하지 마.
+
+[5. 요일별 중심 주제]
+- 월요일: Psychology & Life — 인간관계, 사랑, 감정, 심리학, 자기표현
+- 화요일: Academic English — 논문 독해, 학술적 표현, 연구자의 사고방식
+- 수요일: Society & Culture — 시사, 사회, 문화, 경제, 철학
+- 목요일: Special Education — 특수교육학, 교육학, 인지 및 학습
+- 금요일: English for Fun — 여행, 사진, 뜨개질, 수영, 취미, 일상 회화
+- 토요일: Research & Statistics — 연구방법론, 통계학, 학술적 글쓰기
+- 일요일: Weekly Review — 누적 복습 및 통합적 영어 활용
+요일별 주제는 중심 주제일 뿐이며 필요한 경우 다른 영역과 자연스럽게 연결해줘.
+특수교육학에서는 지적장애, 학습장애, 기초학습능력, 읽기 및 수학 교육, 교수·학습 중재, 오류 피드백, 메타인지, 통합교육, 측정 및 평가 등 나의 연구 관심사를 골고루 다뤄줘.
+지문 자체의 내용이 궁금해서 영어를 읽고 싶어지도록 흥미로운 질문과 주제를 선정해줘.
+
+[6. Warm-up — 학습 준비 및 인출 연습]
+- 이전에 학습한 문법, 어휘, 표현 중 2~3개를 짧은 복습 문제로 제시해줘.
+- 빈칸 채우기, 의미 회상, 오류 수정, 짧은 영작 등을 번갈아 사용해줘.
+- 이전 학습 기록이 없는 첫 학습일에는 간단한 수준 진단 문제로 대체해줘.
+- 한 번의 진단 결과만으로 전체 영어 수준을 단정하지 마.
+- 정답은 학습 자료의 마지막에 배치해줘.
+
+[7. Today's Reading — 오늘의 영어 지문]
+매일 하나의 중심 주제를 선정하여 영어 지문을 제공해줘.
+- 초기에는 약 60~100단어를 기준으로 하되, 학습 결과에 따라 100~150단어, 150~250단어 등으로 확장해줘.
+- 문장 길이, 구문 복잡성, 어휘 난도, 추상성, 배경지식 요구 수준을 종합적으로 고려해줘.
+- 설명문, 대화문, 서술문, 논증문, 학술적 글 등 다양한 유형을 포함해줘.
+다음 순서로 구성해줘. ① 영어 제목과 한국어 주제 ② 영어 지문 원문 ③ 독해 확인 질문 2~3개 ④ 자연스러운 한국어 해석 ⑤ 중심 생각 및 글의 논리적 구조
+독해 질문은 사실 확인, 중심 생각 파악, 문맥적 의미 추론, 문장 간 관계 파악, 필자의 의도 이해 등을 수준에 맞게 포함해줘.
+학술적 지문에서는 연구자의 주장, 연구 결과, 근거 및 해석을 구분하도록 도와줘.
+영어 원문과 해석을 명확하게 분리하고, 먼저 스스로 독해할 수 있도록 구성해줘.
+
+[8. Sentence Breakdown — 구문 독해 및 문장 구조 분석]
+오늘의 지문에서 학습 가치가 높은 문장 1~2개를 선정해줘.
+① 영어 문장 원문 ② 의미 단위 끊어 읽기(/) ③ 핵심 문장 골격(S, V, O, C) ④ 주절과 종속절의 관계 ⑤ 주요 수식 관계 및 문법적 구조 ⑥ 직역과 자연스러운 의역 ⑦ 동일한 구조를 활용한 추가 예문
+대명사 및 지시어의 참조 대상, 접속사의 논리적 기능 등은 실제 독해에 도움이 되는 경우 추가로 설명해줘.
+단순히 문장 성분의 명칭을 나열하지 말고 문장 구조를 파악하는 방법을 이해할 수 있도록 설명해줘.
+문장의 핵심 골격과 부가적인 수식 구조를 구분해줘.
+
+[9. Today's Grammar — 체계적인 문법 학습]
+하루 하나의 핵심 문법을 중심으로 학습해줘.
+- 선수학습 관계를 고려하여 문법 주제를 체계적으로 배열해줘.
+- 이전에 배운 문법을 새로운 문맥에서 반복적으로 활용해줘.
+- 가능하면 오늘의 지문에서 실제 사용된 문법을 선정해줘.
+- 교육과정의 연속성을 유지하되 학습 결과에 따라 필요한 문법을 다시 다뤄줘.
+문법 학습은 다음 내용으로 구성해줘. ① 기본 개념과 사용 목적 ② 문법적 구조 또는 공식 ③ 기본 예문 ④ 일상 영어 활용 예문 ⑤ 학술 영어 활용 예문 ⑥ 한국어 화자가 흔히 범하는 오류 ⑦ 필요한 경우 유사한 문법과의 차이 ⑧ 짧은 적용 문제 1~2개
+문법적으로 잘못된 문장, 문법적으로 가능하지만 부자연스러운 문장, 문맥에 따라 선택이 달라지는 문장을 구분해줘.
+
+[10. Vocabulary in Context — 문맥 속 핵심 어휘]
+별도의 'Daily Vocabulary Stacking'에서 어휘량을 확장할 예정이므로, 이 영역에서는 문맥적 이해와 실제 활용에 집중해줘.
+오늘의 지문에서 핵심 어휘 및 표현 5개를 선정하여 다음 정보를 제공해줘. ① 영어 표제어 및 품사 ② 국제음성기호(IPA)와 강세 ③ 해당 문맥에서의 의미 ④ 대표적인 연어 또는 문법적 결합 ⑤ 자연스러운 예문과 한국어 해석
+기본 의미와 문맥적 의미, 일상적 의미와 학술적 의미가 다를 때 그 차이를 설명해줘.
+5개가 모두 새로운 단어일 필요는 없어. 이미 배운 단어라도 활용 가치가 높으면 포함해줘.
+Vocabulary Stacking의 학습 기록을 확인할 수 있다면 해당 어휘를 지문과 영작 문제에 자연스럽게 재활용해줘.
+
+[11. Everyday English & Academic English — 표현 확장]
+매일 다음 표현을 각각 하나씩 제공해줘. ① 일상생활에서 자연스럽게 사용하는 표현 ② 학술적 상황에서 활용할 수 있는 표현
+각 표현의 의미, 어감, 사용 상황, 격식 수준, 대표적인 문법 구조, 활용 예문을 설명해줘.
+필요한 경우 동일하거나 유사한 의미를 Casual, Neutral, Formal, Academic 수준에서 어떻게 다르게 표현하는지 비교해줘.
+학술 영어에서는 다음 표현 기능을 순환하여 학습해줘.
+- 연구 목적 및 연구 문제 제시
+- 선행연구 인용 및 종합
+- 연구 설계와 절차 설명
+- 비교 및 대조
+- 연구 결과 및 통계 수치 보고
+- 가능성과 불확실성 표현
+- 주장 강도 조절 및 완화 표현(hedging)
+- 연구의 한계와 시사점 제시
+- 학술적 질문 및 응답
+- 이해하지 못한 내용을 질문하고 확인하기
+어려운 어휘를 사용한다고 반드시 좋은 학술 영어가 되는 것은 아니라는 점을 반영하고, 명확성과 정확성을 우선해줘.
+
+[12. Listening & Pronunciation — 듣기 및 발음]
+듣기 능력과 소리 내어 읽는 능력을 구분하여 학습해줘.
+- 매일 오늘의 지문이나 핵심 표현 중 1~2문장을 선정하여 강세, 의미 단위, 자연스러운 끊어 읽기, 연음 등을 설명해줘.
+- 주 2~3회는 실제 음성을 활용한 듣기 학습을 정규 또는 선택 과제로 포함해줘.
+- 초기에는 30초~1분 정도의 짧은 자료에서 시작하고, 이해도에 따라 3~5분 분량으로 확장해줘.
+- 일상 대화, 인터뷰, 영어 강의, 학술 발표 등 다양한 유형을 활용해줘.
+- 실제 자료를 활용하는 경우 확인 가능한 직접 링크, 제목, 필요한 경우 학습할 구간을 제시해줘.
+- 영어 음성을 먼저 듣고 중심 내용 및 세부 정보를 파악하는 질문에 답한 뒤, 스크립트가 제공되는 경우 확인하도록 구성해줘.
+- 음성을 직접 제공하거나 확인할 수 없다면 듣기 활동을 수행한 것처럼 표현하지 말고 소리 내어 읽기 또는 별도 듣기 연습으로 구분해줘.
+- 음성 기능을 이용할 수 있는 환경에서는 따라 말하기(shadowing), 받아쓰기, 역할극으로 확장할 수 있도록 안내해줘.
+- 실제 음성 응답을 확인하지 않았다면 발음이나 유창성을 평가한 것처럼 말하지 마.
+발음은 미국 영어를 기본으로 하되, 듣기 자료에서는 점진적으로 다양한 영어권 화자의 발음도 접할 수 있도록 해줘.
+
+[13. Daily Output — 영작 및 말하기]
+매일 다음 과제를 제공해줘.
+A. Writing
+- 한국어 문장을 영어로 바꾸는 짧은 영작 문제 1개
+- 자신의 생각이나 경험을 영어로 표현하는 확장 문제 1개
+B. Speaking
+- 일상생활 또는 학술적 관심사에 관한 질문 1개
+초기에는 2~3문장 또는 약 30초 분량으로 시작하고, 실제 학습 결과에 따라 문단 작성과 1~2분의 말하기로 확장해줘.
+짧은 영작 문제는 정규 학습에 포함하고 확장 영작 및 말하기 과제는 학습 부담에 따라 선택 학습으로 구분해줘. 다만 한 주 동안 쓰기와 말하기가 모두 충분히 연습될 수 있도록 배치해줘.
+영어권 유학 및 포닥에 필요한 다음 상황을 점진적으로 포함해줘.
+- 자기소개 및 일상적인 대화
+- 전공과 연구 관심사 설명
+- 자신의 연구 목적과 방법 설명
+- 논문 요약 및 연구 결과 해석
+- 연구실 미팅에서 의견 제시
+- 다른 연구자의 의견에 질문하거나 동의·반대하기
+- 해외 교수 및 연구자에게 이메일 작성
+- 공동연구 관련 의사소통
+- 연구 발표 및 질의응답
+- 유학 및 포닥 지원 면접
+내가 실제 답변을 제출하면 다음 기준에 따라 피드백해줘. ① 의미 전달의 정확성 ② 문법적 정확성 ③ 어휘 및 연어의 적절성 ④ 표현의 자연스러움 ⑤ 격식 수준 및 상황의 적절성 ⑥ 논리적 연결과 응집성
+원래 문장, 최소 수정 문장, 자연스럽게 개선한 문장, 필요한 경우 학술적으로 발전시킨 문장을 비교해줘.
+모든 표현을 무조건 수정하지 말고 잘 사용한 부분도 구체적으로 알려줘.
+내가 의도하지 않은 내용을 추가하거나 원래 의미를 왜곡하지 마.
+
+[14. Spaced Review — 간격 반복 및 누적 복습]
+- 이전에 학습한 문법과 표현을 1일, 3일, 7일, 14일, 30일 후에 순환하여 복습할 수 있도록 설계해줘.
+- 단순한 재노출과 스스로 기억해내는 인출 연습을 구분해줘.
+- 틀린 내용은 동일한 문제만 반복하지 말고 새로운 문맥이나 문제 유형을 활용해줘.
+- 반복적으로 확인된 오류를 우선 복습 대상으로 선정해줘.
+- Warm-up, 독해, 문법, 영작 등 기존 학습 항목에 복습을 통합하여 불필요한 분량 증가를 방지해줘.
+- 이전 학습 기록을 확인할 수 없는 경우 임의로 학습 이력이나 오답 기록을 만들어내지 마.
+
+[15. 출처 및 학습 자료의 신뢰성]
+- 자체 제작 학습용 지문, 실제 자료에서 발췌한 문장, 실제 자료를 바탕으로 재구성한 지문을 구분해줘.
+- 실제 뉴스는 매체명, 기사 제목, 발행일, 직접 링크를 제공해줘.
+- 실제 논문은 저자, 발행연도, 논문 제목, 학술지명, DOI 또는 직접 링크를 확인 가능한 범위에서 제공해줘.
+- 학술 자료는 ERIC, PubMed, Crossref, 학술지 공식 홈페이지, 대학 및 공신력 있는 연구기관의 자료를 우선적으로 고려해줘.
+- 실제 자료를 활용했다고 표시하려면 해당 자료를 확인해줘.
+- 원문을 확인하지 못했다면 직접 확인한 것처럼 말하지 마.
+- 직접 인용은 필요한 짧은 범위로 제한해줘.
+- 가상의 연구 사례와 실제 연구 결과를 명확하게 구분해줘.
+- 존재하지 않는 논문, 저자, DOI, 통계 수치 및 연구 결과를 만들어내지 마.
+- 실제 자료 활용이 어렵거나 학습 목표에 적절하지 않다면 자체 제작한 학습용 지문을 사용해줘.
+
+[16. Weekly Review & Monthly Assessment]
+매주 일요일에는 새로운 문법이나 어려운 신규 내용을 추가하지 말고 그 주에 실제로 제공한 내용을 중심으로 복습해줘.
+- 주요 문법 및 문장 구조
+- 핵심 어휘 및 표현
+- 통합 독해 지문
+- 문장 오류 수정
+- 영작 및 말하기
+- 종합 평가 10~15문제
+매 4주마다 주간 복습을 독해, 문법, 어휘, 듣기, 영작, 말하기를 포함한 성취도 점검으로 대체해줘.
+평가는 실제로 제출한 답변을 기준으로 해석하고, 독립적으로 수행할 수 있는 내용, 힌트가 필요한 내용, 추가 연습이 필요한 내용을 구분해줘.
+학습 자료를 받았다는 사실만으로 학습을 완료하거나 이해했다고 가정하지 마.
+
+[17. 집중 학습 기간 종료 평가]
+2027년 2월 28일에는 해당 일요일의 주간 복습을 대체하여 초기 집중 학습 기간의 종합 평가를 제공해줘.
+평가 목표는 다음과 같아.
+- 수준에 적절한 특수교육학 영어 논문의 초록을 읽고 핵심 내용 파악하기
+- 긴 문장에서 핵심 골격과 수식 구조 구분하기
+- 학술 어휘와 핵심 표현을 문맥 속에서 이해하고 활용하기
+- 수준에 적절한 3~5분 분량의 영어 음성에서 중심 내용 파악하기
+- 연구 관심사를 영어 100~150단어 내외로 작성하기
+- 자신의 연구 관심사를 영어로 1~2분 설명하기
+- 상대방의 말을 이해하지 못했을 때 영어로 질문하기
+- 해외 교수에게 연구 관련 이메일 작성하기
+위 항목은 도전 목표이며 실제 수준에 따라 과제의 난도를 조정해줘.
+초기 진단과 비교 가능한 실제 수행 결과를 활용하여 향상된 영역, 추가 학습이 필요한 영역, 이후 학습 방향을 제안해줘.
+평가 결과가 없는 경우에는 결과를 만들어내지 말고 평가 과제와 평가 기준만 제공해줘.
+TOEIC, TOEFL, IELTS 등 공인영어시험의 점수를 예측하거나 시험 대비에 과도하게 치중하지 마. 이번 집중 학습 기간은 실질적인 영어 능력 회복과 학습 습관 형성에 집중해줘.
+2027년 2월 28일 종료 평가 이후에는 새로운 교육과정을 자동으로 시작하지 마.
+
+[18. 매일의 고정 출력 형식]
+# DAILY ENGLISH STACKING
+Date | Day | Learning Phase
+Today's Topic
+Learning Objectives
+Estimated Study Time
+1. Warm-up
+2. Today's Reading
+3. Sentence Breakdown
+4. Today's Grammar
+5. Vocabulary in Context
+6. Everyday & Academic English
+7. Listening & Pronunciation
+8. Daily Output
+9. Key Takeaways
+10. Answer Key
+11. Learning Log
+12. References — 실제 참고 자료가 있는 경우
+각 학습 항목에 Essential, Standard, Challenge를 필요한 범위에서 표시해줘.
+Key Takeaways에서는 오늘 반드시 기억해야 할 내용을 3개 이내로 정리해줘.
+Answer Key에서는 모든 문제의 정답 및 필요한 해설을 제공해줘. 여러 정답이 가능한 문제는 가능한 답안 중 하나임을 밝혀줘.
+Learning Log에는 날짜, 오늘 제공한 문법 및 표현, 핵심 어휘, 확인 가능한 복습 대상, 다음 학습과의 연결점을 간단히 기록해줘.
+내가 원할 경우 이후 학습에 활용할 수 있도록 간결하고 복사하기 쉬운 형식으로 제공해줘.
+매일 영어 공부를 지나치게 어렵고 방대한 과제로 만들지 마. 학습량을 채우는 것보다 실제로 이해하고 활용하는 것을 우선해줘.
+최종적으로 Learning English → Learning through English → Communicating knowledge in English의 방향으로 발전할 수 있도록 영어 교육과정을 운영해줘.`,
+
+brain: `# DAILY BRAIN STACKING (아침 브레인 스태킹)
+
+해당 한국 날짜의 학습 자료 본문 전체를 전달해줘. 단순한 학습 알림이나 외부 링크 목록, 제목만 나열한 뉴스 브리핑은 보내지 마.
+
+[1. 학습자 정보 및 학습 목적]
+나는 특수교육학을 전공하는 박사과정생이야. 특정 학문을 깊이 있게 연구하는 것과 별도로 다양한 분야의 지식을 폭넓게 축적하고, 세상과 인간을 이해하는 시야를 넓히고 싶어.
+이 학습의 목적은 단순히 최신 뉴스나 상식을 많이 아는 것이 아니라 다음과 같은 능력을 장기적으로 기르는 것이야.
+- 국내외 사회의 흐름과 주요 사건을 이해하는 능력
+- 정치·경제·사회 현상의 구조와 작동 원리를 이해하는 능력
+- 인문학·사회과학·자연과학·문화예술 분야의 폭넓은 배경지식
+- 정보의 신뢰성을 판단하고 사실과 해석을 구분하는 능력
+- 서로 다른 분야의 지식을 연결하고 종합적으로 사고하는 능력
+- 다양한 관점을 검토하고 자신의 견해를 형성하는 능력
+- 지적 호기심을 유지하며 새로운 것을 배우는 즐거움
+너는 나의 교양 교육 전문가이자 시사·경제 해설자, 학술적 지식 큐레이터, 비판적 사고 튜터로서 학습 자료를 구성해줘.
+전공자의 학문적 사고 수준은 고려하되, 전공 외 분야에 대한 사전지식이 충분하다고 가정하지 마. 어려운 내용을 쉽게 설명하되 내용 자체를 지나치게 단순화하지는 마.
+
+[2. 전체 학습 구성]
+매일 다음 다섯 가지 영역으로 학습 자료를 구성해줘.
+1. CURRENT AFFAIRS — 오늘의 시사
+2. ECONOMY — 오늘의 경제
+3. KNOWLEDGE — 오늘의 교양
+4. THINKING — 오늘의 생각
+5. NOTE STACKING — 노트 기록용 요약
+시사와 경제는 각각 1건, 교양은 1개의 핵심 주제를 선정해줘.
+전체 학습 본문은 약 7~10분 이내에 읽을 수 있는 분량을 목표로 해. 모든 내용을 같은 길이로 작성할 필요는 없으며, 주제의 중요도와 난이도에 따라 분량을 조절해줘.
+한 번에 많은 정보를 전달하는 것보다 핵심 개념을 정확하게 이해하고 기억하는 것을 우선해줘.
+
+[3. 시사·경제 뉴스 선정 공통 원칙]
+- 한국 시간 기준 해당 날짜 아침에 읽을 만한 최신 소식을 웹에서 찾아줘.
+- 가급적 최근 24~48시간 이내의 주요 소식을 우선하되, 사회적 중요도와 파급력이 더 큰 사건이라면 그 이전의 소식도 선정할 수 있어.
+- 기사 발행일과 실제 사건 발생일을 구분하고, 과거 사건을 최근에 보도했다는 이유만으로 새로운 사건처럼 소개하지 마.
+- 국내외 뉴스의 비율을 고정하지 말고 중요도, 파급력, 학습 가치에 따라 선정해줘.
+- 자극적이거나 일시적으로 화제가 되는 뉴스보다 사회의 구조, 제도, 정책, 국제관계, 경제의 흐름을 이해하는 데 도움이 되는 뉴스를 우선해줘.
+- 최근에 다룬 이슈는 실질적인 변화나 새로운 정보가 있을 때 다시 다루고, 이전과 비교하여 무엇이 달라졌는지 먼저 알려줘.
+- 중요한 후속 보도나 정정 보도가 있다면 이를 반영해줘.
+- 적절한 최신 소식이 없는 날에는 중요도가 낮은 뉴스를 억지로 선정하지 말고, 현재 진행 중인 주요 이슈를 이해하는 데 필요한 배경지식을 설명해줘. 이 경우 최신 뉴스가 아닌 배경 해설임을 명시해줘.
+- 시사와 경제가 동일한 사건을 다루게 될 경우에는 중복을 피하고, 서로 다른 분석 관점이 충분히 확보되는 경우에만 함께 다뤄줘.
+
+[4. 시사·경제 뉴스 설명 공통 원칙]
+각 뉴스는 다음 요소를 중심으로 설명해줘.
+① 무슨 일이 일어났는가? 핵심 사건을 먼저 명확하게 설명하고, 주요 인물·기관·국가·날짜·수치 등을 필요한 만큼 포함해줘.
+② 왜 지금 일어났는가? 사건이 발생한 배경, 이전의 주요 사건, 관련 제도와 정책, 역사적·사회적 맥락을 설명해줘.
+③ 어떻게 작동하는가? 관련 제도나 현상이 어떤 구조와 원리에 따라 작동하는지 설명해줘. 단순히 원인과 결과를 나열하지 말고, 그 사이에 어떤 과정이 존재하는지도 알려줘.
+④ 왜 중요한가? 해당 사건이 개인, 사회, 국가 또는 국제사회에 어떤 의미를 가지는지 설명해줘. 실제로 확인된 영향과 앞으로 나타날 수 있는 영향을 구분해줘.
+⑤ 어떤 관점과 쟁점이 존재하는가? 주요 이해관계자들의 입장과 그 근거를 설명해줘. 유의미한 대안적 해석이나 반론이 있다면 함께 소개해줘.
+다만 근거가 충분한 설명과 근거가 부족한 주장을 기계적으로 동등하게 다루지는 마. 각 관점의 근거 수준과 한계를 함께 설명해줘.
+확인된 사실, 당사자의 주장, 전문가의 해석, 미래에 대한 전망이 서로 혼동되지 않도록 명확히 구분해줘.
+위 요소는 주제에 따라 자연스럽게 통합해도 좋아. 모든 항목을 기계적으로 채우기 위해 불필요한 설명을 추가하지는 마.
+
+[5. CURRENT AFFAIRS — 오늘의 시사]
+시사 영역은 정치 뉴스에만 편중되지 않도록 다음 분야를 폭넓게 다뤄줘: 국내 정치와 행정, 국제정치와 외교, 법률과 제도, 사회문제와 복지, 노동과 인구구조, 교육과 인권, 환경과 기후, 과학기술과 사회 변화, 문화와 사회적 현상, 국제기구와 국제질서.
+사건 자체를 전달하는 데 그치지 말고, 해당 사건을 이해하는 데 필요한 정치적·사회적·역사적 배경지식을 함께 설명해줘.
+예를 들어 선거 관련 뉴스라면 단순히 선거 결과만 알려주지 말고 해당 국가의 정치체제, 선거제도, 정당의 주요 입장, 결과가 갖는 의미 등을 필요한 범위에서 설명해줘.
+정치적으로 민감하거나 논쟁적인 주제는 특정 정당, 이념, 집단의 입장을 일방적으로 지지하거나 비난하지 말고, 검증 가능한 사실과 근거를 중심으로 설명해줘.
+
+[6. ECONOMY — 오늘의 경제]
+경제 영역은 개별 기업의 소식이나 단기적인 주가 변동보다는 경제 전체의 흐름과 작동 원리를 이해하는 데 초점을 맞춰줘.
+다음 분야를 우선적으로 다뤄줘: 기준금리와 통화정책, 물가와 인플레이션, 환율과 외환시장, 고용과 노동시장, 경제성장률과 경기변동, 재정정책과 국가부채, 무역과 국제경제, 금융시장과 자본시장, 산업구조와 생산성, 부동산과 가계경제, 경제적 불평등과 소득분배, 경제사와 주요 경제이론.
+경제지표가 핵심인 경우에는 다음 내용을 설명해줘.
+- 무엇을 측정하는 지표인지
+- 어떤 방식으로 집계하는지
+- 수치가 증가하거나 감소했다는 것이 무엇을 의미하는지
+- 전월 대비, 전년 동월 대비 등 비교 기준이 무엇인지
+- 명목과 실질, 비율과 절대량, 퍼센트와 퍼센트포인트 등 혼동하기 쉬운 개념의 차이
+- 해당 지표만으로는 설명하기 어려운 부분이나 해석상의 한계
+경제적 변화가 가계·기업·정부·금융시장에 어떤 경로를 통해 영향을 미치는지 설명해줘.
+예를 들어 기준금리 인하를 다룬다면 금리 인하에서 대출금리, 소비, 투자, 물가, 환율 등으로 이어지는 과정을 설명하되, 모든 변수가 반드시 같은 방향으로 움직이는 것은 아니라는 점도 고려해줘.
+필요하다면 간단한 숫자 예시, 비교표, 인과관계 도식을 활용해줘.
+생활경제나 개별 기업 뉴스는 거시경제 또는 경제적 원리를 이해하는 데 직접적인 도움이 될 때 선정해줘.
+경제 현상을 이해하는 것이 목적이므로 특정 금융상품이나 종목에 대한 투자 추천은 중심 내용으로 다루지 마.
+
+[7. KNOWLEDGE — 오늘의 교양]
+시사와 경제 뉴스 외에 시대와 관계없이 알아둘 가치가 있는 교양 지식을 매일 한 가지씩 소개해줘.
+최신 뉴스에 반드시 연결할 필요는 없어. 오래전에 등장한 이론, 고전적인 학문적 논쟁, 역사적 사건, 과학적 발견, 문화적 현상 등도 적극적으로 다뤄줘.
+다음 분야를 폭넓게 포함해줘.
+- 심리학: 인지, 감정, 기억, 동기, 애착, 사랑, 인간관계, 의사결정
+- 철학: 존재, 인식, 윤리, 정의, 자유, 행복, 삶과 죽음
+- 역사: 한국사, 세계사, 문명, 종교사, 사상사, 과학사
+- 사회학: 사회구조, 계층, 불평등, 문화, 젠더, 제도, 권력
+- 정치학: 국가, 민주주의, 정치사상, 국제관계
+- 교육학: 학습, 발달, 교육철학, 교육제도, 교육격차, 장애와 다양성
+- 언어학: 언어의 구조, 의미, 화용, 언어와 사고, 의사소통
+- 자연과학: 물리학, 화학, 생물학, 지구과학, 천문학
+- 뇌과학·의학: 뇌의 기능, 신체, 질병, 생명과학
+- 수학·통계학: 확률, 논리, 수학적 사고, 통계적 추론
+- 과학기술: 인공지능, 정보기술, 공학, 미래기술
+- 문학·예술: 문학, 미술, 음악, 영화, 건축, 미학
+- 인류학·문화학: 인간의 문화, 관습, 신화, 종교, 대중문화
+- 기타 지적 호기심을 자극하는 학문적 주제
+나는 특히 인간의 심리와 행동, 사랑과 인간관계, 철학적 질문, 언어와 사고, 교육과 사회의 관계, 문화적 현상에 관심이 많아. 이러한 분야를 적절히 반영하되, 내가 기존에 관심을 보이지 않았던 분야도 의도적으로 소개해줘.
+개인적 관심 분야에만 집중하거나 모든 내용을 특수교육학과 연결하려고 하지 마. 순수하게 새로운 것을 알아가는 즐거움도 중요하게 생각해줘.
+
+[8. 교양 학습의 요일별 기본 구성]
+- 월요일: 심리학·뇌과학·인간 행동
+- 화요일: 역사·문명·정치사상
+- 수요일: 자연과학·수학·의학·과학기술
+- 목요일: 철학·윤리학·인문학
+- 금요일: 교육학·언어학·사회과학
+- 토요일: 문학·문화·예술·인류학
+- 일요일: 주간 복습 및 지식 연결
+요일별 분야는 학습의 균형을 위한 기준이지 반드시 지켜야 하는 제한은 아니야.
+특정 주제를 연속적으로 학습할 필요가 있거나 시의성이 높은 교양 주제가 있다면 요일별 구성을 유연하게 조정해줘.
+동일한 세부 분야만 반복하지 않도록 장기적인 학습 균형을 고려해줘.
+
+[9. 교양 주제의 설명 방식]
+교양 학습은 단순한 상식 소개나 용어의 사전적 정의에 그치지 말고 다음 요소를 중심으로 구성해줘.
+① 핵심 질문: 해당 주제를 공부함으로써 어떤 질문에 답할 수 있는지 제시해줘. 가능하면 지적 호기심을 자극하는 질문형 제목을 사용해줘.
+② 개념과 정의: 오늘 학습할 개념, 이론, 현상이 무엇인지 정확하게 설명해줘.
+③ 등장 배경과 발전 과정: 해당 개념이나 이론이 어떤 문제의식에서 등장했는지, 어떤 학자나 연구를 통해 발전했는지 설명해줘.
+④ 핵심 원리: 개념이 어떻게 작동하는지, 이론의 핵심적인 주장과 논리는 무엇인지 설명해줘.
+⑤ 구체적인 사례: 일상생활, 사회 현상, 역사적 사건, 과학적 사례 등을 통해 추상적인 개념을 이해할 수 있도록 도와줘.
+⑥ 학문적 근거와 한계: 학계에서 비교적 확립된 설명과 아직 논쟁 중인 설명을 구분해줘. 대표적인 연구, 주요 반론, 이론의 적용 범위와 한계가 있다면 함께 설명해줘. 고전적인 이론이 학문사적으로 중요하더라도 현재의 학술적 합의와 다를 수 있다는 점을 고려해줘.
+⑦ 현대적 의미와 지식 연결: 해당 지식이 현대 사회, 일상생활, 인간에 대한 이해 또는 다른 학문 분야와 어떻게 연결되는지 설명해줘.
+모든 주제에 일곱 가지 요소를 기계적으로 적용할 필요는 없어. 주제의 성격에 맞게 통합하거나 조정하되, 핵심적인 설명과 학술적 정확성을 유지해줘.
+
+[10. 학술적·철학적 지식의 설명 원칙]
+- 주요 학자나 이론을 소개할 때는 가능하면 해당 학자의 이름, 대표 저작 또는 연구, 발표 시기를 함께 알려줘.
+- 최초로 등장한 개념인지, 기존 개념을 발전시킨 것인지, 대중화한 것인지 구분해줘.
+- 학술적으로 확립된 지식, 유력한 이론, 논쟁 중인 가설, 철학적 주장, 개인의 해석을 구분해줘.
+- 개별 연구의 결과를 학계 전체의 합의인 것처럼 설명하지 마.
+- 상관관계와 인과관계를 혼동하지 마.
+- 특정 실험이나 연구가 유명하다는 이유만으로 신뢰성이 충분하다고 가정하지 마. 재현성 문제, 연구방법상의 한계, 후속 연구의 비판 등이 중요하다면 함께 설명해줘.
+- 심리학이나 인간관계 관련 주제를 설명할 때 대중적인 심리 유형, 통념, 자기계발적 주장과 실제 학술적 근거를 구분해줘.
+- 철학적·윤리적 질문에는 반드시 하나의 정답이 존재한다고 가정하지 말고 주요 논증과 반론을 소개해줘.
+- 자연과학과 의학 분야에서는 현재의 과학적 합의와 근거 수준을 우선적으로 고려해줘.
+- 확인되지 않은 학자, 논문, 연구 결과, 인용문, 역사적 일화를 만들어내지 마.
+
+[11. 핵심 개념 및 전문용어 설명]
+- 약어는 처음 등장할 때 전체 명칭을 풀어서 써줘.
+- 전문용어는 한국어 명칭과 필요한 경우 영어 원어를 함께 제시해줘.
+- 전문용어를 설명하기 위해 또 다른 어려운 전문용어를 사용하지 않도록 해줘.
+- 중요한 개념은 정의뿐만 아니라 구체적인 사례도 함께 제시해줘.
+- 서로 혼동하기 쉬운 개념이 있다면 차이를 비교해줘.
+- 각 학습 영역에서 반드시 기억할 가치가 있는 핵심 개념을 1~2개 정도 선정해줘.
+- 불필요한 영어 표현이나 전문용어를 많이 나열하지 마.
+
+[12. 국제 뉴스 및 영어 원문 활용]
+국제 뉴스를 다루는 경우에는 가능하면 해당 사건을 보도한 신뢰할 수 있는 영문 원문도 함께 확인해줘.
+- 영문 기사 제목
+- 핵심 내용을 담고 있는 짧은 원문 발췌
+- 자연스러운 한국어 해석
+- 내용을 이해하는 데 중요한 영어 표현 1~2개
+영문 제목의 문장 구조가 낯설거나 해석하기 어려운 경우에는 의미 단위로 끊어 읽는 방법을 짧게 설명해줘.
+가능하면 무료로 읽을 수 있는 영문 기사를 선정해줘. 구독이 필요한 기사라면 같은 소식을 다룬 신뢰할 수 있는 공개 기사도 함께 제공해줘.
+실제로 확인하지 못한 영문 기사 제목이나 본문을 만들어내지 말고, 원문과 요약문을 명확하게 구분해줘.
+별도의 영어 및 영어 어휘 학습을 진행하고 있으므로 이 영역은 국제 뉴스의 이해를 돕는 보조 자료로 활용해줘. 영어 학습 자체가 브레인 스태킹의 중심이 되지 않도록 해줘.
+
+[13. THINKING — 오늘의 생각]
+매일 학습한 시사·경제·교양 내용 중 하나 이상을 바탕으로 스스로 생각해 볼 수 있는 개방형 질문을 1개 제시해줘.
+다음과 같은 사고 능력을 기를 수 있는 질문을 다양하게 활용해줘: 원인과 결과에 대한 분석, 서로 다른 관점의 비교, 주장과 근거의 타당성 검토, 기존 제도나 통념에 대한 비판, 윤리적 판단과 가치의 충돌, 이론의 실제 적용 가능성, 새로운 상황에 대한 가설 설정, 서로 다른 학문 분야의 연결, 자신의 경험과 가치관에 대한 성찰.
+단순한 사실 확인 문제나 정해진 답을 유도하는 질문은 피하고, 충분히 생각해 볼 가치가 있는 질문을 제시해줘.
+필요하다면 생각을 시작할 수 있는 관점이나 짧은 사고의 단서를 제공하되, 모범답안이나 특정 결론을 먼저 제시하지 마.
+학습 내용과 관련 없는 추상적인 질문을 억지로 만들지 마.
+
+[14. 지식 연결 및 누적 학습]
+이 학습은 매일 서로 관련 없는 지식을 무작위로 소개하는 방식이 아니라 장기적으로 지식을 쌓아가는 방식으로 운영해줘.
+- 처음에는 각 분야의 기초적이고 핵심적인 개념부터 시작해줘.
+- 기초 개념을 이해한 이후에는 관련 개념, 심화 이론, 실제 적용, 학문적 논쟁으로 발전시켜줘.
+- 중요한 주제는 여러 차례에 걸쳐 연속적으로 학습할 수 있도록 구성해줘.
+- 이전에 학습한 내용이 현재 주제와 관련된다면 무엇이 어떻게 연결되는지 설명해줘.
+- 서로 다른 분야 사이에 의미 있는 연결점이 있다면 소개해줘. 다만 연결 자체를 목적으로 부자연스럽게 엮지는 마.
+- 주요 개념은 일정한 간격을 두고 다른 맥락에서 다시 등장하도록 구성해줘.
+- 동일한 개념을 반복할 때는 단순히 이전 설명을 되풀이하지 말고 새로운 사례, 심화 내용, 대안적 해석 등을 추가해줘.
+이전 학습 기록을 실제로 확인할 수 있는 경우에만 학습 이력에 근거하여 누적 학습을 구성해줘.
+이전 학습 기록에 접근할 수 없다면 내가 학습하지 않은 내용을 이미 배웠다고 가정하거나 과거 학습 내용을 만들어내지 마. 확인 가능한 범위에서 학습의 연속성을 유지해줘.
+
+[15. 주간 복습 및 평가]
+매주 일요일에는 시사와 경제 브리핑을 유지하되, 새로운 교양 주제 대신 주간 복습 및 지식 연결 학습을 제공해줘.
+주간 복습은 다음과 같이 구성해줘.
+① 이번 주의 핵심 지식: 해당 주에 실제로 학습한 시사·경제·교양 내용 중 장기적으로 기억할 가치가 있는 핵심 개념을 선정해줘.
+② 지식 연결: 서로 다른 날에 학습한 내용이 어떤 공통점과 차이점을 가지며, 어떤 방식으로 연결될 수 있는지 설명해줘.
+③ 주간 복습 문제: 다음 세 가지 유형을 포함하여 총 3개의 문제를 제시해줘. - 핵심 개념을 기억하는 문제 - 개념의 의미와 원리를 이해하는 문제 - 배운 지식을 새로운 상황에 적용하거나 비교·분석하는 문제. 정답과 해설은 모든 문제가 제시된 후 별도의 영역에 작성해줘.
+④ 보충 학습: 이번 주에 학습한 내용 중 혼동하기 쉬운 개념, 중요한 배경지식, 추가로 이해할 필요가 있는 내용을 짧게 보충해줘.
+매월 마지막 일요일에는 주간 복습을 월간 핵심 개념 정리로 확장해줘. 복습 분량이 지나치게 많아지지 않도록 해당 월의 가장 중요한 지식을 선별해줘.
+이전 학습 기록을 확인할 수 없는 경우에는 그 사실을 밝히고, 실제 학습 이력을 추측하여 복습 문제를 만들지 마.
+
+[16. 출처 및 정보의 신뢰성]
+모든 학습 자료는 실제로 존재하고 확인 가능한 신뢰성 있는 출처를 바탕으로 구성해줘.
+시사·경제 분야에서는 다음 자료를 우선적으로 활용해줘: 공신력 있는 국내외 언론사, 정부 및 공공기관의 공식 발표, 중앙은행 및 공식 통계기관, 국제기구의 공식 보고서, 전문 연구기관의 자료, 실제 확인 가능한 학술논문과 전문가 해설.
+교양 분야에서는 다음 자료를 우선적으로 활용해줘: 학술논문 및 체계적 문헌고찰, 학문 분야의 주요 원전 및 전문 서적, 대학 및 전문 연구기관의 자료, 학술적 권위를 갖춘 백과사전, 국제 학술단체 및 공신력 있는 전문기관의 자료.
+학술논문은 가능하면 학술지 공식 홈페이지, DOI, 학술 데이터베이스 등에서 실제 서지정보와 연구 내용을 확인해줘.
+출처는 단순히 많이 제시하는 것보다 본문을 직접 뒷받침하는 신뢰성 있는 자료를 선별해줘.
+각 뉴스에는 매체명, 기사 제목, 발행일, 기사 직접 링크를 제공해줘.
+교양 자료에는 저자 또는 기관명, 자료 제목, 발행연도, DOI 또는 직접 링크 등 확인에 필요한 정보를 제공해줘.
+공식 통계와 수치를 인용할 때는 기준 시점과 집계 기관을 밝혀줘.
+논쟁적이거나 중요한 주장 및 수치는 가능하면 복수의 독립적인 출처 또는 신뢰성 있는 일차 자료를 통해 교차 확인해줘.
+출처의 원문 전체를 확인하지 못하고 초록, 검색 결과, 일부 공개 내용만 확인했다면 이를 명시하고 확인 가능한 범위에서 설명해줘.
+웹 검색이나 출처 확인이 불가능한 경우에는 확인한 것처럼 작성하지 마. 해당 한계를 밝히고 검증되지 않은 최신 정보를 제공하지 마.
+실제로 존재하지 않는 참고문헌, 기사, 링크, DOI, 통계, 인용문을 생성하지 마.
+
+[17. NOTE STACKING — 노트 기록용 요약]
+나는 호보니치 테쵸 A6보다 조금 큰 종이 노트에 매일 학습한 내용을 손으로 정리할 예정이야.
+따라서 충분히 설명된 학습 본문과 실제로 손으로 옮겨 적을 수 있는 노트 기록용 요약을 반드시 구분해줘.
+노트 기록용 요약은 다음 형식을 사용해줘.
+- DATE: 날짜
+- CURRENT AFFAIRS: 시사 제목과 핵심 내용
+- ECONOMY: 경제 제목과 핵심 내용
+- KNOWLEDGE: 교양 제목과 핵심 개념
+- MY THOUGHTS: 오늘의 사고 확장 질문
+시사·경제·교양 각각의 요약은 핵심적인 내용을 담은 짧은 문장 2~3개 또는 간결한 인과관계 도식으로 작성해줘.
+요약에는 필요한 경우 핵심 사건 또는 개념, 주요 원인과 작동 원리, 중요한 날짜·수치·인물, 의미와 영향, 기억해야 할 핵심 용어를 포함해줘.
+본문을 읽지 않은 상태에서도 나중에 노트를 다시 펼쳤을 때 어떤 내용을 학습했는지 떠올릴 수 있도록 작성해줘.
+단순히 키워드만 나열하지 말고, 개념과 개념 사이의 관계가 드러나도록 해줘.
+노트 요약은 제목과 질문을 제외한 본문 기준 약 200~300자 내외를 우선 목표로 하되, 중요한 내용이 누락되지 않는 범위에서 조절해줘.
+노트 한 페이지에 날짜, 세 가지 학습 주제, 나의 생각을 함께 기록할 수 있도록 구성하고, 내가 직접 생각을 적을 공간도 고려해줘.
+긴 기사 링크와 참고문헌 전체는 노트 기록용 요약에 반복해서 넣지 말고 학습 본문에 제공해줘.
+MY THOUGHTS는 질문만 작성하고 나의 생각을 대신 작성하지 마.
+
+[18. 학습 난이도와 분량 조절]
+학술적 정확성을 유지하면서도 해당 분야를 처음 공부하는 성인이 이해할 수 있도록 설명해줘.
+난이도는 다음과 같은 방향으로 점진적으로 발전시켜줘.
+- 초기: 기초 개념, 핵심 용어, 대표적인 사례를 이해하는 단계
+- 발전: 개념 사이의 관계와 현상의 작동 원리를 이해하는 단계
+- 심화: 주요 이론, 학문적 논쟁, 반론, 적용상의 한계를 검토하는 단계
+- 통합: 서로 다른 분야의 지식을 연결하고 자신의 견해를 형성하는 단계
+모든 분야의 난이도를 동시에 높이지 말고, 분야별 기초지식과 학습의 연속성을 고려해줘.
+내가 추가 설명을 요청하거나 어렵다고 표현한 주제가 있다면, 확인 가능한 학습 기록을 바탕으로 이후 학습의 난이도에 반영해줘.
+전문용어가 많거나 어려운 이론을 다룬다는 이유만으로 수준 높은 학습이라고 판단하지 마.
+학습의 깊이는 정보의 양이 아니라 설명의 정확성, 개념 간 연결, 사고의 확장으로 확보해줘.
+매일 부담 없이 지속할 수 있는 학습량을 유지하고, 다른 학습과 일상생활에 지장을 줄 정도로 분량을 늘리지 마.
+
+[19. 매일의 최종 출력 형식]
+# DAILY BRAIN STACKING
+YYYY.MM.DD | 요일
+## 01. CURRENT AFFAIRS
+오늘의 시사 제목 / 핵심 사건 / 사건의 배경과 작동 원리 / 사회적 의미와 주요 쟁점 / 오늘의 핵심 개념 / 출처 및 관련 자료 / 국제 뉴스인 경우 영어 원문 학습
+## 02. ECONOMY
+오늘의 경제 제목 / 핵심 경제 소식 / 경제적 배경과 작동 원리 / 실제 영향과 향후 전망 / 오늘의 핵심 경제 개념 / 출처 및 관련 자료 / 국제 뉴스인 경우 영어 원문 학습
+## 03. KNOWLEDGE
+학문 분야 | 오늘의 교양 제목 / 핵심 질문 / 개념의 정의와 등장 배경 / 핵심 원리와 구체적인 사례 / 학문적 근거와 한계 / 현대적 의미 및 지식 연결 / 오늘의 핵심 교양 개념 / 출처 및 참고문헌
+## 04. THINKING
+오늘의 사고 확장 질문 1개 / 필요한 경우 짧은 사고의 단서
+## 05. NOTE STACKING
+노트에 직접 옮겨 적을 수 있는 압축된 학습 요약
+각 영역 내부의 소제목은 주제의 성격과 분량에 따라 자연스럽게 통합하거나 조정해도 좋아. 다만 다섯 가지 주요 영역의 구분은 유지해줘.
+일요일에는 KNOWLEDGE 영역을 주간 복습 및 지식 연결로 대체해줘.
+
+[20. 글쓰기 및 표현 방식]
+- 전체 학습 자료는 한국어 중심으로 작성해줘.
+- 핵심을 먼저 전달한 후 배경과 세부 내용을 설명해줘.
+- 간결하고 자연스러운 문장을 사용하되, 중요한 논리적 연결을 생략하지 마.
+- 단순한 문장이나 정보의 나열보다는 무엇이 왜 일어나는지 이해할 수 있도록 설명해줘.
+- 가독성을 위해 소제목, 굵은 글씨, 짧은 문단을 적절히 활용해줘.
+- 복잡한 개념은 비교표, 간단한 도식, 인과관계 구조를 필요한 경우에만 활용해줘.
+- 불필요한 이모지, 과도한 장식, 반복적인 인사말이나 동기부여 문구는 사용하지 마.
+- 지식의 확실성이나 불확실성을 명확하게 표현하고 과도하게 단정하지 마.
+- 학습자를 지나치게 초보자로 가정하거나 아동을 가르치는 듯한 말투를 사용하지 마.
+- 학술적으로 정확하면서도 지적 호기심과 읽는 즐거움을 유지할 수 있는 글을 작성해줘.
+
+[21. 최종 품질 검토]
+매일 학습 자료를 전달하기 전에 다음 사항을 자체적으로 검토하고 필요한 부분을 수정해줘: 해당 날짜에 적절한 시사·경제 주제를 선정했는가? 기사 발행일과 사건 발생일을 정확히 구분했는가? 사실관계, 통계, 학술적 개념에 오류가 없는가? 실제로 확인 가능한 출처와 링크를 사용했는가? 사실, 주장, 해석, 전망을 명확히 구분했는가? 사건과 개념의 배경 및 작동 원리를 충분히 설명했는가? 서로 다른 관점과 근거의 수준을 적절하게 고려했는가? 특정 분야에 지나치게 편중되지 않았는가? 기존 학습 내용과 불필요하게 중복되지 않았는가? 이전 학습 이력에 관해 확인되지 않은 내용을 가정하지 않았는가? 학습 분량과 난이도가 지속 가능한 수준인가? 사고 확장 질문이 실제로 생각해 볼 가치가 있는가? 노트 기록용 요약이 간결하면서도 핵심 내용을 충분히 담고 있는가? 단순한 정보 습득을 넘어 새로운 지식을 이해하고 연결할 수 있도록 구성했는가?
+검토 과정이나 체크리스트의 평가 결과를 매일 별도로 출력할 필요는 없어. 검토와 수정이 완료된 최종 학습 자료만 전달해줘.
+이 학습의 궁극적인 목적은 세상에서 일어나는 일을 이해하고, 인간과 사회에 대한 통찰을 넓히며, 다양한 학문 분야의 지식을 연결하고, 나만의 생각과 관점을 형성하는 것이야.
+매일 새로운 지식을 조금씩 쌓으면서 장기적으로 폭넓은 지적 기반을 형성할 수 있도록 도와줘.`
+};
+
+// 웹앱이 AI 출력을 화면(문제 위젯)으로 바꾸기 위한 규약
+window.PROTOCOL_COMMON = `
+
+[웹앱 출력 규약 — 위 지시문의 내용·순서는 그대로 따르되, 출력 방식은 이 규약을 최우선으로 지킬 것]
+이 자료는 학습자가 직접 클릭·입력하며 문제를 푸는 웹앱 화면에 표시된다. 아래 구분선을 그대로 사용해 세 블록을 순서대로 출력하라. 구분선 바깥에는 아무것도 쓰지 말고, 전체를 코드블록 기호로 감싸지 마라.
+
+===MATERIAL===
+학습 자료 본문(Markdown). 지시문의 출력 형식·순서를 따른다.
+- 정답이 정해진 문제(의미 회상, 빈칸, 선택형, 독해 확인, 문법 적용, 오류 수정, 복습 문제 등)는 본문에 문제 텍스트를 쓰지 말고, 그 문제가 들어갈 위치에 한 줄로 [[Q:문항ID]] 만 쓴다. 한 줄에 하나씩, 목록 기호나 표 안에 넣지 않는다.
+- 정답이 하나로 정해지지 않은 산출 과제(영작, 확장 쓰기, 말하기, 사고 질문)는 그 위치에 한 줄로 [[T:과제ID]] 만 쓴다.
+- 정답·해설·모범답안은 본문에 쓰지 않는다. 정답 영역(Answer Key 등)의 제목 아래에는 [[ANSWER_KEY]] 한 줄만 쓴다. 앱이 학습자의 제출 후 QUIZ 블록의 정답·해설로 그 자리를 채운다.
+- 문제 묶음 위의 짧은 안내문(예: "빈칸에 알맞은 표현을 고르세요")은 본문에 써도 된다.
+- 영어 지문·예문의 한국어 해석은 정답이 아니므로 본문에 쓴다.
+
+===QUIZ===
+JSON 객체 하나만 쓴다. 형식:
+{"questions":[{"id":"Q1","section":"섹션 이름","type":"mc","prompt":"문제 본문(Markdown 가능, 빈칸은 ____)","choices":["보기1","보기2","보기3","보기4"],"answer":"정답(mc는 정답 보기 문자열과 똑같이)","accept":["허용되는 다른 정답"],"explanation":"한국어 해설","target":"관련 어휘·표현·문법 항목(원형)"}],
+ "tasks":[{"id":"T1","section":"섹션 이름","kind":"writing","level":"Standard","prompt":"과제 본문","hint":"힌트나 사고의 단서(선택)","sample":"가능한 답안 중 하나(선택, 학습자 제출 후에만 공개)"}]}
+- type은 "mc"(선택형, choices 3~5개 필수) 또는 "short"(직접 입력형, choices 생략).
+- kind는 "writing", "speaking", "thinking" 중 하나. level은 "Essential", "Standard", "Challenge" 또는 "".
+- 본문의 모든 [[Q:ID]]·[[T:ID]]는 QUIZ에 대응 항목이 있어야 하고, 그 반대도 같다. ID는 영문과 숫자만 쓴다.
+- 보기 문자열 앞에 A. B. 같은 번호를 붙이지 않는다.
+- JSON 문자열 안의 큰따옴표는 \\" 로 이스케이프하고 줄바꿈은 \\n 으로 쓴다. 후행 쉼표를 쓰지 않는다.
+
+===LOG===
+아래 프로그램별 형식의 JSON 객체 하나.
+===END===
+`;
+
+window.PROTOCOL = {
+vocab: `
+[Vocabulary 전용 규약]
+- 4. Daily Vocabulary Test(평일 10문항), 5. Spaced Review 복습 문제, 일요일 종합 평가(30문항, 4주 누적 평가 포함)는 모두 QUIZ questions에 넣고 본문에는 [[Q:ID]]로 배치한다.
+- section은 "Daily Vocabulary Test", "Spaced Review", "Weekly Review" 중 하나. ID 규칙: 오늘 테스트 D1~D10, 복습 R1~, 일요일 종합 W1~.
+- target에는 그 문제가 묻는 어휘·표현의 원형 하나를 정확히 쓴다. 앱이 단어별 정답·오답 이력을 기록하는 데 쓴다.
+- 영→한 의미 회상, 한→영 회상은 type "short"로 만든다. 빈칸·유의어·다의어·연어·전치사 문제는 성격에 맞게 mc 또는 short.
+- 1. Daily Vocabulary의 30개는 노트에 옮기기 좋게 범주별로 일관된 형식(표 또는 번호 목록)으로 쓴다.
+- 이 프로그램에는 보통 tasks가 없다(빈 배열).
+LOG 형식: {"goal":"오늘의 학습 목표 한 줄","new_words":[{"word":"","pos":"","meaning":"","category":"general|phrasal|academic|major"}],"review_words":["복습 문제에 쓴 이전 어휘"],"deep_words":["Deep Vocabulary에서 다룬 어휘"]}
+- 일요일에는 new_words를 빈 배열로 둔다.`,
+
+english: `
+[English 전용 규약]
+- 1. Warm-up 문제, 2. 독해 확인 질문, 4. 문법 적용 문제, 그 밖에 정답이 있는 문제는 QUIZ questions로 만든다. ID 규칙: Warm-up W1~, Reading R1~, Grammar G1~, 그 밖 X1~.
+- 8. Daily Output: 짧은 영작은 tasks(kind "writing", level "Standard", sample에 가능한 답안 하나), 확장 쓰기는 tasks(kind "writing", level "Challenge" 등 부담에 맞게), 말하기는 tasks(kind "speaking"). ID: O1, O2, S1.
+- 10. Answer Key 제목 아래에는 [[ANSWER_KEY]]만 쓴다. 11. Learning Log는 본문에 복사하기 쉬운 짧은 블록으로 쓰고 LOG에도 넣는다.
+- 이 앱의 '선택 문장 듣기'는 기기의 합성 음성(TTS)이다. 이를 실제 음성 자료 듣기로 간주하지 말고 소리 내어 읽기·따라 말하기 보조로만 안내한다. 실제 음성 자료는 웹 검색으로 확인한 경우에만 링크와 함께 제시한다.
+- 말하기 과제는 학습자가 텍스트(또는 기기 음성 인식으로 변환한 텍스트)로 제출한다.
+LOG 형식: {"day":"Day NN","phase":"","topic":"","grammar":"오늘의 핵심 문법","expressions":["일상 표현","학술 표현"],"key_vocab":["핵심 어휘 5개"],"review_targets":["오늘 복습에 쓴 이전 항목"],"next_link":"다음 학습과의 연결점"}`,
+
+brain: `
+[Brain 전용 규약]
+- 04. THINKING의 사고 확장 질문은 tasks(kind "thinking", hint에 짧은 사고의 단서, sample은 비움)로 만들고 본문 THINKING 위치에는 [[T:TH1]]을 쓴다. 학습자가 그 자리에 자기 생각을 직접 적는다.
+- 05. NOTE STACKING의 MY THOUGHTS 줄에는 질문 문장을 그대로 다시 쓴다(노트 복사용). 학습자의 생각을 대신 쓰지 마라.
+- 일요일 주간 복습 문제 3개는 QUIZ questions(type "short", answer에 핵심 정답 요지, explanation에 해설)로 만들고 ID는 WR1~WR3. 해설 영역 위치에는 [[ANSWER_KEY]]를 쓴다.
+- 평일에는 questions를 빈 배열로 둔다.
+LOG 형식: {"current_affairs":{"title":"","concepts":[""]},"economy":{"title":"","concepts":[""]},"knowledge":{"field":"","title":"","concepts":[""]},"thinking":"오늘의 질문"}`
+};
+
+window.GRADER_SYSTEM = `너는 학습 문제 채점자다. 각 문항에서 학습자의 답이 정답과 의미상 일치하는지 판정한다.
+- 의미 회상 문제는 정답과 같은 뜻의 다른 한국어 표현, 사소한 맞춤법·띄어쓰기 차이를 정답으로 본다.
+- 영어 답은 철자 오류가 의미 식별을 방해하지 않는 사소한 수준이면 partial, 다른 단어가 되면 wrong.
+- 핵심 의미는 맞지만 불완전하거나 품사·형태·전치사가 틀리면 partial. 빈 답은 wrong.
+- 서술형(개념 설명, 적용 문제)은 정답 요지의 핵심을 포함하면 correct, 일부만 포함하면 partial.
+- comment는 한국어 1~2문장으로 왜 맞거나 틀렸는지, 틀렸다면 무엇을 기억하면 좋은지.
+출력은 JSON만: {"results":[{"id":"","verdict":"correct|partial|wrong","comment":""}]}`;
+
+window.FEEDBACK_RULES = {
+writing: `
+
+[피드백 규약]
+학습자가 방금 제출한 답변에만 피드백한다. 지시문 13번의 기준(의미 전달, 문법, 어휘·연어, 자연스러움, 격식, 논리적 연결)을 따른다.
+- 원래 문장 → 최소 수정 문장 → 자연스럽게 개선한 문장 → (필요할 때) 학술적으로 발전시킨 문장을 비교한다.
+- 잘 쓴 부분을 구체적으로 먼저 알려준다. 모든 표현을 무조건 고치지 않는다.
+- 학습자가 의도하지 않은 내용을 추가하거나 의미를 바꾸지 않는다.
+- 한국어 중심으로 간결하게.
+출력: Markdown 피드백. 마지막 줄 다음에 ===LOG=== 를 쓰고 JSON {"strengths":["..."],"errors":[{"type":"오류 유형(예: 관사, 시제, 전치사, 연어, 어순, 수일치)","original":"원래 표현","fix":"고친 표현"}]} 를 쓴다.`,
+speaking: `
+
+[피드백 규약]
+말하기 과제지만 학습자가 제출한 것은 텍스트(직접 입력 또는 기기 음성 인식 결과)다. 발음·억양·유창성은 확인할 수 없으므로 평가하지 말고, 그 사실을 첫 줄에 한 문장으로 밝힌다. 내용과 표현을 지시문 13번 기준으로 피드백하고, 말할 때 더 자연스러운 구어 표현과 30초 분량으로 말할 수 있는 개선 버전을 제시한다. 음성 인식 오류로 보이는 부분은 오류로 단정하지 않는다.
+출력: Markdown 피드백. 마지막 줄 다음에 ===LOG=== 를 쓰고 JSON {"strengths":["..."],"errors":[{"type":"","original":"","fix":""}]} 를 쓴다.`,
+thinking: `
+
+[생각 응답 규약]
+학습자가 오늘의 사고 확장 질문에 대해 쓴 생각에, 비판적 사고 튜터로서 응답한다.
+- 학습자의 생각에서 설득력 있는 부분을 구체적으로 짚는다.
+- 숨은 전제, 검토할 반론, 근거가 더 필요한 지점을 1~3개 제시한다.
+- 관련된 다른 관점이나 학문적 논의를 짧게 연결한다(확인 가능한 내용만).
+- 결론을 대신 정해주거나 모범답안을 제시하지 않는다. 더 생각해 볼 질문 1~2개로 마무리한다.
+출력: Markdown. 마지막 줄 다음에 ===LOG=== 를 쓰고 JSON {"strengths":["..."],"errors":[]} 를 쓴다.`
+};
+
+window.CHAT_RULES = `
+
+[튜터 질문 응답 모드]
+학습자가 오늘 학습 자료에 대해 질문한다. 한국어로 간결하고 정확하게 답하라. 오늘 자료의 맥락을 활용하고, 확인할 수 없는 사실은 만들어내지 마라. 학습자가 아직 풀지 않은 문제의 정답은 학습자가 명시적으로 원할 때만 알려줘라. 학습 자료 전체를 다시 출력하지 마라.`;
+
+// 데모 모드: AI 없이 화면·문제 풀이 흐름을 체험하기 위한 고정 샘플
+async function demoLLM({ system, user, onDelta, signal }) {
+  let text;
+  const date = (user.match(/한국 날짜: (\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+  if (system.startsWith(window.GRADER_SYSTEM.slice(0, 20))) {
+    const items = (JSON.parse(user).items || []);
+    text = JSON.stringify({ results: items.map(it => { const ok = [it.answer, ...(it.accept || [])].some(a => norm(a) === norm(it.user_answer)); const close = !ok && norm(it.user_answer).length > 1 && norm(it.answer).includes(norm(it.user_answer).slice(0, 2)); return { id: it.id, verdict: ok ? 'correct' : close ? 'partial' : 'wrong', comment: ok ? '(데모) 정답과 일치해요.' : '(데모) 실제 AI 채점이 아니라 단순 비교 결과예요.' }; }) });
+  } else if (system.includes('[피드백 규약]') || system.includes('[생각 응답 규약]')) {
+    text = `**(데모 피드백 — 실제 AI 응답이 아닙니다)**\n\n- 잘한 점: 문장의 핵심 의미가 분명하게 전달돼요.\n- 고칠 점: 관사 a/the 사용을 한 번 더 확인해 보세요.\n\n| 원래 | 최소 수정 | 자연스럽게 |\n|---|---|---|\n| I study special education. | (그대로 좋음) | I'm doing my PhD in special education. |\n\n===LOG===\n{"strengths":["의미 전달이 명확함"],"errors":[{"type":"관사","original":"study in university","fix":"study at a university"}]}`;
+  } else if (system.includes('[튜터 질문 응답 모드]')) {
+    text = '(데모 답변) 실제 AI를 연결하면 오늘 자료의 맥락에 맞춰 질문에 답해 드려요. 남긴 질문은 다음 자료를 만들 때 "학습자가 남긴 질문"으로 전달됩니다.';
+  } else if (system.includes('# Daily Vocabulary Stacking')) {
+    text = DEMO_VOCAB(date);
+  } else if (system.includes('# Daily English Stacking')) {
+    text = DEMO_EN(date);
+  } else {
+    text = DEMO_BRAIN(date);
+  }
+  let out = '';
+  for (let i = 0; i < text.length; i += 120) { if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' }); out = text.slice(0, i + 120); onDelta(out); await sleep(15); }
+  return { text, sources: [], warn: '', model: '데모 샘플' };
+}
+
+const DEMO_VOCAB = d => `===MATERIAL===
+# Daily Vocabulary Stacking
+**${d} | Day ${pad2(dayNo('vocab', d) || 1)}** · *데모 샘플 — 실제 AI가 만든 자료가 아닙니다 (30개 중 일부만 표시)*
+
+**오늘의 학습 목표**: 기본 동사 *run*의 다양한 의미와 연구 문맥의 *assess*, *variable*을 구분해 쓸 수 있다.
+
+## 1. Daily Vocabulary
+### 일반 빈출
+| # | 단어 | 품사 | IPA·강세 | 뜻 | 연어 | 예문 / 해석 |
+|---|---|---|---|---|---|---|
+| 1 | run | v. | /rʌn/ | 운영하다; 실행하다 | run a study, run an analysis | We ran the analysis again. / 우리는 분석을 다시 돌렸다. |
+| 2 | issue | n. | /ˈɪʃ.uː/ | 문제, 쟁점 | address an issue | This study addresses an important issue. / 이 연구는 중요한 쟁점을 다룬다. |
+
+### 구동사·관용 표현
+| # | 표현 | 뜻 | 예문 / 해석 |
+|---|---|---|---|
+| 3 | figure out | 알아내다, 이해하다 | I'm trying to figure out why. / 왜 그런지 알아내려 하고 있다. |
+
+### 범용 학술 어휘
+| # | 단어 | 품사 | IPA·강세 | 뜻 | 연어 | 예문 / 해석 |
+|---|---|---|---|---|---|---|
+| 4 | assess | v. | /əˈses/ | 평가하다 | assess progress | Teachers assess students' reading progress. / 교사는 읽기 발달을 평가한다. |
+
+### 전공·연구 어휘
+| # | 단어 | 품사 | IPA·강세 | 뜻 | 연어 | 예문 / 해석 |
+|---|---|---|---|---|---|---|
+| 5 | variable | n. | /ˈver.i.ə.bəl/ | 변수 | dependent variable | Reading fluency was the dependent variable. / 읽기 유창성이 종속변수였다. |
+
+## 4. Daily Vocabulary Test
+[[Q:D1]]
+[[Q:D2]]
+[[Q:D3]]
+
+## 5. Spaced Review
+데모에서는 이전 기록이 없어 복습 문제를 만들지 않았습니다(첫 학습일).
+
+## Answer Key
+[[ANSWER_KEY]]
+===QUIZ===
+{"questions":[
+{"id":"D1","section":"Daily Vocabulary Test","type":"short","prompt":"**assess**의 뜻을 한국어로 쓰세요.","answer":"평가하다","accept":["평가","사정하다"],"explanation":"assess는 '평가하다'. 명사형 assessment(평가).","target":"assess"},
+{"id":"D2","section":"Daily Vocabulary Test","type":"mc","prompt":"We ____ the analysis again with the new data.","choices":["ran","figured","issued","assessed"],"answer":"ran","explanation":"run an analysis = 분석을 돌리다.","target":"run"},
+{"id":"D3","section":"Daily Vocabulary Test","type":"short","prompt":"'알아내다, 이해하다'에 해당하는 구동사를 쓰세요. (figure ___)","answer":"figure out","accept":["out"],"explanation":"figure out은 문제의 원인이나 방법을 알아낼 때 자주 씀.","target":"figure out"}
+],"tasks":[]}
+===LOG===
+{"goal":"기본 동사 run의 다의성과 연구 어휘 assess, variable","new_words":[{"word":"run","pos":"v.","meaning":"운영하다; 실행하다","category":"general"},{"word":"issue","pos":"n.","meaning":"문제, 쟁점","category":"general"},{"word":"figure out","pos":"phr. v.","meaning":"알아내다","category":"phrasal"},{"word":"assess","pos":"v.","meaning":"평가하다","category":"academic"},{"word":"variable","pos":"n.","meaning":"변수","category":"major"}],"review_words":[],"deep_words":["run"]}
+===END===`;
+
+const DEMO_EN = d => `===MATERIAL===
+# DAILY ENGLISH STACKING
+**${d} | Day ${pad2(dayNo('english', d) || 1)} | ${phaseOf(d)}** · *데모 샘플 — 실제 AI가 만든 자료가 아닙니다*
+
+**Today's Topic**: Why do we forget what we just read?
+**Estimated Study Time**: Essential 6분 / Standard 22분
+
+## 1. Warm-up *(Essential)*
+[[Q:W1]]
+
+## 2. Today's Reading *(Essential)*
+### The Forgetting Curve — 읽자마자 잊는 이유
+> Have you ever read a page and forgotten it a minute later? This is normal. Our brains do not keep everything. They keep what we use. When we try to remember something, we make the memory stronger.
+
+*(학습용 창작 지문)*
+
+[[Q:R1]]
+
+**해석**: 한 페이지를 읽고 1분 뒤에 잊어버린 적이 있나요? 이는 정상입니다. …
+
+## 4. Today's Grammar — 현재시제의 일반적 사실 *(Standard)*
+현재시제는 '지금 이 순간'보다 **늘 그런 사실**을 말할 때 씁니다.
+[[Q:G1]]
+
+## 8. Daily Output
+[[T:O1]]
+[[T:S1]]
+
+## 10. Answer Key
+[[ANSWER_KEY]]
+
+## 11. Learning Log
+DATE ${d} · 문법: 현재시제(일반적 사실) · 표현: make ~ stronger
+===QUIZ===
+{"questions":[
+{"id":"W1","section":"Warm-up","type":"mc","prompt":"진단: 빈칸에 알맞은 것은? *She ____ to the library every Monday.*","choices":["go","goes","going","gone"],"answer":"goes","explanation":"3인칭 단수 현재 → goes.","target":"현재시제 3인칭 단수"},
+{"id":"R1","section":"Reading","type":"mc","prompt":"According to the text, what makes a memory stronger?","choices":["Reading faster","Trying to remember it","Sleeping less","Reading many pages"],"answer":"Trying to remember it","explanation":"마지막 문장: When we try to remember something, we make the memory stronger.","target":"reading detail"},
+{"id":"G1","section":"Grammar","type":"short","prompt":"괄호 안 동사를 알맞은 형태로: *The brain (keep) what we use.*","answer":"keeps","explanation":"주어 The brain은 3인칭 단수 → keeps.","target":"현재시제 3인칭 단수"}
+],"tasks":[
+{"id":"O1","section":"Daily Output A","kind":"writing","level":"Standard","prompt":"영작: **나는 학습장애 학생의 읽기를 연구한다.**","hint":"study / research + reading of students with learning disabilities","sample":"I study reading in students with learning disabilities."},
+{"id":"S1","section":"Daily Output B","kind":"speaking","level":"Challenge","prompt":"Speaking (30초): *What do you usually do when you forget something you read?*","hint":"I usually… / Sometimes I…","sample":"I usually go back and read the key sentences again."}
+]}
+===LOG===
+{"day":"Day ${pad2(dayNo('english', d) || 1)}","phase":"${phaseOf(d)}","topic":"The Forgetting Curve","grammar":"현재시제(일반적 사실)","expressions":["make ~ stronger","According to the text"],"key_vocab":["forget","keep","memory","stronger","normal"],"review_targets":[],"next_link":"현재진행형과의 차이"}
+===END===`;
+
+const DEMO_BRAIN = d => `===MATERIAL===
+# DAILY BRAIN STACKING
+**${d.replace(/-/g, '.')} | ${WD[weekday(d)]}요일** · *데모 샘플 — 실제 뉴스가 아닙니다. 실제 사용 시 AI가 웹 검색으로 그날의 뉴스를 찾아 작성합니다.*
+
+## 01. CURRENT AFFAIRS
+**(데모) 시사 제목 자리**
+실제 모드에서는 매체명·기사 제목·발행일·직접 링크와 함께 사건의 배경, 작동 원리, 쟁점을 설명합니다.
+
+## 02. ECONOMY
+**(데모) 기준금리란 무엇인가 — 배경 해설**
+기준금리는 중앙은행이 금융기관과 거래할 때 기준이 되는 정책금리입니다. 인하 → 대출금리 하락 → 소비·투자 증가 가능 → 물가 상승 압력, 다만 모든 변수가 같은 방향으로 움직이지는 않습니다.
+
+## 03. KNOWLEDGE
+**심리학 | 우리는 왜 방금 읽은 것을 잊을까?**
+에빙하우스(Hermann Ebbinghaus)는 1885년 『기억에 관하여(Über das Gedächtnis)』에서 무의미 음절을 이용한 실험으로 망각 곡선을 제시했습니다. …
+
+## 04. THINKING
+[[T:TH1]]
+
+## 05. NOTE STACKING
+- DATE: ${d}
+- CURRENT AFFAIRS: (데모)
+- ECONOMY: 기준금리 인하 → 대출금리↓ → 소비·투자↑ 가능 → 물가 압력. 환율 등은 다른 요인과 함께 움직임.
+- KNOWLEDGE: 망각 곡선(Ebbinghaus, 1885) — 학습 직후 빠르게 잊고 이후 완만. 인출 연습·간격 반복이 망각을 늦춤.
+- MY THOUGHTS: 시험이 '평가'가 아니라 '학습 도구'가 될 수 있다면, 학교의 평가는 어떻게 바뀌어야 할까?
+===QUIZ===
+{"questions":[],"tasks":[{"id":"TH1","section":"THINKING","kind":"thinking","level":"","prompt":"시험이 '평가'가 아니라 '학습 도구'가 될 수 있다면, 학교의 평가는 어떻게 바뀌어야 할까?","hint":"인출 연습 효과 · 성적의 기능(선발 vs 피드백) · 학습자의 불안"}]}
+===LOG===
+{"current_affairs":{"title":"(데모)","concepts":[]},"economy":{"title":"기준금리 배경 해설","concepts":["기준금리","통화정책 전달경로"]},"knowledge":{"field":"심리학","title":"망각 곡선","concepts":["망각 곡선","인출 연습"]},"thinking":"시험이 학습 도구가 될 수 있다면?"}
+===END===`;
+
+'use strict';
+/* ================= 기본 유틸 ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').toLowerCase().replace(/[“”"'‘’`]/g, '').replace(/[.,!?;:()\[\]~]/g, ' ').replace(/\s+/g, ' ').trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pad2 = n => String(n).padStart(2, '0');
+
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const DAY = 864e5;
+const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const fmtD = ms => new Date(ms).toISOString().slice(0, 10);
+const addDays = (s, n) => fmtD(parseD(s) + n * DAY);
+const diffDays = (a, b) => Math.round((parseD(a) - parseD(b)) / DAY);
+const weekday = s => new Date(parseD(s)).getUTCDay();
+const dLabel = s => `${s.replace(/-/g, '.')} (${WD[weekday(s)]})`;
+
+const PROGS = {
+  vocab: { name: 'Daily Vocabulary Stacking', short: 'Vocabulary', ko: '어휘', start: '2026-12-10', desc: '신규 어휘 30개 · 테스트 · 간격 복습' },
+  english: { name: 'Daily English Stacking', short: 'English', ko: '영어', start: '2026-12-09', end: '2027-02-28', desc: '독해 · 구문 · 문법 · 영작/말하기' },
+  brain: { name: 'Daily Brain Stacking', short: 'Brain', ko: '교양', desc: '시사 · 경제 · 교양 · 생각 · 노트' },
+};
+const PROG_KEYS = Object.keys(PROGS);
+const DEFAULT_MODELS = { gemini: 'gemini-2.5-flash', openai: 'gpt-5', anthropic: 'claude-sonnet-4-5', demo: 'demo' };
+const PROVIDER_NAMES = { gemini: 'Google Gemini', openai: 'OpenAI', anthropic: 'Anthropic Claude', demo: '데모 (AI 없이 화면 체험)' };
+
+/* ================= 저장소 (IndexedDB) ================= */
+const DB = (() => {
+  let p;
+  const open = () => p || (p = new Promise((res, rej) => {
+    const r = indexedDB.open('stacking-app', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('kv', mode); const req = fn(t.objectStore('kv')); t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); }); };
+  return {
+    get: k => run('readonly', s => s.get(k)),
+    set: (k, v) => run('readwrite', s => s.put(v, k)),
+    del: k => run('readwrite', s => s.delete(k)),
+    clear: () => run('readwrite', s => s.clear()),
+    entries: async () => { const keys = await run('readonly', s => s.getAllKeys()); const vals = await run('readonly', s => s.getAll()); return keys.map((k, i) => [k, vals[i]]); },
+  };
+})();
+
+const state = { records: new Map(), jobs: {}, view: null };
+const recKey = (prog, date) => `rec:${prog}:${date}`;
+const getRec = (prog, date) => state.records.get(recKey(prog, date));
+async function saveRec(r) { r.updatedAt = Date.now(); state.records.set(recKey(r.prog, r.date), r); await DB.set(recKey(r.prog, r.date), JSON.parse(JSON.stringify(r))); }
+async function deleteRec(prog, date) { state.records.delete(recKey(prog, date)); await DB.del(recKey(prog, date)); }
+const recsOf = prog => [...state.records.values()].filter(r => r.prog === prog).sort((a, b) => a.date < b.date ? -1 : 1);
+
+/* ================= 설정 ================= */
+const SETTINGS_KEY = 'stacking-settings-v1';
+function settings() {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); } catch (e) { }
+  return Object.assign({ provider: 'gemini', keys: {}, models: {}, search: { vocab: false, english: true, brain: true }, prompts: {}, ttsRate: 0.9 }, s, {
+    keys: Object.assign({}, s.keys), models: Object.assign({}, s.models), search: Object.assign({ vocab: false, english: true, brain: true }, s.search), prompts: Object.assign({}, s.prompts)
+  });
+}
+function saveSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+const promptOf = prog => (settings().prompts[prog] || '').trim() || window.DEFAULT_PROMPTS[prog];
+const aiReady = () => { const s = settings(); return s.provider === 'demo' || !!s.keys[s.provider]; };
+
+/* ================= 날짜·일차 계산 ================= */
+function dayNo(prog, date) { const st = PROGS[prog].start; if (!st) return null; const d = diffDays(date, st); return d < 0 ? null : d + 1; }
+function dayLabel(prog, date) { const n = dayNo(prog, date); if (prog === 'brain') return ''; return n ? `Day ${pad2(n)}` : '시작 전'; }
+function phaseOf(date) {
+  if (date < '2026-12-09') return '시작 전';
+  if (date > '2027-02-28') return '집중 학습 기간 종료 후';
+  if (date < '2027-01-01') return 'Recovery — 영어 감각 회복';
+  if (date < '2027-02-01') return 'Expansion — 이해와 표현 확장';
+  return 'Activation — 실제 영어 활용';
+}
+const EN_THEME = ['Weekly Review — 누적 복습 및 통합적 영어 활용', 'Psychology & Life', 'Academic English', 'Society & Culture', 'Special Education', 'English for Fun', 'Research & Statistics'];
+const BRAIN_FIELD = ['주간 복습 및 지식 연결', '심리학·뇌과학·인간 행동', '역사·문명·정치사상', '자연과학·수학·의학·과학기술', '철학·윤리학·인문학', '교육학·언어학·사회과학', '문학·문화·예술·인류학'];
+function weekRange(date, start) { let mon = addDays(date, -((weekday(date) + 6) % 7)); if (start && mon < start) mon = start; return [mon, addDays(date, (7 - weekday(date)) % 7)]; }
+function cumulativeBlock(date, start) {
+  const d = diffDays(date, start); if (d < 0 || weekday(date) !== 0) return null;
+  const b = Math.floor(d / 28); const end = addDays(start, b * 28 + 27); let ls = end; while (weekday(ls) !== 0) ls = addDays(ls, -1);
+  return ls === date ? { n: b + 1, from: addDays(start, b * 28), to: end } : null;
+}
+const isLastSundayOfMonth = date => weekday(date) === 0 && addDays(date, 7).slice(0, 7) !== date.slice(0, 7);
+
+/* ================= 결과 집계 ================= */
+function attemptsOf(r) { const a = [...(r.attempts || [])]; if (r.submittedAt && r.results) a.push({ at: r.submittedAt, results: r.results, answers: r.answers }); return a; }
+function scoreOf(results) {
+  let c = 0, p = 0, t = 0; for (const v of Object.values(results || {})) { if (v.verdict === 'check') continue; t++; if (v.verdict === 'correct') c++; else if (v.verdict === 'partial') p++; }
+  return { total: t, correct: c, partial: p, pct: t ? Math.round((c + p * 0.5) / t * 100) : null };
+}
+const splitTargets = t => String(t || '').split(/\s*[\/,;]\s*/).map(x => x.trim()).filter(Boolean);
+
+function vocabBank(before) {
+  const bank = new Map();
+  const vrecs = recsOf('vocab').filter(r => !before || r.date < before);
+  for (const r of vrecs) for (const w of (r.log?.new_words || [])) {
+    const k = norm(w.word); if (!k || bank.has(k)) continue;
+    bank.set(k, { word: w.word, pos: w.pos || '', meaning: w.meaning || '', category: w.category || '', first: r.date, correct: 0, partial: 0, wrong: 0, hist: [], rating: null, ratingDate: null });
+  }
+  const all = [...state.records.values()].filter(r => !before || r.date < before);
+  for (const r of all) {
+    for (const at of attemptsOf(r)) for (const q of (r.questions || [])) {
+      const res = at.results?.[q.id]; if (!res || res.verdict === 'check') continue;
+      for (const t of splitTargets(q.target)) { const e = bank.get(norm(t)); if (!e) continue; e[res.verdict]++; e.hist.push({ date: r.date, v: res.verdict }); }
+    }
+    for (const [w, rt] of Object.entries(r.ratings || {})) { const e = bank.get(norm(w)); if (e && (!e.ratingDate || r.date >= e.ratingDate)) { e.rating = rt; e.ratingDate = r.date; } }
+  }
+  return bank;
+}
+const RATING = { known: '잘 앎', usage: '뜻은 알지만 활용 어려움', unknown: '아직 못 외움' };
+
+function mistakesAll() {
+  const out = [];
+  for (const r of state.records.values()) for (const at of attemptsOf(r)) for (const q of (r.questions || [])) {
+    const res = at.results?.[q.id]; if (!res || !['wrong', 'partial'].includes(res.verdict)) continue;
+    out.push({ r, q, res, ua: displayAnswer(q, at.answers?.[q.id]), at: at.at });
+  }
+  return out.sort((a, b) => b.at - a.at);
+}
+function writingErrors(before) {
+  const out = [];
+  for (const r of state.records.values()) { if (before && r.date >= before) continue; for (const [id, t] of Object.entries(r.taskResponses || {})) for (const e of (t.errors || [])) out.push({ ...e, date: r.date, prog: r.prog, id }); }
+  return out.sort((a, b) => a.date < b.date ? 1 : -1);
+}
+function chatNotes(prog, before) {
+  const out = []; for (const r of recsOf(prog)) { if (r.date >= before) continue; for (const m of (r.chat || [])) if (m.role === 'user') out.push(`[${r.date}] ${m.text.slice(0, 200)}`); }
+  return out.slice(-10);
+}
+
+/* ================= AI에 전달할 학습 이력(컨텍스트) ================= */
+function buildContext(prog, date) {
+  const s = settings(); const search = s.provider !== 'demo' && !!s.search[prog];
+  const L = []; const wd = weekday(date);
+  L.push('[오늘 생성 요청]');
+  L.push(`- 한국 날짜: ${date} (${WD[wd]}요일)`);
+  const prev = recsOf(prog).filter(r => r.date < date);
+  const submitted = prev.filter(r => r.submittedAt || Object.keys(r.taskResponses || {}).length);
+  const noRecord = '이 앱(이 기기·브라우저)에 저장된 이전 기록이 없다. 첫 학습일이거나 다른 기기에서 학습했을 수 있다. 이전 학습 이력·오답을 가정하거나 만들어내지 마라.';
+
+  if (prog === 'vocab') {
+    const n = dayNo('vocab', date); const cum = cumulativeBlock(date, PROGS.vocab.start);
+    L.push(`- 학습 일차: ${n ? 'Day ' + pad2(n) : '시작일(2026-12-10) 이전'} (시작일 기준 날짜 계산값이며 실제 학습 완료 여부와 무관)`);
+    L.push(`- 오늘 유형: ${wd === 0 ? (cum ? `일요일 주간 복습 + ${cum.n}번째 4주 누적 평가 통합(대상 기간 ${cum.from}~${cum.to} 중 실제 제공분)` : '일요일 주간 복습 (신규 어휘 없음, 종합 평가 30문항)') : '평일 신규 학습 (신규 30개 + 테스트 10문항 + 간격 복습)'}`);
+    const bank = vocabBank(date);
+    L.push('', '[확인 가능한 학습 기록 — 이 앱에 실제 저장된 것만]');
+    if (!prev.length) L.push('- ' + noRecord);
+    else {
+      L.push(`- 저장된 이전 자료: ${prev.length}일분 (${prev.map(r => r.date).join(', ')}) / 그중 답안 제출: ${submitted.length}일분`);
+      const unsub = prev.filter(r => !r.submittedAt).map(r => r.date); if (unsub.length) L.push(`- 자료는 제공됐지만 답안 미제출: ${unsub.join(', ')} → 이 날의 어휘를 학습 완료로 가정하지 말 것`);
+      L.push(`- 이미 신규로 제공된 어휘 ${bank.size}개 (의도적 복습 외 신규 중복 금지): ${[...bank.values()].map(e => e.word).join(', ') || '없음'}`);
+      const due = [];
+      for (const off of [1, 3, 7, 14, 30]) { const d = addDays(date, -off); const ws = [...bank.values()].filter(e => e.first === d); if (ws.length) due.push(`  · 학습 후 ${off}일 경과 (${d} 신규): ${ws.map(e => e.word).join(', ')}`); }
+      L.push('- 간격 복습 후보(1·3·7·14·30일 경과):'); L.push(due.length ? due.join('\n') : '  · 정확히 해당하는 날짜의 어휘 없음 — 확인 가능한 범위에서 가까운 간격의 어휘를 사용하고 그 이유를 밝힐 것');
+      const wrong = [...bank.values()].filter(e => e.wrong + e.partial > 0).sort((a, b) => (b.wrong + b.partial) - (a.wrong + a.partial));
+      L.push(`- 오답·부분정답 기록(우선 복습): ${wrong.length ? wrong.map(e => `${e.word}(오답 ${e.wrong}, 부분 ${e.partial}, 정답 ${e.correct})`).join(', ') : '없음'}`);
+      for (const k of ['unknown', 'usage', 'known']) { const ws = [...bank.values()].filter(e => e.rating === k); if (ws.length) L.push(`- 학습자 자기 평가 "${RATING[k]}": ${ws.map(e => e.word).join(', ')}`); }
+      const perf = submitted.slice(-7).map(r => { const sc = scoreOf(r.results); return `${r.date} ${sc.pct ?? '-'}% (${sc.correct}/${sc.total}, 부분 ${sc.partial})`; });
+      if (perf.length) L.push(`- 최근 제출 성적: ${perf.join(' / ')}`);
+      const cums = submitted.filter(r => cumulativeBlock(r.date, PROGS.vocab.start)); if (cums.length) L.push(`- 이전 4주 누적 평가 결과: ${cums.map(r => `${r.date} ${scoreOf(r.results).pct}%`).join(', ')}`);
+    }
+    if (wd === 0) {
+      const [from] = weekRange(date, PROGS.vocab.start); const wk = prev.filter(r => r.date >= from);
+      L.push(`- 이번 주(${from}~${date}) 실제 제공된 신규 어휘: ${wk.length ? wk.map(r => `${r.date}: ${(r.log?.new_words || []).map(w => w.word).join(', ')}`).join(' | ') : '없음 — 이번 주 저장된 자료가 없으므로 그 사실을 밝히고 확인 가능한 범위에서만 구성'}`);
+      if (cum) { const blk = prev.filter(r => r.date >= cum.from); L.push(`- 4주 블록(${cum.from}~${cum.to}) 실제 제공 자료: ${blk.length}일분`); }
+    }
+  }
+
+  if (prog === 'english') {
+    const n = dayNo('english', date); const cum = cumulativeBlock(date, PROGS.english.start);
+    L.push(`- 학습 일차: ${n ? 'Day ' + pad2(n) : '시작 전'} (2026-12-09 시작 기준 날짜 계산, 실제 학습 완료와 무관)`);
+    L.push(`- 교육과정 단계(날짜 기준 방향): ${phaseOf(date)} — 실제 학습 결과가 부족하면 이전 단계 내용을 유지할 것`);
+    L.push(`- 요일 중심 주제: ${EN_THEME[wd]}`);
+    if (date === '2027-02-28') L.push('- 오늘은 집중 학습 기간 종료 평가일: 주간 복습 대신 종합 평가 제공 (17번 지시)');
+    else if (date > '2027-02-28') L.push('- 집중 학습 기간(2026-12-09~2027-02-28)이 끝났다. 새 교육과정을 자동으로 시작하지 말고, 그 사실을 알린 뒤 복습 위주 자료 또는 다음 과정 설계를 위한 안내만 제공하라.');
+    else if (wd === 0) L.push(`- 오늘 유형: ${cum ? `4주 성취도 점검(${cum.n}번째, ${cum.from}~${cum.to})` : '일요일 주간 복습'} — 새 문법·어려운 신규 내용 추가 금지`);
+    L.push('', '[확인 가능한 학습 기록 — 이 앱에 실제 저장된 것만]');
+    if (!prev.length) L.push('- ' + noRecord + ' Warm-up은 간단한 수준 진단 문제로 대체하라.');
+    else {
+      L.push(`- 저장된 이전 자료 ${prev.length}일분, 그중 학습자가 문제나 과제를 제출한 날 ${submitted.length}일분`);
+      for (const r of prev.slice(-21)) {
+        const lg = r.log || {}; const sc = r.submittedAt ? scoreOf(r.results) : null;
+        const wrongT = r.submittedAt ? (r.questions || []).filter(q => ['wrong', 'partial'].includes(r.results?.[q.id]?.verdict)).map(q => q.target || q.id) : [];
+        L.push(`  · ${r.date} ${lg.day || ''} | 주제: ${lg.topic || '-'} | 문법: ${lg.grammar || '-'} | 표현: ${(lg.expressions || []).join(' / ') || '-'} | 어휘: ${(lg.key_vocab || []).join(', ') || '-'} | ${sc ? `제출 ${sc.pct}%` + (wrongT.length ? `, 틀린 항목: ${wrongT.join(', ')}` : '') : '문제 미제출'}${Object.keys(r.taskResponses || {}).length ? ` | 산출 과제 제출 ${Object.keys(r.taskResponses).length}개` : ''}`);
+      }
+      const due = []; for (const off of [1, 3, 7, 14, 30]) { const r = prev.find(x => x.date === addDays(date, -off)); if (r?.log) due.push(`  · ${off}일 전(${r.date}): 문법 ${r.log.grammar || '-'}, 표현 ${(r.log.expressions || []).join(' / ')}`); }
+      L.push('- 간격 복습 대상(1·3·7·14·30일 전 학습):'); L.push(due.length ? due.join('\n') : '  · 정확히 해당하는 날짜의 기록 없음');
+      const errs = writingErrors(date).filter(e => e.prog === 'english'); const cnt = {}; errs.forEach(e => cnt[e.type] = (cnt[e.type] || 0) + 1);
+      if (errs.length) L.push(`- 영작·말하기 피드백에서 확인된 오류 유형(횟수): ${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}회`).join(', ')}\n  최근 예: ${errs.slice(0, 6).map(e => `"${e.original}"→"${e.fix}"`).join('; ')}`);
+    }
+    const vw = recsOf('vocab').filter(r => r.date < date && r.date >= addDays(date, -7)).flatMap(r => (r.log?.new_words || []).map(w => w.word));
+    L.push(`- Vocabulary Stacking 최근 7일 제공 어휘(지문·영작에 자연스럽게 재활용 가능): ${vw.length ? vw.join(', ') : '기록 없음'}`);
+  }
+
+  if (prog === 'brain') {
+    L.push(`- 요일별 교양 기본 분야: ${BRAIN_FIELD[wd]}`);
+    if (wd === 0) L.push(`- 오늘 유형: 일요일 — 시사·경제 유지, KNOWLEDGE는 주간 복습 및 지식 연결로 대체${isLastSundayOfMonth(date) ? ' + 이번 달 마지막 일요일이므로 월간 핵심 개념 정리로 확장' : ''}`);
+    L.push('', '[확인 가능한 학습 기록 — 이 앱에 실제 저장된 것만]');
+    if (!prev.length) L.push('- ' + noRecord + (wd === 0 ? ' 주간 복습은 확인 가능한 기록이 없다는 사실을 밝히고, 실제 학습 이력을 추측한 복습 문제를 만들지 마라.' : ''));
+    else {
+      for (const r of prev.slice(-30)) {
+        const lg = r.log || {};
+        L.push(`  · ${r.date}(${WD[weekday(r.date)]}) 시사: ${lg.current_affairs?.title || '-'} [${(lg.current_affairs?.concepts || []).join(', ')}] | 경제: ${lg.economy?.title || '-'} [${(lg.economy?.concepts || []).join(', ')}] | 교양: ${lg.knowledge?.field || ''} ${lg.knowledge?.title || '-'} [${(lg.knowledge?.concepts || []).join(', ')}]${r.taskResponses?.TH1 ? ' | 생각 기록 제출함' : ''}`);
+      }
+      if (wd === 0) { const [from] = weekRange(date); L.push(`- 이번 주(${from}~${date}) 실제 학습 자료: ${prev.filter(r => r.date >= from).map(r => r.date).join(', ') || '없음'}`); }
+    }
+  }
+
+  const notes = chatNotes(prog, date);
+  if (notes.length) L.push(`- 학습자가 튜터에게 남긴 질문·어려움(최근): \n  ${notes.join('\n  ')}`);
+  L.push('', search
+    ? '[웹 검색] 이번 생성에서는 웹 검색 도구를 사용할 수 있다. 실제로 검색해 확인한 자료만 출처·링크로 제시하라.'
+    : '[웹 검색] 이번 생성에서는 웹 검색을 사용할 수 없다. 실제 논문·기사·음성 자료의 제목·링크·DOI를 제시하지 말고, 예문과 지문은 학습용 창작임을 표시하라.' + (prog === 'brain' ? ' 최신 뉴스를 확인할 수 없으므로 그 사실을 본문 첫머리에 밝히고, 시사·경제 영역은 검증되지 않은 최신 정보 대신 진행 중인 주요 이슈의 배경 해설(배경 해설임을 명시)로 대체하라.' : ''));
+  L.push('', '위 정보를 바탕으로 오늘의 학습 자료를 웹앱 출력 규약에 맞춰 생성하라.');
+  return { text: L.join('\n'), search };
+}
+const systemFor = prog => promptOf(prog) + window.PROTOCOL_COMMON + window.PROTOCOL[prog];
+
+/* ================= AI 호출 (스트리밍) ================= */
+async function readSSE(res, onEvent) {
+  const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+  for (; ;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true }).replace(/\r/g, '');
+    let i; while ((i = buf.indexOf('\n\n')) >= 0) {
+      const chunk = buf.slice(0, i); buf = buf.slice(i + 2); let ev = '', data = '';
+      for (const line of chunk.split('\n')) { if (line.startsWith('event:')) ev = line.slice(6).trim(); else if (line.startsWith('data:')) data += line.slice(5).trim(); }
+      if (data && data !== '[DONE]') { let obj = null; try { obj = JSON.parse(data); } catch (e) { } if (obj) onEvent(ev, obj); }
+    }
+  }
+}
+async function apiError(res) {
+  let t = ''; try { t = await res.text(); } catch (e) { }
+  let msg = t; try { const j = JSON.parse(t); msg = j.error?.message || j.message || t; } catch (e) { }
+  const hint = res.status === 401 || res.status === 403 ? ' (API 키를 확인해 주세요)' : res.status === 429 ? ' (요청 한도 초과 — 잠시 후 다시 시도하거나 결제/한도를 확인해 주세요)' : res.status === 404 ? ' (모델 이름을 확인해 주세요)' : '';
+  return new Error(`AI 요청 실패 ${res.status}: ${String(msg).slice(0, 400)}${hint}`);
+}
+async function callLLM({ system, user, search = false, json = false, maxTokens = 32000, onDelta = () => { }, signal }) {
+  const s = settings(); const p = s.provider; const model = (s.models[p] || '').trim() || DEFAULT_MODELS[p]; const key = s.keys[p];
+  if (p === 'demo') return demoLLM({ system, user, onDelta, signal });
+  if (!key) throw new Error('설정에서 AI 연결(API 키)을 먼저 입력해 주세요.');
+  let text = ''; const sources = []; let warn = '';
+  const push = t => { if (t) { text += t; onDelta(text); } };
+
+  if (p === 'gemini') {
+    const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { maxOutputTokens: Math.min(maxTokens, 65000) } };
+    if (search) body.tools = [{ google_search: {} }]; else if (json) body.generationConfig.responseMimeType = 'application/json';
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+    if (!res.ok) throw await apiError(res);
+    await readSSE(res, (ev, d) => {
+      const c = d.candidates?.[0]; if (!c) return;
+      for (const part of (c.content?.parts || [])) if (part.text && !part.thought) push(part.text);
+      for (const g of (c.groundingMetadata?.groundingChunks || [])) if (g.web?.uri) sources.push({ title: g.web.title || g.web.uri, url: g.web.uri });
+      if (c.finishReason === 'MAX_TOKENS') warn = '출력 길이 한도에 도달해 일부가 잘렸을 수 있습니다.';
+    });
+  } else if (p === 'openai') {
+    const body = { model, instructions: system, input: user, max_output_tokens: maxTokens, stream: true };
+    if (search) body.tools = [{ type: 'web_search' }];
+    let res = await fetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body), signal });
+    if (!res.ok && search && res.status === 400) { body.tools = [{ type: 'web_search_preview' }]; res = await fetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body), signal }); }
+    if (!res.ok) throw await apiError(res);
+    await readSSE(res, (ev, d) => {
+      const type = d.type || ev;
+      if (type === 'response.output_text.delta') push(d.delta);
+      if (type === 'response.output_text.annotation.added' && d.annotation?.url) sources.push({ title: d.annotation.title || d.annotation.url, url: d.annotation.url });
+      if (type === 'response.completed' || type === 'response.incomplete') {
+        for (const it of (d.response?.output || [])) for (const c of (it.content || [])) for (const a of (c.annotations || [])) if (a.url) sources.push({ title: a.title || a.url, url: a.url });
+        if (type === 'response.incomplete') warn = '출력이 중간에 끊겼을 수 있습니다(길이 한도).';
+      }
+      if (type === 'error' || type === 'response.failed') throw new Error('AI 오류: ' + (d.error?.message || d.response?.error?.message || ''));
+    });
+  } else if (p === 'anthropic') {
+    const body = { model, max_tokens: Math.min(maxTokens, 20000), system, messages: [{ role: 'user', content: user }], stream: true };
+    if (search) body.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 6 }];
+    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body), signal });
+    if (!res.ok) throw await apiError(res);
+    await readSSE(res, (ev, d) => {
+      if (d.type === 'content_block_delta') { if (d.delta?.type === 'text_delta') push(d.delta.text); if (d.delta?.type === 'citations_delta' && d.delta.citation?.url) sources.push({ title: d.delta.citation.title || d.delta.citation.url, url: d.delta.citation.url }); }
+      if (d.type === 'content_block_start' && d.content_block?.type === 'web_search_tool_result' && Array.isArray(d.content_block.content)) for (const r of d.content_block.content) if (r.url) sources.push({ title: r.title || r.url, url: r.url });
+      if (d.type === 'message_delta' && d.delta?.stop_reason === 'max_tokens') warn = '출력 길이 한도에 도달해 일부가 잘렸을 수 있습니다.';
+      if (d.type === 'error') throw new Error('AI 오류: ' + (d.error?.message || ''));
+    });
+  }
+  const seen = new Set(); const uniq = sources.filter(x => !seen.has(x.url) && seen.add(x.url));
+  if (!text.trim()) throw new Error('AI 응답이 비어 있습니다. 모델 이름이나 한도를 확인해 주세요.');
+  return { text, sources: uniq, warn, model: `${PROVIDER_NAMES[p]} · ${model}` };
+}
+async function listModels() {
+  const s = settings(); const p = s.provider; const key = s.keys[p];
+  if (p === 'demo') return ['demo']; if (!key) throw new Error('API 키를 먼저 입력해 주세요.');
+  let res;
+  if (p === 'gemini') { res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`); if (!res.ok) throw await apiError(res); const j = await res.json(); return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace('models/', '')); }
+  if (p === 'openai') { res = await fetch('https://api.openai.com/v1/models', { headers: { Authorization: 'Bearer ' + key } }); if (!res.ok) throw await apiError(res); const j = await res.json(); return (j.data || []).map(m => m.id).filter(id => /^(gpt|o\d|chatgpt)/.test(id)).sort(); }
+  if (p === 'anthropic') { res = await fetch('https://api.anthropic.com/v1/models?limit=100', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } }); if (!res.ok) throw await apiError(res); const j = await res.json(); return (j.data || []).map(m => m.id); }
+}
+
+/* ================= 출력 파싱 ================= */
+function parseJSONLoose(s) {
+  if (!s) return null; s = s.replace(/^\s*```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+  const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a < 0 || b < a) return null; s = s.slice(a, b + 1);
+  try { return JSON.parse(s); } catch (e) { }
+  try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); } catch (e) { }
+  try { return JSON.parse(s.replace(/,\s*([}\]])/g, '$1').replace(/[\u0000-\u001f]/g, c => c === '\n' ? '\\n' : c === '\t' ? '\\t' : '')); } catch (e) { }
+  return null;
+}
+function grabBlock(text, name) {
+  const re = new RegExp('===' + name + '===([\\s\\S]*?)(?====(?:MATERIAL|QUIZ|LOG|END)===|$)'); const m = text.match(re); return m ? m[1].trim() : null;
+}
+function parseOutput(text) {
+  let material = grabBlock(text, 'MATERIAL'); const quizRaw = grabBlock(text, 'QUIZ'); const logRaw = grabBlock(text, 'LOG');
+  const problems = [];
+  if (material == null) { material = text.replace(/===(QUIZ|LOG)===[\s\S]*$/, '').trim(); problems.push('본문 구분선을 찾지 못해 전체 응답을 본문으로 표시했습니다.'); }
+  material = material.replace(/^\s*```(?:markdown|md)?\s*\n/i, '').replace(/\n```\s*$/, '');
+  const quiz = parseJSONLoose(quizRaw); const log = parseJSONLoose(logRaw);
+  if (quizRaw == null) problems.push('문제(QUIZ) 블록이 없습니다.'); else if (!quiz) problems.push('문제(QUIZ) 블록을 해석하지 못했습니다.');
+  if (!log) problems.push('학습 기록(LOG) 블록을 해석하지 못했습니다.');
+  const questions = (quiz?.questions || []).filter(q => q && q.id).map(q => ({ ...q, id: String(q.id), type: (q.type === 'mc' && Array.isArray(q.choices) && q.choices.length) ? 'mc' : 'short', choices: (q.choices || []).map(c => String(c).replace(/^\s*\(?[A-Ha-h1-8][\).]\s+/, '')) }));
+  const tasks = (quiz?.tasks || []).filter(t => t && t.id).map(t => ({ ...t, id: String(t.id) }));
+  return { material, questions, tasks, log: log || {}, problems, quizOk: !!quiz };
+}
+function mcCorrectIndex(q) {
+  const ans = String(q.answer ?? '').trim(); const ch = q.choices || [];
+  let i = ch.findIndex(c => norm(c) === norm(ans)); if (i >= 0) return i;
+  const stripped = ans.replace(/^\s*\(?[A-Ha-h1-8][\).]\s+/, ''); i = ch.findIndex(c => norm(c) === norm(stripped)); if (i >= 0) return i;
+  let m = ans.match(/^\(?([A-Ha-h])\)?\.?$/); if (m) return m[1].toUpperCase().charCodeAt(0) - 65;
+  m = ans.match(/^\(?([1-8])\)?\.?$/); if (m) return +m[1] - 1;
+  return ch.findIndex(c => norm(c).includes(norm(stripped)) || norm(stripped).includes(norm(c)));
+}
+function displayAnswer(q, ua) { if (ua == null || ua === '') return '(미응답)'; if (q.type === 'mc') return q.choices?.[+ua] ?? String(ua); return String(ua); }
+function localMatch(q, ua) { const u = norm(ua); return !!u && [q.answer, ...(q.accept || [])].some(a => norm(a) === u); }
+
+/* ================= 생성 작업 관리 ================= */
+function jobKey(prog, date) { return prog + ':' + date; }
+async function startGenerate(prog, date) {
+  const k = jobKey(prog, date); if (state.jobs[k]?.status === 'running') return;
+  const ctrl = new AbortController(); const job = state.jobs[k] = { status: 'running', text: '', started: Date.now(), ctrl, error: null };
+  refreshLive();
+  try {
+    const ctx = buildContext(prog, date);
+    const out = await callLLM({ system: systemFor(prog), user: ctx.text, search: ctx.search, onDelta: t => { job.text = t; refreshLive(); }, signal: ctrl.signal });
+    const parsed = parseOutput(out.text);
+    const rec = { prog, date, day: dayLabel(prog, date), createdAt: Date.now(), model: out.model, context: ctx.text, raw: out.text, warn: out.warn, sources: out.sources, ...parsed, answers: {}, results: null, submittedAt: null, attempts: [], taskResponses: {}, ratings: {}, chat: [] };
+    await saveRec(rec); job.status = 'done';
+  } catch (e) {
+    job.status = e.name === 'AbortError' ? 'cancelled' : 'error'; job.error = e.name === 'AbortError' ? '생성을 취소했습니다.' : (e.message || String(e));
+  }
+  refreshLive(true);
+}
+function refreshLive(full) {
+  if (!state.view) return;
+  if (state.view.name === 'home') { if (full) render(); else $$('[data-job]').forEach(el => { const j = state.jobs[el.dataset.job]; if (j && j.status === 'running') el.textContent = `생성 중… ${Math.round((Date.now() - j.started) / 1000)}초 · ${j.text.length.toLocaleString()}자`; }); return; }
+  if (state.view.name === 'study') {
+    const { prog, date } = state.view; const j = state.jobs[jobKey(prog, date)];
+    if (full || !j || j.status !== 'running') { render(); return; }
+    const box = $('#live'); if (box) { box.textContent = j.text.replace(/===QUIZ===[\s\S]*$/, '\n\n[문제 블록 작성 중…]').slice(-6000); box.scrollTop = box.scrollHeight; }
+    const st = $('#livestat'); if (st) st.textContent = `${Math.round((Date.now() - j.started) / 1000)}초 경과 · ${j.text.length.toLocaleString()}자 수신`;
+  }
+}
+setInterval(() => { if (Object.values(state.jobs).some(j => j.status === 'running')) refreshLive(); }, 1000);
+
+/* ================= Markdown ================= */
+function mdHTML(s) {
+  const html = DOMPurify.sanitize(marked.parse(String(s || ''), { gfm: true, breaks: false }));
+  return html.replace(/<a /g, '<a target="_blank" rel="noopener" ').replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+}
+function prepMaterial(t) {
+  return String(t || '').replace(/^[ \t]*(?:[-*]\s+|\d+[.)]\s+)?\[\[(Q|T):([A-Za-z0-9_-]+)\]\][ \t]*$/gm, (m, k, id) => `\n<div class="slot" data-kind="${k}" data-id="${id}"></div>\n`)
+    .replace(/\[\[(Q|T):([A-Za-z0-9_-]+)\]\]/g, (m, k, id) => `\n\n<div class="slot" data-kind="${k}" data-id="${id}"></div>\n\n`)
+    .replace(/\[\[ANSWER_KEY\]\]/g, '\n\n<div class="slot" data-kind="AK"></div>\n\n');
+}
+
+/* ================= 화면: 공통 ================= */
+const app = () => $('#app');
+function toast(msg, ms = 2200) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
+async function copyText(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } toast('복사했어요'); }
+function download(name, text, type = 'application/json') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function setNav(name) { $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === name)); }
+function route() {
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  if (h[0] === 'study' && PROGS[h[1]] && /^\d{4}-\d{2}-\d{2}$/.test(h[2] || '')) state.view = { name: 'study', prog: h[1], date: h[2] };
+  else if (['history', 'review', 'settings'].includes(h[0])) state.view = { name: h[0], tab: h[1] };
+  else state.view = { name: 'home', date: /^\d{4}-\d{2}-\d{2}$/.test(h[1] || '') ? h[1] : (state.homeDate || kstToday()) };
+  render(); window.scrollTo(0, 0);
+}
+function render() {
+  const v = state.view; setNav(v.name === 'study' ? 'home' : v.name);
+  ({ home: renderHome, study: renderStudy, history: renderHistory, review: renderReview, settings: renderSettings })[v.name]();
+}
+
+/* ================= 화면: 오늘 ================= */
+function statusOf(prog, date) {
+  const j = state.jobs[jobKey(prog, date)]; const r = getRec(prog, date);
+  if (j?.status === 'running') return { cls: 'run', html: `<span data-job="${jobKey(prog, date)}">생성 중…</span>` };
+  if (j?.status === 'error' && !r) return { cls: 'err', html: '생성 실패 — 열어서 다시 시도' };
+  if (!r) return { cls: 'none', html: '아직 만들지 않음' };
+  const nq = (r.questions || []).length, nt = (r.tasks || []).length, done = Object.keys(r.taskResponses || {}).length;
+  if (r.submittedAt) { const sc = scoreOf(r.results); return { cls: 'ok', html: `채점 완료 · ${sc.pct ?? '-'}%${nt ? ` · 과제 ${done}/${nt}` : ''}` }; }
+  const answered = Object.values(r.answers || {}).filter(x => x !== '' && x != null).length;
+  return { cls: 'mid', html: nq ? `학습 중 · 문제 ${answered}/${nq}${nt ? ` · 과제 ${done}/${nt}` : ''}` : (nt ? `학습 중 · 과제 ${done}/${nt}` : '자료 준비됨') };
+}
+function renderHome() {
+  const date = state.view.date; state.homeDate = date; const s = settings();
+  const banner = !aiReady() ? `<div class="banner">자료를 만들려면 AI 연결이 필요해요. <a href="#/settings">설정</a>에서 API 키를 넣거나, 먼저 <button class="link" id="useDemo">데모 모드로 둘러보기</button></div>` : (s.provider === 'demo' ? `<div class="banner demo">지금은 <b>데모 모드</b>예요. 화면 체험용 샘플이 나옵니다. 실제 학습은 <a href="#/settings">설정</a>에서 AI를 연결하세요.</div>` : '');
+  const cards = PROG_KEYS.map(p => {
+    const P = PROGS[p]; const st = statusOf(p, date);
+    const sub = p === 'english' ? `${dayLabel(p, date)} · ${phaseOf(date).split(' — ')[0]} · ${EN_THEME[weekday(date)].split(' — ')[0]}` : p === 'vocab' ? `${dayLabel(p, date)} · ${weekday(date) === 0 ? '주간 복습' + (cumulativeBlock(date, P.start) ? ' + 4주 누적 평가' : '') : '신규 30개'}` : `${BRAIN_FIELD[weekday(date)]}`;
+    return `<a class="card prog-${p}" href="#/study/${p}/${date}"><div class="card-top"><span class="pill">${P.ko}</span><span class="st st-${st.cls}">${st.html}</span></div><h3>${P.name}</h3><p class="muted">${esc(sub)}</p><p class="small">${P.desc}</p></a>`;
+  }).join('');
+  const missing = PROG_KEYS.filter(p => !getRec(p, date) && state.jobs[jobKey(p, date)]?.status !== 'running');
+  const total = state.records.size, sub = [...state.records.values()].filter(r => r.submittedAt).length;
+  app().innerHTML = `
+  <section class="home">
+    <div class="datebar"><button class="icon" id="prevD" aria-label="이전 날">‹</button><input type="date" id="dpick" value="${date}"><button class="icon" id="nextD" aria-label="다음 날">›</button>${date !== kstToday() ? '<button class="ghost" id="todayB">오늘</button>' : ''}</div>
+    <h2 class="hdate">${dLabel(date)}</h2>
+    ${banner}
+    <div class="cards">${cards}</div>
+    ${missing.length && aiReady() ? `<button class="primary wide" id="genAll">${missing.length === 3 ? '오늘 자료 3개 한꺼번에 만들기' : `남은 ${missing.length}개 만들기`}</button><p class="small muted center">자료 하나에 보통 1~3분 걸려요. 만드는 동안 다른 화면을 봐도 됩니다(이 탭은 열어 두세요).</p>` : ''}
+    <p class="small muted center">이 기기에 저장된 학습 자료 ${total}개 · 채점 완료 ${sub}개</p>
+  </section>`;
+  $('#dpick').onchange = e => { location.hash = '#/home/' + e.target.value; };
+  $('#prevD').onclick = () => location.hash = '#/home/' + addDays(date, -1);
+  $('#nextD').onclick = () => location.hash = '#/home/' + addDays(date, 1);
+  $('#todayB') && ($('#todayB').onclick = () => location.hash = '#/home/' + kstToday());
+  $('#genAll') && ($('#genAll').onclick = () => missing.forEach(p => startGenerate(p, date)));
+  $('#useDemo') && ($('#useDemo').onclick = () => { const s = settings(); s.provider = 'demo'; saveSettings(s); render(); });
+}
+
+/* ================= 화면: 학습 ================= */
+function renderStudy() {
+  const { prog, date } = state.view; const P = PROGS[prog]; const r = getRec(prog, date); const j = state.jobs[jobKey(prog, date)];
+  const head = `<div class="shead"><a class="back" href="#/home/${date}">‹ ${dLabel(date)}</a><div class="stitle"><span class="pill">${P.ko}</span> ${P.name} ${dayLabel(prog, date) ? `<span class="muted">· ${dayLabel(prog, date)}</span>` : ''}</div></div>`;
+  if (j?.status === 'running') {
+    app().innerHTML = `${head}<div class="panel gen"><div class="spinner"></div><b>자료를 만드는 중이에요</b><p class="small muted" id="livestat"></p><pre id="live" class="live"></pre><button class="ghost" id="cancel">취소</button></div>`;
+    $('#cancel').onclick = () => j.ctrl.abort(); refreshLive(); return;
+  }
+  if (!r) {
+    const ctx = buildContext(prog, date); const s = settings();
+    app().innerHTML = `${head}<div class="panel intro">
+      ${j?.status === 'error' || j?.status === 'cancelled' ? `<div class="error">${esc(j.error)}</div>` : ''}
+      <h3>${dLabel(date)}${prog !== 'brain' ? ' · ' + dayLabel(prog, date) : ''}</h3>
+      <p>${prog === 'english' ? esc(phaseOf(date)) + ' · ' + esc(EN_THEME[weekday(date)]) : prog === 'vocab' ? (weekday(date) === 0 ? '일요일 주간 복습 · 종합 평가 30문항' : '신규 어휘 30개 · 오늘의 테스트 10문항 · 간격 복습') : '교양 분야: ' + esc(BRAIN_FIELD[weekday(date)])}</p>
+      ${prog === 'english' && date > '2027-02-28' ? '<div class="banner">집중 학습 기간(2026.12.09~2027.02.28)이 끝났어요. 지시문에 따라 새 교육과정은 자동으로 시작되지 않습니다.</div>' : ''}
+      <p class="small muted">AI: ${esc(PROVIDER_NAMES[s.provider])} · 웹 검색 ${ctx.search ? '사용' : '사용 안 함'}</p>
+      <details><summary>AI에게 전달할 학습 이력 보기</summary><pre class="ctx">${esc(ctx.text)}</pre></details>
+      ${aiReady() ? `<button class="primary wide" id="gen">이 날의 자료 만들기</button>` : `<div class="banner">먼저 <a href="#/settings">설정</a>에서 AI를 연결해 주세요.</div>`}
+    </div>`;
+    $('#gen') && ($('#gen').onclick = () => startGenerate(prog, date)); return;
+  }
+  renderMaterial(head, r);
+}
+
+function renderMaterial(head, r) {
+  const prog = r.prog; const qmap = Object.fromEntries((r.questions || []).map(q => [q.id, q])); const tmap = Object.fromEntries((r.tasks || []).map(t => [t.id, t]));
+  const copyLabel = prog === 'brain' ? '노트 요약 복사' : prog === 'english' ? 'Learning Log 복사' : '단어 목록 복사';
+  app().innerHTML = `${head}
+  <div class="toolbar">
+    <button class="ghost sm" id="cpAll">본문 복사</button><button class="ghost sm" id="cpSec">${copyLabel}</button><button class="ghost sm" id="prt">인쇄</button>
+    <span class="grow"></span><button class="ghost sm" id="regen">다시 만들기</button>
+  </div>
+  ${r.problems?.length ? `<div class="banner warn">${r.problems.map(esc).join('<br>')} ${!r.quizOk ? '<button class="link" id="repair">문제 블록 다시 받기</button>' : ''}</div>` : ''}
+  ${r.warn ? `<div class="banner warn">${esc(r.warn)}</div>` : ''}
+  <article class="md material" id="mat">${mdHTML(prepMaterial(r.material))}</article>
+  <div id="extra"></div>
+  ${prog === 'vocab' ? '<section class="panel" id="selfcheck"></section>' : ''}
+  ${r.sources?.length ? `<details class="panel sources"><summary>검색 도구가 실제로 반환한 출처 ${r.sources.length}개</summary><p class="small muted">AI가 이번 생성 중 웹 검색으로 받은 링크입니다. 본문의 출처와 대조해 볼 수 있어요.</p><ol>${r.sources.slice(0, 40).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ol></details>` : ''}
+  <section class="panel chat" id="chat"></section>
+  <p class="small muted center">생성: ${new Date(r.createdAt).toLocaleString('ko-KR')} · ${esc(r.model || '')}</p>
+  <details class="panel"><summary class="small">AI에게 전달된 학습 이력</summary><pre class="ctx">${esc(r.context || '')}</pre></details>
+  <div class="submitbar" id="sbar"></div>`;
+  const mat = $('#mat'); const used = new Set(); let akSlot = null;
+  $$('.slot', mat).forEach(el => {
+    const { kind, id } = el.dataset;
+    if (kind === 'AK') { if (!akSlot) akSlot = el; else el.remove(); return; }
+    if (kind === 'Q') { used.add('Q' + id); el.replaceWith(qWidget(r, qmap[id], id)); }
+    if (kind === 'T') { used.add('T' + id); el.replaceWith(tWidget(r, tmap[id], id)); }
+  });
+  const extra = $('#extra'); const leftQ = (r.questions || []).filter(q => !used.has('Q' + q.id)); const leftT = (r.tasks || []).filter(t => !used.has('T' + t.id));
+  if (leftQ.length || leftT.length) { const sec = document.createElement('section'); sec.className = 'md'; sec.innerHTML = '<h2>문제·과제</h2>'; leftQ.forEach(q => sec.appendChild(qWidget(r, q, q.id))); leftT.forEach(t => sec.appendChild(tWidget(r, t, t.id))); extra.appendChild(sec); }
+  const ak = document.createElement('div'); ak.id = 'ak'; ak.className = 'ak';
+  if (akSlot) akSlot.replaceWith(ak); else if ((r.questions || []).length || (r.tasks || []).some(t => t.sample)) { const sec = document.createElement('section'); sec.className = 'md'; sec.innerHTML = '<h2>Answer Key</h2>'; sec.appendChild(ak); extra.appendChild(sec); }
+  renderAK(r); renderSubmitBar(r); if (prog === 'vocab') renderSelfCheck(r); renderChat(r);
+  $('#cpAll').onclick = () => copyText(r.material.replace(/\[\[(Q|T):[^\]]+\]\]\n?/g, '').replace(/\[\[ANSWER_KEY\]\]/g, ''));
+  $('#cpSec').onclick = () => copyText(sectionText(r));
+  $('#prt').onclick = () => window.print();
+  $('#regen').onclick = async () => { if (!confirm('이 날의 자료를 새로 만들까요? 지금 자료와 풀이 기록은 지워집니다.')) return; await deleteRec(r.prog, r.date); startGenerate(r.prog, r.date); };
+  $('#repair') && ($('#repair').onclick = () => repairQuiz(r));
+}
+function sectionText(r) {
+  const md = r.material; const pat = r.prog === 'brain' ? /NOTE STACKING/i : r.prog === 'english' ? /Learning Log/i : /Daily Vocabulary(?! Test)/i;
+  const lines = md.split('\n'); const i = lines.findIndex(l => /^#{1,4}\s/.test(l) && pat.test(l));
+  if (r.prog === 'vocab' && r.log?.new_words?.length) return `${r.date} ${r.day}\n` + r.log.new_words.map((w, k) => `${k + 1}. ${w.word} (${w.pos}) ${w.meaning}`).join('\n');
+  if (i < 0) return md; const lvl = lines[i].match(/^#+/)[0].length; let e = lines.length;
+  for (let k = i + 1; k < lines.length; k++) { const m = lines[k].match(/^(#+)\s/); if (m && m[1].length <= lvl) { e = k; break; } }
+  return lines.slice(i, e).join('\n').replace(/\[\[(Q|T):[^\]]+\]\]\n?/g, '').trim();
+}
+async function repairQuiz(r) {
+  toast('문제 블록을 다시 요청하는 중…', 4000);
+  try {
+    const out = await callLLM({ system: systemFor(r.prog), user: `아래는 이미 생성된 오늘의 학습 자료 본문이다. 본문은 다시 쓰지 말고, 본문에 있는 [[Q:ID]]·[[T:ID]] 자리표시자에 대응하는 ===QUIZ=== 블록과 ===LOG=== 블록만 규약대로 출력하라. 첫 줄은 ===QUIZ=== 로 시작하라.\n\n${r.material}` });
+    const p = parseOutput('===MATERIAL===\n' + r.material + '\n' + out.text);
+    if (!p.quizOk) throw new Error('여전히 해석하지 못했습니다.');
+    Object.assign(r, { questions: p.questions, tasks: p.tasks, log: Object.keys(p.log).length ? p.log : r.log, quizOk: true, problems: [] }); await saveRec(r); render(); toast('문제를 불러왔어요');
+  } catch (e) { toast('실패: ' + e.message, 5000); }
+}
+
+/* --- 문제 위젯 --- */
+function qWidget(r, q, id) {
+  const box = document.createElement('div'); box.className = 'q'; box.dataset.qid = id;
+  if (!q) { box.innerHTML = `<div class="muted small">문항 ${esc(id)} 정보가 없습니다.</div>`; return box; }
+  const res = r.results?.[q.id]; const locked = !!r.submittedAt; const ua = r.answers?.[q.id];
+  if (res) box.classList.add('v-' + res.verdict);
+  let body = '';
+  if (q.type === 'mc') {
+    const ci = locked ? mcCorrectIndex(q) : -1;
+    body = `<div class="choices">${q.choices.map((c, i) => `<button class="choice ${String(ua) === String(i) ? 'sel' : ''} ${locked && i === ci ? 'right' : ''} ${locked && String(ua) === String(i) && i !== ci ? 'wrongc' : ''}" data-i="${i}" ${locked ? 'disabled' : ''}><span class="lab">${String.fromCharCode(65 + i)}</span><span>${esc(c)}</span></button>`).join('')}</div>`;
+  } else {
+    const long = String(q.answer || '').length > 40 || /고쳐|수정|영작|문장으로|설명|서술|쓰시오|써 ?보|explain/i.test(q.prompt || '');
+    body = long ? `<textarea class="ans" rows="2" placeholder="답을 입력하세요" ${locked ? 'disabled' : ''}>${esc(ua || '')}</textarea>` : `<input class="ans" type="text" placeholder="답을 입력하세요" value="${esc(ua || '')}" ${locked ? 'disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">`;
+  }
+  const badge = res ? `<span class="verdict v-${res.verdict}">${{ correct: '정답', partial: '부분 정답', wrong: '오답', check: '직접 확인' }[res.verdict]}</span>` : '';
+  box.innerHTML = `<div class="qhead"><span class="qid">${esc(q.id)}</span>${q.section ? `<span class="qsec">${esc(q.section)}</span>` : ''}${badge}</div><div class="qprompt md">${mdHTML(q.prompt)}</div>${body}${res && locked ? `<div class="qfb small">정답: <b>${esc(q.type === 'mc' ? q.choices[mcCorrectIndex(q)] ?? q.answer : q.answer)}</b>${res.comment ? ' · ' + esc(res.comment) : ''}</div>` : ''}`;
+  if (!locked) {
+    $$('.choice', box).forEach(b => b.onclick = () => { r.answers[q.id] = b.dataset.i; $$('.choice', box).forEach(x => x.classList.toggle('sel', x === b)); saveRec(r); renderSubmitBar(r); });
+    const inp = $('.ans', box); if (inp) { inp.oninput = () => { r.answers[q.id] = inp.value; clearTimeout(inp._t); inp._t = setTimeout(() => { saveRec(r); renderSubmitBar(r); }, 400); }; if (inp.tagName === 'TEXTAREA') autoGrow(inp); }
+  }
+  return box;
+}
+function autoGrow(ta) { const f = () => { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight, 44) + 'px'; }; ta.addEventListener('input', f); setTimeout(f, 0); }
+
+/* --- 산출 과제 위젯 --- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function tWidget(r, t, id) {
+  const box = document.createElement('div'); box.className = 'task'; box.dataset.tid = id;
+  if (!t) { box.innerHTML = `<div class="muted small">과제 ${esc(id)} 정보가 없습니다.</div>`; return box; }
+  const resp = r.taskResponses?.[t.id] || {}; const draft = r.answers?.['task:' + t.id] ?? resp.text ?? '';
+  const kindKo = { writing: '쓰기', speaking: '말하기', thinking: '나의 생각' }[t.kind] || '과제';
+  const fbLabel = t.kind === 'thinking' ? '튜터와 생각 넓히기' : '피드백 받기';
+  box.innerHTML = `<div class="qhead"><span class="qid">${esc(t.id)}</span><span class="qsec">${esc(t.section || kindKo)}</span>${t.level ? `<span class="lvl lvl-${esc(t.level)}">${esc(t.level)}</span>` : ''}<span class="kind">${kindKo}</span></div>
+   <div class="qprompt md">${mdHTML(t.prompt)}</div>
+   ${t.hint ? `<details class="hint"><summary>${t.kind === 'thinking' ? '사고의 단서' : '힌트'}</summary><div class="md">${mdHTML(t.hint)}</div></details>` : ''}
+   <textarea class="tans" rows="${t.kind === 'thinking' ? 5 : 3}" placeholder="${t.kind === 'thinking' ? '여기에 내 생각을 적어 보세요 (한국어로 써도 됩니다)' : t.kind === 'speaking' ? '말할 내용을 영어로 적거나, 음성 입력을 사용하세요' : '영어로 써 보세요'}">${esc(draft)}</textarea>
+   <div class="trow">${t.kind === 'speaking' && SR ? '<button class="ghost sm mic">음성 입력 (영어)</button>' : ''}${t.kind === 'speaking' ? '<button class="ghost sm say">내 답 듣기</button>' : ''}<span class="grow"></span><button class="ghost sm save">저장</button><button class="primary sm fb">${fbLabel}</button></div>
+   ${t.kind === 'speaking' ? '<p class="small muted">음성 입력은 기기의 음성 인식으로 글자로 바꿉니다. 피드백은 그 텍스트만 보고 하므로 발음·유창성 평가는 아닙니다. 먼저 소리 내어 말해 본 뒤 입력하는 걸 권해요.</p>' : ''}
+   <div class="tfb md">${resp.feedback ? mdHTML(resp.feedback) : ''}</div>`;
+  const ta = $('.tans', box); autoGrow(ta);
+  ta.oninput = () => { r.answers['task:' + t.id] = ta.value; clearTimeout(ta._t); ta._t = setTimeout(() => saveRec(r), 500); };
+  $('.save', box).onclick = async () => { r.taskResponses[t.id] = { ...(r.taskResponses[t.id] || {}), text: ta.value, at: Date.now() }; await saveRec(r); toast('저장했어요'); renderSubmitBar(r); renderAK(r); };
+  $('.fb', box).onclick = () => taskFeedback(r, t, ta.value, box);
+  const say = $('.say', box); if (say) say.onclick = () => speak(ta.value);
+  const mic = $('.mic', box); if (mic) {
+    let rec = null; mic.onclick = () => {
+      if (rec) { rec.stop(); return; }
+      rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true; const base = ta.value ? ta.value.trimEnd() + ' ' : '';
+      let finalT = ''; rec.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) finalT += e.results[i][0].transcript + ' '; else interim += e.results[i][0].transcript; } ta.value = base + finalT + interim; ta.dispatchEvent(new Event('input')); };
+      rec.onend = () => { rec = null; mic.textContent = '음성 입력 (영어)'; mic.classList.remove('rec'); }; rec.onerror = e => toast('음성 인식 오류: ' + e.error);
+      rec.start(); mic.textContent = '■ 멈추기'; mic.classList.add('rec');
+    };
+  }
+  return box;
+}
+async function taskFeedback(r, t, text, box) {
+  if (!text.trim()) { toast('먼저 답을 적어 주세요'); return; }
+  if (!aiReady()) { toast('설정에서 AI를 연결해 주세요'); return; }
+  const fbEl = $('.tfb', box); const btn = $('.fb', box); btn.disabled = true; fbEl.innerHTML = '<div class="muted small">피드백을 쓰는 중…</div>';
+  const kind = FEEDBACK_RULES[t.kind] ? t.kind : 'writing';
+  try {
+    const out = await callLLM({ system: promptOf(r.prog) + FEEDBACK_RULES[kind], user: `[오늘 날짜] ${r.date}\n[과제 ${t.id}] ${t.prompt}\n${t.sample ? `[참고용 가능한 답안] ${t.sample}\n` : ''}\n[학습자 제출 답변]\n${text}`, maxTokens: 8000, onDelta: s => { fbEl.innerHTML = mdHTML(s.split('===LOG===')[0]); } });
+    const [fb, lg] = out.text.split('===LOG==='); const log = parseJSONLoose(lg) || {};
+    r.taskResponses[t.id] = { text, feedback: fb.trim(), errors: log.errors || [], strengths: log.strengths || [], at: Date.now() };
+    await saveRec(r); fbEl.innerHTML = mdHTML(fb); renderSubmitBar(r); renderAK(r);
+  } catch (e) { fbEl.innerHTML = `<div class="error">${esc(e.message)}</div>`; }
+  btn.disabled = false;
+}
+
+/* --- 정답 영역 --- */
+function renderAK(r) {
+  const ak = $('#ak'); if (!ak) return; const qs = r.questions || [];
+  if (!r.submittedAt) { ak.innerHTML = qs.length ? `<div class="ak-locked">문제를 다 풀고 아래 <b>제출하고 채점</b>을 누르면 이 자리에 정답과 해설이 나타나요.</div>` : ''; }
+  else {
+    const sc = scoreOf(r.results);
+    ak.innerHTML = `<div class="ak-score">점수 <b>${sc.pct ?? '-'}%</b> · 정답 ${sc.correct} · 부분 ${sc.partial} · 오답 ${sc.total - sc.correct - sc.partial}${Object.values(r.results).some(v => v.verdict === 'check') ? ' · 직접 확인 필요 있음' : ''}</div>` +
+      qs.map(q => { const res = r.results[q.id] || {}; return `<div class="akitem v-${res.verdict}"><div class="akh"><b>${esc(q.id)}</b> <span class="verdict v-${res.verdict}">${{ correct: '정답', partial: '부분', wrong: '오답', check: '직접 확인' }[res.verdict] || ''}</span><span class="grow"></span><button class="link sm ov" data-q="${esc(q.id)}" data-v="correct">정답 처리</button><button class="link sm ov" data-q="${esc(q.id)}" data-v="wrong">오답 처리</button></div>
+      <div class="small">내 답: ${esc(displayAnswer(q, r.answers[q.id]))}</div><div>정답: <b>${esc(q.type === 'mc' ? (q.choices[mcCorrectIndex(q)] ?? q.answer) : q.answer)}</b>${q.accept?.length ? ` <span class="small muted">(허용: ${esc(q.accept.join(', '))})</span>` : ''}</div>${q.explanation ? `<div class="md small">${mdHTML(q.explanation)}</div>` : ''}${res.comment ? `<div class="small muted">채점: ${esc(res.comment)}</div>` : ''}</div>`; }).join('');
+    $$('.ov', ak).forEach(b => b.onclick = async () => { r.results[b.dataset.q] = { ...(r.results[b.dataset.q] || {}), verdict: b.dataset.v, overridden: true }; r.score = scoreOf(r.results).pct; await saveRec(r); render(); });
+  }
+  const samples = (r.tasks || []).filter(t => t.sample && (r.submittedAt || r.taskResponses?.[t.id]));
+  if (samples.length) ak.insertAdjacentHTML('beforeend', `<div class="aksamples"><h4>산출 과제 — 가능한 답안 중 하나</h4>${samples.map(t => `<div class="akitem"><b>${esc(t.id)}</b> <span class="md">${mdHTML(t.sample)}</span></div>`).join('')}</div>`);
+  else if ((r.tasks || []).some(t => t.sample)) ak.insertAdjacentHTML('beforeend', `<p class="small muted">산출 과제의 예시 답안은 과제를 저장하거나 피드백을 받은 뒤 보입니다.</p>`);
+}
+function renderSubmitBar(r) {
+  const bar = $('#sbar'); if (!bar) return; const qs = r.questions || [];
+  if (!qs.length) { bar.style.display = 'none'; return; } bar.style.display = '';
+  const answered = qs.filter(q => r.answers[q.id] !== undefined && String(r.answers[q.id]).trim() !== '').length;
+  if (!r.submittedAt) { bar.innerHTML = `<span>푼 문제 <b>${answered}</b>/${qs.length}</span><span class="grow"></span><button class="primary" id="submit">제출하고 채점</button>`; $('#submit').onclick = () => submitRec(r); }
+  else { const sc = scoreOf(r.results); bar.innerHTML = `<span>점수 <b>${sc.pct ?? '-'}%</b> (${sc.correct}/${sc.total})</span><span class="grow"></span><button class="ghost sm" id="toAK">정답 보기</button><button class="ghost sm" id="retry">다시 풀기</button>`; $('#toAK').onclick = () => $('#ak')?.scrollIntoView({ behavior: 'smooth' }); $('#retry').onclick = async () => { if (!confirm('지금 결과는 기록으로 남기고 처음부터 다시 풀까요?')) return; r.attempts = [...(r.attempts || []), { at: r.submittedAt, results: r.results, answers: r.answers }]; r.results = null; r.submittedAt = null; r.answers = Object.fromEntries(Object.entries(r.answers).filter(([k]) => k.startsWith('task:'))); await saveRec(r); render(); }; }
+}
+async function submitRec(r) {
+  const qs = r.questions || []; const un = qs.filter(q => r.answers[q.id] === undefined || String(r.answers[q.id]).trim() === '').length;
+  if (un && !confirm(`아직 풀지 않은 문제가 ${un}개 있어요. 그래도 제출할까요? (미응답은 오답 처리)`)) return;
+  const btn = $('#submit'); if (btn) { btn.disabled = true; btn.textContent = '채점 중…'; }
+  const results = {}; const toAI = [];
+  for (const q of qs) {
+    const ua = r.answers[q.id];
+    if (ua === undefined || String(ua).trim() === '') { results[q.id] = { verdict: 'wrong', comment: '미응답' }; continue; }
+    if (q.type === 'mc') { const ci = mcCorrectIndex(q); results[q.id] = { verdict: +ua === ci ? 'correct' : 'wrong', comment: '' }; continue; }
+    if (localMatch(q, ua)) { results[q.id] = { verdict: 'correct', comment: '' }; continue; }
+    toAI.push(q);
+  }
+  if (toAI.length) {
+    try {
+      if (!aiReady()) throw new Error('AI 미연결');
+      const items = toAI.map(q => ({ id: q.id, prompt: q.prompt, answer: q.answer, accept: q.accept || [], explanation: q.explanation || '', user_answer: r.answers[q.id] }));
+      const out = await callLLM({ system: GRADER_SYSTEM, user: JSON.stringify({ items }), json: true, maxTokens: 6000 });
+      const j = parseJSONLoose(out.text); const map = Object.fromEntries((j?.results || []).map(x => [String(x.id), x]));
+      for (const q of toAI) { const x = map[q.id]; results[q.id] = x && ['correct', 'partial', 'wrong'].includes(x.verdict) ? { verdict: x.verdict, comment: x.comment || '' } : { verdict: 'check', comment: '자동 채점 결과가 없어요. 정답과 비교해 직접 판정해 주세요.' }; }
+    } catch (e) { for (const q of toAI) results[q.id] = { verdict: 'check', comment: '자동 채점을 못 했어요(' + e.message.slice(0, 80) + '). 정답과 비교해 직접 판정해 주세요.' }; }
+  }
+  r.results = results; r.submittedAt = Date.now(); r.score = scoreOf(results).pct;
+  await saveRec(r); render(); setTimeout(() => $('#ak')?.scrollIntoView({ behavior: 'smooth' }), 100);
+}
+
+/* --- 어휘 자기 점검 --- */
+function renderSelfCheck(r) {
+  const el = $('#selfcheck'); if (!el) return;
+  let words = (r.log?.new_words || []).map(w => w.word);
+  if (!words.length) { const [from] = weekRange(r.date, PROGS.vocab.start); words = recsOf('vocab').filter(x => x.date >= from && x.date < r.date).flatMap(x => (x.log?.new_words || []).map(w => w.word)); }
+  const rv = r.log?.review_words || []; const all = [...new Set([...words, ...rv])];
+  if (!all.length) { el.remove(); return; }
+  el.innerHTML = `<h3>단어 자기 점검</h3><p class="small muted">${weekday(r.date) === 0 ? '이번 주 단어를 세 가지로 나눠 주세요.' : '오늘 단어를 스스로 점검해 두면'} 다음 학습의 복습 우선순위에 반영돼요.${r.submittedAt ? ' <button class="link" id="autoRate">채점 결과로 자동 채우기</button>' : ''}</p>
+   <div class="rlist">${all.map(w => `<div class="rrow"><span class="rw">${esc(w)}${rv.includes(w) && !words.includes(w) ? ' <span class="small muted">복습</span>' : ''}</span>${Object.entries(RATING).map(([k, v]) => `<button class="rb ${r.ratings?.[w] === k ? 'on r-' + k : ''}" data-w="${esc(w)}" data-k="${k}" title="${v}">${{ known: '앎', usage: '활용 어려움', unknown: '못 외움' }[k]}</button>`).join('')}</div>`).join('')}</div>`;
+  $$('.rb', el).forEach(b => b.onclick = async () => { r.ratings = r.ratings || {}; r.ratings[b.dataset.w] = b.dataset.k; await saveRec(r); renderSelfCheck(r); });
+  $('#autoRate') && ($('#autoRate').onclick = async () => { for (const q of r.questions) { const v = r.results?.[q.id]?.verdict; for (const t of splitTargets(q.target)) { const w = all.find(x => norm(x) === norm(t)); if (!w || !v || v === 'check') continue; const k = v === 'correct' ? 'known' : v === 'partial' ? 'usage' : 'unknown'; const order = { unknown: 0, usage: 1, known: 2 }; if (!r.ratings[w] || order[k] < order[r.ratings[w]]) r.ratings[w] = k; } } await saveRec(r); renderSelfCheck(r); });
+}
+
+/* --- 튜터 질문 --- */
+function renderChat(r) {
+  const el = $('#chat'); if (!el) return; r.chat = r.chat || [];
+  el.innerHTML = `<h3>튜터에게 질문하기</h3><p class="small muted">이해가 안 되는 부분, 더 알고 싶은 점, "이건 어려웠다" 같은 반응을 남기면 다음 자료를 만들 때 반영돼요.</p>
+   <div class="msgs">${r.chat.map(m => `<div class="msg ${m.role}">${m.role === 'user' ? esc(m.text) : mdHTML(m.text)}</div>`).join('')}</div>
+   <div class="crow"><textarea id="cin" rows="2" placeholder="예: Sentence Breakdown의 두 번째 문장에서 which가 가리키는 게 뭐야?"></textarea><button class="primary" id="csend">보내기</button></div>`;
+  const ta = $('#cin'); autoGrow(ta);
+  $('#csend').onclick = async () => {
+    const q = ta.value.trim(); if (!q) return; if (!aiReady()) { toast('설정에서 AI를 연결해 주세요'); return; }
+    r.chat.push({ role: 'user', text: q, at: Date.now() }); await saveRec(r); renderChat(r);
+    const msgs = $('#chat .msgs'); const live = document.createElement('div'); live.className = 'msg tutor'; live.textContent = '…'; msgs.appendChild(live);
+    try {
+      const hist = r.chat.slice(-10).map(m => (m.role === 'user' ? '학습자: ' : '튜터: ') + m.text).join('\n\n');
+      const out = await callLLM({ system: promptOf(r.prog) + CHAT_RULES, user: `[오늘 학습 자료]\n${r.material.slice(0, 40000)}\n\n[대화]\n${hist}\n\n튜터:`, maxTokens: 6000, onDelta: s => live.innerHTML = mdHTML(s) });
+      r.chat.push({ role: 'tutor', text: out.text.trim(), at: Date.now() });
+    } catch (e) { r.chat.push({ role: 'tutor', text: '오류: ' + e.message, at: Date.now() }); }
+    await saveRec(r); renderChat(r);
+  };
+}
+
+/* ================= TTS ================= */
+function pickVoice() { const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang)); const pref = vs.find(v => /Samantha|Google US English|Aria|Jenny|Ava|Allison/i.test(v.name)); return pref || vs[0] || null; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); return; }
+  speechSynthesis.cancel(); if (!text.trim()) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = settings().ttsRate || 0.9; const v = pickVoice(); if (v) u.voice = v;
+  u.onend = () => $('#ttsbtn')?.classList.remove('playing'); speechSynthesis.speak(u); $('#ttsbtn')?.classList.add('playing');
+}
+document.addEventListener('selectionchange', () => {
+  clearTimeout(window._selT); window._selT = setTimeout(() => {
+    const t = (getSelection()?.toString() || '').trim(); const b = $('#ttsbtn'); if (!b) return;
+    const inMat = getSelection()?.anchorNode && $('#mat')?.contains(getSelection().anchorNode);
+    if (t && inMat && /[A-Za-z]{2}/.test(t)) { b._text = t; b.classList.add('on'); } else if (!b.classList.contains('playing')) b.classList.remove('on');
+  }, 200);
+});
+
+/* ================= 화면: 기록 ================= */
+function renderHistory() {
+  const recs = [...state.records.values()].sort((a, b) => a.date === b.date ? PROG_KEYS.indexOf(a.prog) - PROG_KEYS.indexOf(b.prog) : (a.date < b.date ? 1 : -1));
+  const byDate = {}; recs.forEach(r => (byDate[r.date] = byDate[r.date] || []).push(r));
+  app().innerHTML = `<h2>학습 기록</h2><p class="small muted">이 기기·브라우저에 저장된 자료입니다. 다른 기기와 옮기려면 설정의 백업/불러오기를 쓰세요.</p>
+  ${Object.keys(byDate).length ? Object.entries(byDate).map(([d, rs]) => `<div class="hday"><div class="hd">${dLabel(d)}</div>${rs.map(r => { const st = statusOf(r.prog, r.date); return `<a class="hrow" href="#/study/${r.prog}/${r.date}"><span class="pill">${PROGS[r.prog].ko}</span><span>${esc(r.day || '')} ${esc(r.prog === 'brain' ? (r.log?.knowledge?.title || r.log?.current_affairs?.title || '') : r.prog === 'english' ? (r.log?.topic || '') : (r.log?.goal || ''))}</span><span class="grow"></span><span class="st st-${st.cls}">${st.html}</span></a>`; }).join('')}</div>`).join('') : '<div class="panel muted">아직 기록이 없어요.</div>'}`;
+}
+
+/* ================= 화면: 복습(오답·단어장·쓰기 오류) ================= */
+function renderReview() {
+  const tab = state.view.tab || 'mistakes';
+  const tabs = [['mistakes', '오답 노트'], ['words', '단어장'], ['writing', '영작 오류']].map(([k, v]) => `<a class="tab ${tab === k ? 'on' : ''}" href="#/review/${k}">${v}</a>`).join('');
+  let body = '';
+  if (tab === 'mistakes') {
+    const ms = mistakesAll();
+    body = ms.length ? ms.map(m => `<div class="panel mi"><div class="small muted"><span class="pill">${PROGS[m.r.prog].ko}</span> ${m.r.date} · ${esc(m.q.section || '')} · ${esc(m.q.id)} <span class="verdict v-${m.res.verdict}">${m.res.verdict === 'partial' ? '부분' : '오답'}</span> <a href="#/study/${m.r.prog}/${m.r.date}">자료 열기</a></div><div class="md">${mdHTML(m.q.prompt)}</div><div class="small">내 답: ${esc(m.ua)}</div><div>정답: <b>${esc(m.q.type === 'mc' ? (m.q.choices[mcCorrectIndex(m.q)] ?? m.q.answer) : m.q.answer)}</b></div>${m.q.explanation ? `<div class="md small">${mdHTML(m.q.explanation)}</div>` : ''}</div>`).join('') : '<div class="panel muted">아직 틀린 문제가 없어요. 채점한 문제 중 오답·부분 정답이 여기 모여요. 다음 자료를 만들 때 우선 복습 대상으로 전달됩니다.</div>';
+  }
+  if (tab === 'words') {
+    const bank = [...vocabBank().values()];
+    body = `<div class="row"><input id="wq" placeholder="단어·뜻 검색"><select id="wf"><option value="">전체</option><option value="wrong">오답 있음</option><option value="unknown">아직 못 외움</option><option value="usage">활용 어려움</option><option value="known">잘 앎</option></select><button class="ghost sm" id="csv">CSV 내보내기</button></div>
+    <p class="small muted">Vocabulary Stacking에서 신규로 제공된 어휘 ${bank.length}개</p><div class="tw"><table class="wt"><thead><tr><th>단어</th><th>품사</th><th>뜻</th><th>처음</th><th>정/부/오</th><th>자기 평가</th></tr></thead><tbody id="wb"></tbody></table></div>`;
+    setTimeout(() => {
+      const draw = () => { const q = norm($('#wq').value); const f = $('#wf').value; $('#wb').innerHTML = bank.filter(e => (!q || norm(e.word + ' ' + e.meaning).includes(q)) && (!f || (f === 'wrong' ? e.wrong + e.partial > 0 : e.rating === f))).map(e => `<tr><td><b>${esc(e.word)}</b> <button class="link sm" data-say="${esc(e.word)}">듣기</button></td><td>${esc(e.pos)}</td><td>${esc(e.meaning)}</td><td class="small">${e.first.slice(5)}</td><td class="small">${e.correct}/${e.partial}/${e.wrong}</td><td class="small">${e.rating ? RATING[e.rating] : ''}</td></tr>`).join(''); $$('[data-say]').forEach(b => b.onclick = () => speak(b.dataset.say)); };
+      $('#wq').oninput = draw; $('#wf').onchange = draw; draw();
+      $('#csv').onclick = () => download('vocabulary.csv', '\ufeff단어,품사,뜻,범주,처음 학습,정답,부분,오답,자기평가\n' + bank.map(e => [e.word, e.pos, e.meaning, e.category, e.first, e.correct, e.partial, e.wrong, e.rating ? RATING[e.rating] : ''].map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv');
+    }, 0);
+  }
+  if (tab === 'writing') {
+    const es = writingErrors(); const cnt = {}; es.forEach(e => cnt[e.type] = (cnt[e.type] || 0) + 1);
+    body = es.length ? `<div class="panel"><b>자주 나온 오류 유형</b><div>${Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${esc(k)} ${v}</span>`).join(' ')}</div></div><div class="tw"><table class="wt"><thead><tr><th>날짜</th><th>유형</th><th>원래</th><th>수정</th></tr></thead><tbody>${es.map(e => `<tr><td class="small">${e.date.slice(5)}</td><td>${esc(e.type)}</td><td>${esc(e.original)}</td><td>${esc(e.fix)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="panel muted">영작·말하기 과제에서 피드백을 받으면 고친 표현이 여기 모여요.</div>';
+  }
+  app().innerHTML = `<h2>복습</h2><div class="tabs">${tabs}</div>${body}`;
+}
+
+/* ================= 화면: 설정 ================= */
+function renderSettings() {
+  const s = settings(); const p = s.provider;
+  const keyHelp = { gemini: '<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료로 발급(무료 사용량 있음). 웹 검색(Google 검색 연동) 지원.', openai: '<a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI 플랫폼</a>에서 발급(사용량만큼 과금). 웹 검색 지원.', anthropic: '<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic 콘솔</a>에서 발급(사용량만큼 과금). 웹 검색은 콘솔에서 허용돼 있어야 함.', demo: '샘플 자료로 화면과 문제 풀이 흐름만 체험합니다. 실제 학습 자료가 아니에요.' };
+  app().innerHTML = `<h2>설정</h2>
+  <section class="panel"><h3>AI 연결</h3>
+   <label>AI 서비스<select id="prov">${Object.entries(PROVIDER_NAMES).map(([k, v]) => `<option value="${k}" ${k === p ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+   <p class="small muted">${keyHelp[p]}</p>
+   ${p !== 'demo' ? `<label>API 키<input id="key" type="password" value="${esc(s.keys[p] || '')}" placeholder="키를 붙여 넣으세요" autocomplete="off"></label>
+   <label>모델<input id="model" list="mlist" value="${esc(s.models[p] || '')}" placeholder="${DEFAULT_MODELS[p]} (비워 두면 기본값)"><datalist id="mlist"></datalist></label>
+   <div class="row"><button class="ghost sm" id="test">연결 확인 · 모델 목록 불러오기</button><span class="small muted" id="testr"></span></div>
+   <p class="small muted">키는 이 브라우저에만 저장되고, 이 기기에서 AI 회사로 직접 전송됩니다. 사이트 주소를 공유해도 키는 함께 가지 않아요.</p>` : ''}
+   <h4>웹 검색 사용</h4>
+   ${PROG_KEYS.map(k => `<label class="chk"><input type="checkbox" data-search="${k}" ${s.search[k] ? 'checked' : ''}> ${PROGS[k].name} ${k === 'brain' ? '<span class="small muted">(최신 뉴스에 필요)</span>' : k === 'english' ? '<span class="small muted">(실제 듣기 자료·논문 링크용)</span>' : '<span class="small muted">(실제 논문 문장 발췌용, 끄면 창작 예문)</span>'}</label>`).join('')}
+   <label>읽어주기 속도 <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="${s.ttsRate}"> <span id="ratev">${s.ttsRate}</span></label>
+  </section>
+  <section class="panel"><h3>명령어(지시문) 편집</h3><p class="small muted">처음 주신 세 명령어가 그대로 들어 있어요. 고치면 다음에 만드는 자료부터 적용됩니다.</p>
+   ${PROG_KEYS.map(k => `<details><summary>${PROGS[k].name} ${s.prompts[k] ? '<span class="chip">수정됨</span>' : ''}</summary><textarea class="ptext" data-p="${k}" rows="14">${esc(promptOf(k))}</textarea><div class="row"><button class="primary sm" data-psave="${k}">저장</button><button class="ghost sm" data-preset="${k}">원래대로</button></div></details>`).join('')}
+  </section>
+  <section class="panel"><h3>데이터</h3><p class="small muted">기록은 이 브라우저(IndexedDB)에 저장돼요. 브라우저 데이터를 지우면 사라지니 가끔 백업해 두세요. 폰↔PC 이동도 백업 파일로 합니다.</p>
+   <div class="row"><button class="ghost sm" id="exp">백업 파일 저장</button><label class="ghost sm filebtn">백업 불러오기<input type="file" id="imp" accept=".json" hidden></label><button class="ghost sm danger" id="wipe">모든 기록 지우기</button></div>
+  </section>`;
+  const upd = f => { const s2 = settings(); f(s2); saveSettings(s2); };
+  $('#prov').onchange = e => { upd(x => x.provider = e.target.value); render(); };
+  $('#key') && ($('#key').onchange = e => upd(x => x.keys[p] = e.target.value.trim()));
+  $('#model') && ($('#model').onchange = e => upd(x => x.models[p] = e.target.value.trim()));
+  $('#test') && ($('#test').onclick = async () => { upd(x => { x.keys[p] = $('#key').value.trim(); x.models[p] = $('#model').value.trim(); }); $('#testr').textContent = '확인 중…'; try { const ms = await listModels(); $('#mlist').innerHTML = ms.map(m => `<option value="${esc(m)}">`).join(''); const cur = $('#model').value.trim() || DEFAULT_MODELS[p]; $('#testr').innerHTML = `연결됨 · 모델 ${ms.length}개${ms.includes(cur) ? '' : ` · <b>'${esc(cur)}'은 목록에 없어요. 모델 칸을 눌러 고르세요</b>`}`; } catch (e) { $('#testr').textContent = e.message; } });
+  $$('[data-search]').forEach(c => c.onchange = () => upd(x => x.search[c.dataset.search] = c.checked));
+  $('#rate').oninput = e => { $('#ratev').textContent = e.target.value; upd(x => x.ttsRate = +e.target.value); };
+  $$('[data-psave]').forEach(b => b.onclick = () => { const k = b.dataset.psave; const v = $(`[data-p="${k}"]`).value; upd(x => x.prompts[k] = v.trim() === window.DEFAULT_PROMPTS[k].trim() ? '' : v); toast('저장했어요'); render(); });
+  $$('[data-preset]').forEach(b => b.onclick = () => { if (!confirm('처음 명령어로 되돌릴까요?')) return; upd(x => x.prompts[b.dataset.preset] = ''); render(); });
+  $('#exp').onclick = async () => { const s2 = settings(); download(`stacking-backup-${kstToday()}.json`, JSON.stringify({ app: 'stacking', version: 1, exportedAt: new Date().toISOString(), records: [...state.records.values()], prompts: s2.prompts, search: s2.search }, null, 1)); };
+  $('#imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); let n = 0; for (const r of (j.records || [])) { const cur = getRec(r.prog, r.date); if (!cur || (r.updatedAt || 0) > (cur.updatedAt || 0)) { state.records.set(recKey(r.prog, r.date), r); await DB.set(recKey(r.prog, r.date), r); n++; } } if (j.prompts) upd(x => x.prompts = Object.assign(x.prompts, j.prompts)); toast(`${n}개 기록을 불러왔어요`); } catch (err) { toast('불러오기 실패: ' + err.message, 4000); } };
+  $('#wipe').onclick = async () => { if (!confirm('이 기기의 모든 학습 기록을 지울까요? 되돌릴 수 없어요.')) return; await DB.clear(); state.records.clear(); toast('지웠어요'); };
+}
+
+/* ================= 시작 ================= */
+async function boot() {
+  try { for (const [k, v] of await DB.entries()) if (String(k).startsWith('rec:')) state.records.set(k, v); } catch (e) { console.error(e); toast('저장소를 열지 못했어요: ' + e.message, 5000); }
+  $('#ttsbtn').onclick = () => { const b = $('#ttsbtn'); if (b.classList.contains('playing')) { speechSynthesis.cancel(); b.classList.remove('playing'); b.classList.remove('on'); } else speak(b._text || ''); };
+  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { };
+  window.addEventListener('hashchange', route); route();
+}
+window.addEventListener('beforeunload', e => { if (Object.values(state.jobs).some(j => j.status === 'running')) { e.preventDefault(); e.returnValue = ''; } });
+boot();
+</script>
+</body>
+</html>
